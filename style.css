@@ -1,10 +1,6 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-/* =================================
-   CONFIGURAÇÕES GERAIS
-================================= */
-
 * {
     margin: 0;
     padding: 0;
@@ -17,7 +13,7 @@ html {
 
 body {
     font-family: 'Manrope', sans-serif;
-    background-color: #f3f0eb;
+    background: #f3f0eb;
     color: #080808;
     overflow-x: hidden;
 }
@@ -27,27 +23,18 @@ img {
     -webkit-user-drag: none;
 }
 
-/* =================================
-   CAPA
-================================= */
+/* CAPA */
 
 .capa {
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
-
-    background-image: url('assets/images/fundo-capa-1.png');
-    background-size: 100% 100%;
-    background-position: center;
-    background-repeat: no-repeat;
-
+    background: url('assets/images/fundo-capa-1.png') center / 100% 100% no-repeat;
     overflow: hidden;
     isolation: isolate;
 }
 
-/* =================================
-   DOT ART
-================================= */
+/* DOT ART */
 
 .dot-art {
     position: absolute;
@@ -68,34 +55,29 @@ img {
     top: 3%;
 }
 
-/* =================================
-   ESTRELAS METÁLICAS
-================================= */
+/* ESTRELAS */
 
 .estrela {
     position: absolute;
+    width: 10%;
     height: auto;
     z-index: 3;
     pointer-events: none;
 }
 
 .estrela-superior {
-    width: 10%;
     top: 4%;
     left: 3%;
     transform: rotate(-12deg);
 }
 
 .estrela-inferior {
-    width: 10%;
     right: 5%;
     bottom: 17%;
     transform: rotate(8deg);
 }
 
-/* =================================
-   COLAGEM DE FOTOGRAFIAS
-================================= */
+/* COLAGEM */
 
 .colagem-capa {
     position: absolute;
@@ -106,9 +88,7 @@ img {
     z-index: 2;
 }
 
-/* =================================
-   NOME PRINCIPAL
-================================= */
+/* NOME */
 
 .nome {
     position: absolute;
@@ -136,9 +116,7 @@ img {
     transform: rotate(-3deg);
 }
 
-/* =================================
-   BOTÕES DE NAVEGAÇÃO
-================================= */
+/* MENU */
 
 .menu {
     position: absolute;
@@ -146,7 +124,6 @@ img {
     left: 36%;
     width: 47%;
     z-index: 5;
-
     display: flex;
     flex-direction: column;
     gap: 1vw;
@@ -162,25 +139,18 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 13.5vw;
     padding: 0.4vw 0.7vw;
-
     border: 2px solid rgba(255, 255, 255, 0.7);
     border-radius: 100px;
-
     background: rgba(255, 255, 255, 0.32);
     backdrop-filter: blur(5px);
-
     box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.5);
-
     font-family: 'Manrope', sans-serif;
     font-size: 1.15vw;
     font-weight: 500;
-
     text-decoration: none;
     color: #383232;
-
     transition: background 0.25s, box-shadow 0.25s;
 }
 
@@ -194,70 +164,51 @@ img {
     outline-offset: 4px;
 }
 
-/* =================================
-   TEXTO INFERIOR
-================================= */
+/* TEXTO INFERIOR */
 
 .texto-rolagem {
     position: absolute;
     right: 3.5%;
     bottom: 6%;
-
     font-size: 1.15vw;
     font-weight: 800;
     line-height: 1.4;
     text-align: center;
-
     z-index: 5;
 }
 
-/* =================================
-   FUNDO DA SEGUNDA SEÇÃO
-================================= */
+/* SOBRE MIM */
 
 .sobre {
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
-
-    background-image: url('assets/images/fundo-capa-2.png');
-    background-size: 100% 100%;
-    background-position: center;
-    background-repeat: no-repeat;
+    background: url('assets/images/fundo-capa-2.png') center / 100% 100% no-repeat;
 }
 
-/* =================================
-   CURSOR METÁLICO
-================================= */
+/* CURSOR METÁLICO */
 
 .cursor-metalico {
     position: fixed;
     top: 0;
     left: 0;
-
     width: 32px;
     height: 32px;
-
     object-fit: contain;
     pointer-events: none;
-
     z-index: 99999;
     opacity: 0;
 }
 
 @media (hover: hover) and (pointer: fine) {
-
     html.cursor-ativo,
     html.cursor-ativo * {
         cursor: none !important;
     }
-
 }
 
 @media (hover: none), (pointer: coarse) {
-
     .cursor-metalico {
         display: none;
     }
-
 }
