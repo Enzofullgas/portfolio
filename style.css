@@ -138,6 +138,13 @@ img {
     background: transparent;
 }
 
+/* AJUSTE DO ATALHO SOBRE MIM */
+/* VERSÃO 39 */
+
+#sobre {
+    scroll-margin-top: 9vw;
+}
+
 /* DOT ART ESQUERDA CONTÍNUA */
 
 .dot-esquerda {
@@ -571,8 +578,7 @@ img {
     outline-offset: 4px;
 }
 
-/* NOVA DOT ART DECORATIVA */
-/* VERSÃO 38 */
+/* DOT ART DECORATIVA */
 
 .dot-extra-sobre {
     position: absolute;
@@ -665,7 +671,6 @@ img {
 }
 
 /* FLUTUAÇÃO SUAVE DO CONJUNTO */
-/* MOVIMENTO DE 8 PIXELS A CADA 8 SEGUNDOS */
 
 @keyframes flutuar-conjunto-sobre {
 
@@ -802,7 +807,7 @@ img {
     opacity: 1;
 }
 
-/* ESCONDER O CURSOR ORIGINAL DO NAVEGADOR */
+/* ESCONDER O CURSOR ORIGINAL */
 
 @media (hover: hover) and (pointer: fine) {
 
