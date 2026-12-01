@@ -60,18 +60,51 @@ img {
 }
 
 
-/* FUNDO ÚNICO DE PAPEL */
+/* FUNDO CONTÍNUO */
 
 .fundo-continuo {
     position: absolute;
     inset: 0;
     z-index: -1;
     pointer-events: none;
+    overflow: hidden;
+}
+
+
+/* TEXTURA DE PAPEL SEM DEFORMAÇÃO */
+
+.textura-papel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    pointer-events: none;
+}
+
+
+/* REPETIÇÃO DA TEXTURA */
+
+.papel {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    flex-shrink: 0;
 
     background-image: url('assets/images/fundo-base.png');
-    background-size: 100% 100%;
+
+    background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+}
+
+
+/* ESPELHAMENTO VERTICAL DO PAPEL */
+
+.papel:nth-child(even) {
+    transform: scaleY(-1);
 }
 
 
@@ -89,6 +122,7 @@ img {
     aspect-ratio: 1 / 1;
 
     background-image: url('assets/images/blur-rosa.png');
+
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
