@@ -90,32 +90,49 @@ img {
     z-index: 3;
 }
 
+/* ÓRBITAS DAS ESTRELAS */
+
+.orbita {
+    position: absolute;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.orbita-superior {
+    width: 8%;
+    top: 2%;
+    left: 3%;
+    animation: orbitar-superior 9s linear infinite;
+}
+
+.orbita-inferior {
+    width: 10%;
+    right: 5%;
+    top: 64%;
+    animation: orbitar-inferior 12s linear infinite;
+}
+
 /* ESTRELAS METÁLICAS */
 
 .estrela {
-    position: absolute;
-    width: 8%;
+    display: block;
+    width: 100%;
     height: auto;
     pointer-events: none;
-    z-index: 3;
     transform-origin: center;
 }
 
 .estrela-superior {
-    top: 2%;
-    left: 3%;
     transform: rotate(-12deg);
     animation: girar-estrela-superior 24s linear infinite;
 }
 
 .estrela-inferior {
-    right: 5%;
-    top: 64%;
     transform: rotate(8deg);
     animation: girar-estrela-inferior 30s linear infinite;
 }
 
-/* ANIMAÇÕES DAS ESTRELAS */
+/* ROTAÇÃO INDIVIDUAL */
 
 @keyframes girar-estrela-superior {
     from {
@@ -137,11 +154,45 @@ img {
     }
 }
 
+/* MOVIMENTO ORBITAL */
+
+@keyframes orbitar-superior {
+    from {
+        transform:
+            rotate(0deg)
+            translateX(0.65vw)
+            rotate(0deg);
+    }
+
+    to {
+        transform:
+            rotate(360deg)
+            translateX(0.65vw)
+            rotate(-360deg);
+    }
+}
+
+@keyframes orbitar-inferior {
+    from {
+        transform:
+            rotate(0deg)
+            translateX(0.85vw)
+            rotate(0deg);
+    }
+
+    to {
+        transform:
+            rotate(-360deg)
+            translateX(0.85vw)
+            rotate(360deg);
+    }
+}
+
 /* COLAGEM DE FOTOGRAFIAS */
 
 .colagem-capa {
     position: absolute;
-    width: 19%;
+    width: 22%;
     aspect-ratio: 1 / 1;
     top: 4%;
     left: 57%;
@@ -171,8 +222,8 @@ img {
 
 .foto-2 {
     width: 61%;
-    top: 13%;
-    left: 43%;
+    top: 9%;
+    left: 36%;
     z-index: 2;
     transform: rotate(3deg);
     animation: flutuar-foto-2 8s ease-in-out infinite;
@@ -182,8 +233,8 @@ img {
 
 .foto-1 {
     width: 43%;
-    top: 49%;
-    left: 15%;
+    top: 43%;
+    left: 12%;
     z-index: 3;
     transform: rotate(-2deg);
     animation: flutuar-foto-1 7s ease-in-out infinite;
@@ -324,7 +375,7 @@ img {
         top: 65%;
     }
 
-    .estrela-inferior {
+    .orbita-inferior {
         top: 58%;
     }
 
@@ -370,6 +421,7 @@ img {
     }
 
     .estrela,
+    .orbita,
     .foto-capa {
         animation: none;
     }
