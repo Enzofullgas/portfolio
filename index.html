@@ -1,29 +1,29 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Enzo Borges | Portfólio</title>
 
-    <link rel="stylesheet" href="./style.css?v=16">
+    <link rel="stylesheet" href="./style.css?v=17">
 </head>
 
 <body>
 
     <main class="portfolio">
 
-        <!-- DOT ART ESQUERDA CONTÍNUA -->
+        <!-- DOT ART CONTÍNUA -->
 
         <img class="dot-esquerda"
              src="assets/images/dot-art-esquerda-vetorial.svg"
              alt="">
 
-        <!-- CAPA -->
+        <!-- PÁGINA 1 - CAPA -->
 
         <section class="capa" id="inicio">
-
-            <!-- DOT ART DIREITA -->
 
             <img class="dot-direita"
                  src="assets/images/dot-art-direita.png"
@@ -31,11 +31,31 @@
 
             <!-- DOT ART CENTRAL -->
 
-            <img class="dot-centro"
-                 src="assets/images/dot-art-centro.svg"
-                 alt="">
+            <svg class="dot-centro"
+                 viewBox="0 0 64 48"
+                 aria-hidden="true"
+                 fill="#080808">
 
-            <!-- ESTRELA SUPERIOR -->
+                <circle cx="32" cy="4" r="2"/>
+                <circle cx="32" cy="12" r="2"/>
+                <circle cx="24" cy="20" r="2"/>
+                <circle cx="32" cy="20" r="2"/>
+                <circle cx="40" cy="20" r="2"/>
+                <circle cx="8" cy="28" r="2"/>
+                <circle cx="16" cy="28" r="2"/>
+                <circle cx="24" cy="28" r="2"/>
+                <circle cx="32" cy="28" r="2"/>
+                <circle cx="40" cy="28" r="2"/>
+                <circle cx="48" cy="28" r="2"/>
+                <circle cx="56" cy="28" r="2"/>
+                <circle cx="24" cy="36" r="2"/>
+                <circle cx="32" cy="36" r="2"/>
+                <circle cx="40" cy="36" r="2"/>
+                <circle cx="32" cy="44" r="2"/>
+
+            </svg>
+
+            <!-- ESTRELAS ANIMADAS -->
 
             <div class="orbita orbita-superior">
 
@@ -44,8 +64,6 @@
                      alt="">
 
             </div>
-
-            <!-- ESTRELA INFERIOR -->
 
             <div class="orbita orbita-inferior">
 
@@ -61,15 +79,15 @@
 
                 <img class="foto-capa foto-3"
                      src="assets/images/foto-capa-3.png"
-                     alt="Fotografia da colagem">
+                     alt="Fotografia">
 
                 <img class="foto-capa foto-2"
                      src="assets/images/foto-capa-2.png"
-                     alt="Fotografia oval">
+                     alt="Fotografia">
 
                 <img class="foto-capa foto-1"
                      src="assets/images/foto-capa-1.png"
-                     alt="Fotografia no espelho">
+                     alt="Fotografia">
 
             </div>
 
@@ -83,16 +101,14 @@
 
             </h1>
 
-            <!-- MENU DE NAVEGAÇÃO -->
+            <!-- MENU -->
 
             <nav class="menu" aria-label="Navegação principal">
 
                 <div class="menu-linha">
 
                     <a href="#sobre">Sobre mim</a>
-
                     <a href="#design">Design</a>
-
                     <a href="#publicidade">Publicidade</a>
 
                 </div>
@@ -100,31 +116,129 @@
                 <div class="menu-linha">
 
                     <a href="#automacao">Automação</a>
-
                     <a href="#artbook">Artbook</a>
 
                 </div>
 
             </nav>
 
-            <!-- TEXTO DE ROLAGEM -->
+            <!-- TEXTO INFERIOR -->
 
             <p class="texto-rolagem">
+
                 Role a página e descubra
                 <br>
                 mais dos meus trabalhos
+
             </p>
 
         </section>
 
-        <!-- SOBRE MIM -->
+        <!-- PÁGINA 2 - SOBRE MIM -->
 
-        <section class="sobre" id="sobre">
+        <section class="sobre pagina" id="sobre">
+
+        </section>
+
+        <!-- PÁGINA 3 - DESIGN -->
+
+        <section class="design pagina" id="design">
+
+        </section>
+
+        <!-- PÁGINA 4 - PUBLICIDADE -->
+
+        <section class="publicidade pagina" id="publicidade">
+
+        </section>
+
+        <!-- PÁGINA 5 - AUTOMAÇÃO -->
+
+        <section class="automacao pagina" id="automacao">
+
+        </section>
+
+        <!-- PÁGINA 6 - WEBSITE E DESENVOLVIMENTO -->
+
+        <section class="desenvolvimento pagina" id="desenvolvimento">
+
+        </section>
+
+        <!-- PÁGINA 7 - ARTBOOK -->
+
+        <section class="artbook pagina" id="artbook">
+
+        </section>
+
+        <!-- PÁGINA 8 - CONTINUAÇÃO ARTBOOK -->
+
+        <section class="artbook-continuacao pagina">
+
         </section>
 
     </main>
 
-    <script src="./script.js?v=16"></script>
+    <!-- BOTÃO VOLTAR AO TOPO -->
+
+    <a href="#inicio"
+       class="voltar-topo"
+       id="voltarTopo"
+       aria-label="Voltar ao topo"
+       title="Voltar ao topo">
+
+        <svg width="25"
+             height="25"
+             viewBox="0 0 24 24"
+             fill="none"
+             aria-hidden="true">
+
+            <path d="M12 20V4M5 11L12 4L19 11"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+
+        </svg>
+
+    </a>
+
+    <!-- SCRIPT ORIGINAL -->
+
+    <script src="./script.js?v=17"></script>
+
+    <!-- VISIBILIDADE DO BOTÃO -->
+
+    <script>
+
+        const botaoTopo = document.getElementById('voltarTopo');
+
+        function atualizarBotaoTopo() {
+
+            const alturaCapa =
+                document.getElementById('inicio').offsetHeight;
+
+            botaoTopo.classList.toggle(
+                'visivel',
+                window.scrollY > alturaCapa * 0.45
+            );
+
+        }
+
+        window.addEventListener(
+            'scroll',
+            atualizarBotaoTopo,
+            { passive: true }
+        );
+
+        window.addEventListener(
+            'resize',
+            atualizarBotaoTopo
+        );
+
+        atualizarBotaoTopo();
+
+    </script>
 
 </body>
+
 </html>
