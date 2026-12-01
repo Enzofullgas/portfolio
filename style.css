@@ -592,6 +592,31 @@ img {
     z-index: 3;
 }
 
+/* CONJUNTO FLUTUANTE DA FOTOGRAFIA */
+
+/*
+    A fotografia e a dot art estão agrupadas.
+    O conjunto mantém as dimensões da página
+    para preservar todas as posições anteriores.
+*/
+
+.conjunto-sobre {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    z-index: 3;
+
+    animation: flutuar-conjunto-sobre 8s ease-in-out infinite;
+
+    will-change: transform;
+}
+
 /* FOTOGRAFIA COM PAPEL E CLIPE */
 
 .foto-sobre {
@@ -626,31 +651,23 @@ img {
     z-index: 4;
 }
 
-/* FLUTUAÇÃO SINCRONIZADA DA FOTO E DOT ART */
+/* FLUTUAÇÃO SUAVE DO CONJUNTO */
 
-.foto-sobre,
-.dot-sobre {
-    animation: flutuar-sobre 7s ease-in-out infinite;
-    will-change: transform;
-}
+/*
+    Movimento vertical de apenas 8 pixels.
+    Sem rotação, inclinação ou alteração de tamanho.
+    A fotografia e a dot art se movimentam juntas.
+*/
 
-@keyframes flutuar-sobre {
+@keyframes flutuar-conjunto-sobre {
 
     0%,
     100% {
-        transform: translate(0, 0);
-    }
-
-    25% {
-        transform: translate(0.25vw, -0.45vw);
+        transform: translate3d(0, 0, 0);
     }
 
     50% {
-        transform: translate(0, -0.9vw);
-    }
-
-    75% {
-        transform: translate(-0.25vw, -0.45vw);
+        transform: translate3d(0, -8px, 0);
     }
 
 }
@@ -763,8 +780,7 @@ img {
     .foto-capa,
     .estrela,
     .orbita,
-    .foto-sobre,
-    .dot-sobre {
+    .conjunto-sobre {
         animation: none;
         transition: none;
     }
