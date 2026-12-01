@@ -8,7 +8,12 @@
 
     <title>Enzo Borges | Portfólio</title>
 
-    <link rel="stylesheet" href="style.css?v=37">
+    <link rel="stylesheet" href="style.css?v=38">
+
+    <!-- PRÉ-CARREGAMENTO DOS CURSORES -->
+
+    <link rel="preload" as="image" href="assets/images/cursor.png">
+    <link rel="preload" as="image" href="assets/images/maozinha-cursor.png">
 </head>
 
 <body>
@@ -233,6 +238,14 @@
 
             </div>
 
+            <!-- NOVA DOT ART DECORATIVA -->
+
+            <img
+                src="assets/images/dot-art-centro.svg"
+                class="dot-extra-sobre"
+                alt=""
+            >
+
             <!-- TEXTO DE APRESENTAÇÃO -->
 
             <div class="apresentacao-sobre">
@@ -351,15 +364,33 @@
 
     </button>
 
-    <!-- CURSOR PERSONALIZADO -->
+    <!-- CURSOR PERSONALIZADO COM DOIS ESTADOS -->
 
-    <img
-        src="assets/images/cursor.png"
+    <div
         class="cursor-metalico"
         id="cursorMetalico"
-        alt=""
         aria-hidden="true"
     >
+
+        <!-- CURSOR NORMAL -->
+
+        <img
+            src="assets/images/cursor.png"
+            class="cursor-normal"
+            id="cursorNormal"
+            alt=""
+        >
+
+        <!-- CURSOR DE MÃOZINHA -->
+
+        <img
+            src="assets/images/maozinha-cursor.png"
+            class="cursor-maozinha"
+            id="cursorMaozinha"
+            alt=""
+        >
+
+    </div>
 
     <script>
 
@@ -399,13 +430,50 @@
 
         const cursor = document.getElementById('cursorMetalico');
 
+        const cursorNormal = document.getElementById('cursorNormal');
+
+        const cursorMaozinha = document.getElementById('cursorMaozinha');
+
         const dispositivoMouse = window.matchMedia(
             '(hover: hover) and (pointer: fine)'
         );
 
+        let mouseX = 0;
+        let mouseY = 0;
+        let mouseVisivel = false;
+
+        /* IDENTIFICAR ELEMENTOS CLICÁVEIS */
+
+        function elementoClicavel(elemento) {
+
+            if (!(elemento instanceof Element)) return false;
+
+            const clicavel = elemento.closest(
+                'a[href], button, [role="button"], [role="link"], summary, label[for], input[type="button"], input[type="submit"], input[type="checkbox"], input[type="radio"], [data-clicavel="true"]'
+            );
+
+            if (!clicavel) return false;
+
+            if (
+                clicavel.matches(':disabled') ||
+                clicavel.getAttribute('aria-disabled') === 'true'
+            ) {
+                return false;
+            }
+
+            return true;
+
+        }
+
+        /* ESCONDER CURSOR */
+
         function esconderCursor() {
 
+            mouseVisivel = false;
+
             cursor.style.opacity = '0';
+
+            cursor.classList.remove('interativo');
 
             document.documentElement.classList.remove(
                 'cursor-ativo'
@@ -413,13 +481,32 @@
 
         }
 
-        window.addEventListener('mousemove', (event) => {
+        /* ALTERNAR ENTRE SETA E MÃOZINHA */
 
-            if (!dispositivoMouse.matches) return;
-            if (!cursor.complete || !cursor.naturalWidth) return;
+        function atualizarEstadoCursor() {
+
+            if (!dispositivoMouse.matches || !mouseVisivel) return;
+
+            if (!cursorNormal.complete || !cursorNormal.naturalWidth) return;
+
+            const elemento = document.elementFromPoint(
+                mouseX,
+                mouseY
+            );
+
+            const clicavel = elementoClicavel(elemento);
+
+            const maozinhaCarregada =
+                cursorMaozinha.complete &&
+                cursorMaozinha.naturalWidth > 0;
+
+            cursor.classList.toggle(
+                'interativo',
+                clicavel && maozinhaCarregada
+            );
 
             cursor.style.transform =
-                `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+                `translate3d(${mouseX}px, ${mouseY}px, 0)`;
 
             cursor.style.opacity = '1';
 
@@ -427,7 +514,44 @@
                 'cursor-ativo'
             );
 
+        }
+
+        /* ACOMPANHAR O MOVIMENTO DO MOUSE */
+
+        window.addEventListener('mousemove', (event) => {
+
+            if (!dispositivoMouse.matches) return;
+
+            mouseX = event.clientX;
+            mouseY = event.clientY;
+
+            mouseVisivel = true;
+
+            atualizarEstadoCursor();
+
         });
+
+        /* ATUALIZAR CURSOR DURANTE A ROLAGEM */
+
+        window.addEventListener(
+            'scroll',
+            atualizarEstadoCursor,
+            { passive: true }
+        );
+
+        /* ATUALIZAR APÓS O CARREGAMENTO DAS IMAGENS */
+
+        cursorNormal.addEventListener(
+            'load',
+            atualizarEstadoCursor
+        );
+
+        cursorMaozinha.addEventListener(
+            'load',
+            atualizarEstadoCursor
+        );
+
+        /* ESCONDER AO SAIR DA PÁGINA */
 
         document.documentElement.addEventListener(
             'mouseleave',
