@@ -1,432 +1,60 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Manrope:wght@400;500;600;700;800&display=swap');
+/* ================================= */
+/* VERSÃO 14 - INTERAÇÕES E POSIÇÕES  */
+/* ================================= */
 
-/* CONFIGURAÇÕES GERAIS */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: 'Manrope', sans-serif;
-    background: #f3f0eb;
-    color: #080808;
-    overflow-x: hidden;
-}
-
-img {
-    user-select: none;
-    -webkit-user-drag: none;
-}
-
-.portfolio {
-    position: relative;
-    width: 100%;
-    isolation: isolate;
-    overflow: hidden;
-}
-
-/* COMPOSIÇÃO 1920 X 1080 */
-
-.capa,
-.sobre {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background-size: 100% 100%;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
-/* FUNDOS */
-
-.capa {
-    background-image: url('assets/images/fundo-capa-1.png');
-}
-
-.sobre {
-    background-image: url('assets/images/fundo-capa-2.png');
-}
-
-/* DOT ART ESQUERDA */
-
-.dot-esquerda {
-    position: absolute;
-    width: 36%;
-    height: auto;
-    left: -1%;
-    top: 2.5vw;
-    pointer-events: none;
-    z-index: 1;
-}
-
-/* DOT ART DIREITA */
-
-.dot-direita {
-    position: absolute;
-    width: 24%;
-    height: auto;
-    right: 0;
-    top: -2%;
-    pointer-events: none;
-    z-index: 1;
-}
-
-/* DOT ART CENTRAL */
-
-.dot-centro {
-    position: absolute;
-    width: 4.5%;
-    height: auto;
-    top: 7%;
-    left: 45%;
-    pointer-events: none;
-    z-index: 3;
-}
-
-/* ÓRBITAS DAS ESTRELAS */
-
-.orbita {
-    position: absolute;
-    pointer-events: none;
-    z-index: 3;
-}
-
-.orbita-superior {
-    width: 8%;
-    top: 2%;
-    left: 3%;
-    animation: orbitar-superior 9s linear infinite;
-}
-
-.orbita-inferior {
-    width: 10%;
-    right: 5%;
-    top: 64%;
-    animation: orbitar-inferior 12s linear infinite;
-}
-
-/* ESTRELAS METÁLICAS */
-
-.estrela {
-    display: block;
-    width: 100%;
-    height: auto;
-    pointer-events: none;
-    transform-origin: center;
-}
-
-.estrela-superior {
-    transform: rotate(-12deg);
-    animation: girar-estrela-superior 24s linear infinite;
-}
-
-.estrela-inferior {
-    transform: rotate(8deg);
-    animation: girar-estrela-inferior 30s linear infinite;
-}
-
-/* ROTAÇÃO INDIVIDUAL */
-
-@keyframes girar-estrela-superior {
-    from {
-        transform: rotate(-12deg);
-    }
-
-    to {
-        transform: rotate(348deg);
-    }
-}
-
-@keyframes girar-estrela-inferior {
-    from {
-        transform: rotate(8deg);
-    }
-
-    to {
-        transform: rotate(-352deg);
-    }
-}
-
-/* MOVIMENTO ORBITAL */
-
-@keyframes orbitar-superior {
-    from {
-        transform:
-            rotate(0deg)
-            translateX(0.65vw)
-            rotate(0deg);
-    }
-
-    to {
-        transform:
-            rotate(360deg)
-            translateX(0.65vw)
-            rotate(-360deg);
-    }
-}
-
-@keyframes orbitar-inferior {
-    from {
-        transform:
-            rotate(0deg)
-            translateX(0.85vw)
-            rotate(0deg);
-    }
-
-    to {
-        transform:
-            rotate(-360deg)
-            translateX(0.85vw)
-            rotate(360deg);
-    }
-}
-
-/* COLAGEM DE FOTOGRAFIAS */
+/* POSIÇÃO DA COLAGEM */
 
 .colagem-capa {
-    position: absolute;
-    width: 22%;
-    aspect-ratio: 1 / 1;
-    top: 4%;
-    left: 57%;
-    z-index: 2;
+    left: 50.5%;
 }
+
+/* INTERAÇÃO COM AS FOTOGRAFIAS */
 
 .foto-capa {
-    position: absolute;
-    height: auto;
-    object-fit: contain;
-    pointer-events: none;
-    transform-origin: center;
+    pointer-events: auto;
+    scale: 1;
+    transition: scale 0.4s ease;
 }
 
-/* FOTO SUPERIOR ESQUERDA */
+/* POSIÇÃO E TAMANHO DA ESTRELA DIREITA */
 
-.foto-3 {
-    width: 49%;
-    top: 0;
-    left: 0;
-    z-index: 1;
-    transform: rotate(-5deg);
-    animation: flutuar-foto-3 6s ease-in-out infinite;
+.orbita-inferior {
+    width: 11.5%;
+    right: 6%;
+    top: 49%;
+    bottom: auto;
 }
 
-/* FOTO OVAL DIREITA */
+/* INTERAÇÃO COM AS ESTRELAS */
 
-.foto-2 {
-    width: 61%;
-    top: 9%;
-    left: 36%;
-    z-index: 2;
-    transform: rotate(3deg);
-    animation: flutuar-foto-2 8s ease-in-out infinite;
+.estrela {
+    pointer-events: auto;
+    scale: 1;
+    transition: scale 0.4s ease;
 }
 
-/* FOTO INFERIOR ESQUERDA */
-
-.foto-1 {
-    width: 43%;
-    top: 43%;
-    left: 12%;
-    z-index: 3;
-    transform: rotate(-2deg);
-    animation: flutuar-foto-1 7s ease-in-out infinite;
-}
-
-/* ANIMAÇÕES DAS FOTOGRAFIAS */
-
-@keyframes flutuar-foto-3 {
-    0%, 100% {
-        transform: translateY(0) rotate(-5deg);
-    }
-
-    50% {
-        transform: translateY(-0.6vw) rotate(-8deg);
-    }
-}
-
-@keyframes flutuar-foto-2 {
-    0%, 100% {
-        transform: translateY(0) rotate(3deg);
-    }
-
-    50% {
-        transform: translateY(0.7vw) rotate(6deg);
-    }
-}
-
-@keyframes flutuar-foto-1 {
-    0%, 100% {
-        transform: translate(0, 0) rotate(-2deg);
-    }
-
-    50% {
-        transform: translate(-0.35vw, 0.5vw) rotate(1deg);
-    }
-}
-
-/* NOME PRINCIPAL */
-
-.nome {
-    position: absolute;
-    inset: 0;
-    font-family: 'Beth Ellen', cursive;
-    font-weight: 400;
-    font-size: 8.8vw;
-    line-height: 1;
-    color: #080808;
-    pointer-events: none;
-    z-index: 4;
-}
-
-.primeiro-nome {
-    position: absolute;
-    top: 15%;
-    left: 25%;
-    transform: rotate(-4deg);
-}
-
-.sobrenome {
-    position: absolute;
-    top: 37%;
-    left: 44%;
-    transform: rotate(-3deg);
-}
-
-/* MENU */
-
-.menu {
-    position: absolute;
-    top: 70%;
-    left: 36%;
-    width: 46%;
-    display: flex;
-    flex-direction: column;
-    gap: 0.8vw;
-    z-index: 5;
-}
-
-.menu-linha {
-    display: flex;
-    justify-content: center;
-    gap: 1.5vw;
-}
-
-.menu a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 13vw;
-    height: 2.4vw;
-    padding: 0 0.6vw;
-    border: 2px solid rgba(255, 255, 255, 0.75);
-    border-radius: 100px;
-    background: rgba(255, 255, 255, 0.32);
-    backdrop-filter: blur(5px);
-    box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.5);
-    font-family: 'Manrope', sans-serif;
-    font-size: 0.9vw;
-    font-weight: 500;
-    text-decoration: none;
-    color: #383232;
-    transition:
-        background 0.25s,
-        box-shadow 0.25s,
-        transform 0.25s;
-}
-
-.menu a:hover {
-    background: rgba(255, 255, 255, 0.8);
-    box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
-    transform: translateY(-2px);
-}
-
-.menu a:focus-visible {
-    outline: 2px solid #333;
-    outline-offset: 4px;
-}
-
-/* TEXTO DE ROLAGEM */
-
-.texto-rolagem {
-    position: absolute;
-    right: 3.5%;
-    top: 82%;
-    width: 23%;
-    font-size: 0.85vw;
-    font-weight: 800;
-    line-height: 1.4;
-    text-align: center;
-    z-index: 5;
-}
-
-/* AJUSTE PARA TELAS MAIS BAIXAS */
-
-@media (min-width: 900px) and (min-aspect-ratio: 16/9) {
-
-    .menu {
-        top: 65%;
-    }
-
-    .orbita-inferior {
-        top: 58%;
-    }
-
-    .texto-rolagem {
-        top: 75%;
-    }
-
-}
-
-/* CURSOR METÁLICO */
-
-.cursor-metalico {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 32px;
-    height: 32px;
-    object-fit: contain;
-    pointer-events: none;
-    z-index: 99999;
-    opacity: 0;
-}
+/* EFEITOS AO PASSAR O CURSOR */
 
 @media (hover: hover) and (pointer: fine) {
-    html.cursor-ativo,
-    html.cursor-ativo * {
-        cursor: none !important;
-    }
-}
 
-@media (hover: none), (pointer: coarse) {
-    .cursor-metalico {
-        display: none;
+    .foto-capa:hover {
+        scale: 1.12;
+        z-index: 10;
     }
+
+    .estrela:hover {
+        scale: 1.20;
+    }
+
 }
 
 /* ACESSIBILIDADE */
 
 @media (prefers-reduced-motion: reduce) {
 
-    html {
-        scroll-behavior: auto;
-    }
-
-    .estrela,
-    .orbita,
-    .foto-capa {
-        animation: none;
-    }
-
-    .menu a {
+    .foto-capa,
+    .estrela {
         transition: none;
     }
 
