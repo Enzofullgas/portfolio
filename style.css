@@ -1,61 +1,131 @@
 
-/* ================================= */
-/* VERSÃO 14 - INTERAÇÕES E POSIÇÕES  */
-/* ================================= */
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-/* POSIÇÃO DA COLAGEM */
+    <title>Enzo Borges | Portfólio</title>
 
-.colagem-capa {
-    left: 50.5%;
-}
+    <link rel="stylesheet" href="./style.css?v=14">
+</head>
 
-/* INTERAÇÃO COM AS FOTOGRAFIAS */
+<body>
 
-.foto-capa {
-    pointer-events: auto;
-    scale: 1;
-    transition: scale 0.4s ease;
-}
+    <main class="portfolio">
 
-/* POSIÇÃO E TAMANHO DA ESTRELA DIREITA */
+        <!-- DOT ART CONTÍNUA -->
 
-.orbita-inferior {
-    width: 11.5%;
-    right: 6%;
-    top: 49%;
-    bottom: auto;
-}
+        <img class="dot-esquerda"
+             src="assets/images/dot-art-esquerda-vetorial.svg"
+             alt="">
 
-/* INTERAÇÃO COM AS ESTRELAS */
+        <!-- CAPA -->
 
-.estrela {
-    pointer-events: auto;
-    scale: 1;
-    transition: scale 0.4s ease;
-}
+        <section class="capa" id="inicio">
 
-/* EFEITOS AO PASSAR O CURSOR */
+            <!-- DOT ARTS -->
 
-@media (hover: hover) and (pointer: fine) {
+            <img class="dot-direita"
+                 src="assets/images/dot-art-direita.png"
+                 alt="">
 
-    .foto-capa:hover {
-        scale: 1.12;
-        z-index: 10;
-    }
+            <img class="dot-centro"
+                 src="assets/images/dot-art-centro.svg"
+                 alt="">
 
-    .estrela:hover {
-        scale: 1.20;
-    }
+            <!-- ESTRELAS METÁLICAS -->
 
-}
+            <div class="orbita orbita-superior">
 
-/* ACESSIBILIDADE */
+                <img class="estrela estrela-superior"
+                     src="assets/images/estrela.png"
+                     alt="">
 
-@media (prefers-reduced-motion: reduce) {
+            </div>
 
-    .foto-capa,
-    .estrela {
-        transition: none;
-    }
+            <div class="orbita orbita-inferior">
 
-}
+                <img class="estrela estrela-inferior"
+                     src="assets/images/estrela.png"
+                     alt="">
+
+            </div>
+
+            <!-- COLAGEM DE FOTOGRAFIAS -->
+
+            <div class="colagem-capa">
+
+                <img class="foto-capa foto-3"
+                     src="assets/images/foto-capa-3.png"
+                     alt="Fotografia com moldura de renda">
+
+                <img class="foto-capa foto-2"
+                     src="assets/images/foto-capa-2.png"
+                     alt="Fotografia com moldura oval">
+
+                <img class="foto-capa foto-1"
+                     src="assets/images/foto-capa-1.png"
+                     alt="Fotografia no espelho">
+
+            </div>
+
+            <!-- NOME PRINCIPAL -->
+
+            <h1 class="nome">
+
+                <span class="primeiro-nome">Enzo</span>
+
+                <span class="sobrenome">Borges</span>
+
+            </h1>
+
+            <!-- MENU DE NAVEGAÇÃO -->
+
+            <nav class="menu"
+                 aria-label="Navegação principal">
+
+                <div class="menu-linha">
+
+                    <a href="#sobre">Sobre mim</a>
+
+                    <a href="#design">Design</a>
+
+                    <a href="#publicidade">Publicidade</a>
+
+                </div>
+
+                <div class="menu-linha">
+
+                    <a href="#automacao">Automação</a>
+
+                    <a href="#artbook">Artbook</a>
+
+                </div>
+
+            </nav>
+
+            <!-- TEXTO DE ROLAGEM -->
+
+            <p class="texto-rolagem">
+
+                Role para baixo para me conhecer e
+                <br>
+                conhecer meu trabalho
+
+            </p>
+
+        </section>
+
+        <!-- SOBRE MIM -->
+
+        <section class="sobre" id="sobre">
+
+        </section>
+
+    </main>
+
+    <script src="./script.js?v=8"></script>
+
+</body>
+</html>
