@@ -27,6 +27,13 @@ img {
     -webkit-user-drag: none;
 }
 
+.portfolio {
+    position: relative;
+    width: 100%;
+    isolation: isolate;
+    overflow: hidden;
+}
+
 /* =================================
    CAPA
 ================================= */
@@ -41,9 +48,6 @@ img {
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
-
-    overflow: hidden;
-    isolation: isolate;
 }
 
 /* =================================
@@ -53,19 +57,26 @@ img {
 .dot-art {
     position: absolute;
     pointer-events: none;
-    z-index: 1;
     object-fit: contain;
+    z-index: 1;
 }
+
+/* DOT ART CONTÍNUA ENTRE AS SEÇÕES */
 
 .dot-esquerda {
-    width: 38%;
-    height: 96%;
+    width: 48%;
 
-    left: 0%;
-    bottom: 0%;
+    height: 150vh;
+    height: 150dvh;
 
-    object-position: left bottom;
+    left: -5%;
+    top: 0;
+
+    object-position: left top;
+    z-index: 1;
 }
+
+/* DOT ART DIREITA */
 
 .dot-direita {
     width: 27%;
