@@ -1,6 +1,10 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Manrope:wght@400;500;600;700;800&display=swap');
 
+/* =================================
+   CONFIGURAÇÕES GERAIS
+================================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -23,140 +27,190 @@ img {
     -webkit-user-drag: none;
 }
 
-/* CAPA */
+/* =================================
+   CAPA
+================================= */
 
 .capa {
     position: relative;
+
     width: 100%;
-    aspect-ratio: 16 / 9;
-    background: url('assets/images/fundo-capa-1.png') center / 100% 100% no-repeat;
+    height: 100vh;
+    height: 100svh;
+
+    background-image: url('assets/images/fundo-capa-1.png');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
     overflow: hidden;
     isolation: isolate;
 }
 
-/* DOT ART */
+/* =================================
+   DOT ART
+================================= */
 
 .dot-art {
     position: absolute;
     height: auto;
+    object-fit: contain;
     pointer-events: none;
     z-index: 1;
 }
 
 .dot-esquerda {
     width: 34%;
-    left: 4%;
-    top: 9%;
+    left: 3%;
+    top: 8%;
 }
 
 .dot-direita {
-    width: 22%;
+    width: 21%;
     right: 1%;
     top: 3%;
 }
 
-/* ESTRELAS */
+/* =================================
+   ESTRELAS METÁLICAS
+================================= */
 
 .estrela {
     position: absolute;
-    width: 10%;
+    width: 9%;
     height: auto;
-    z-index: 3;
     pointer-events: none;
+    z-index: 3;
 }
 
 .estrela-superior {
-    top: 4%;
+    top: 3%;
     left: 3%;
     transform: rotate(-12deg);
 }
 
 .estrela-inferior {
-    right: 5%;
+    right: 4%;
     bottom: 17%;
     transform: rotate(8deg);
 }
 
-/* COLAGEM */
+/* =================================
+   COLAGEM DE FOTOGRAFIAS
+================================= */
 
 .colagem-capa {
     position: absolute;
-    width: 23%;
+    width: 21%;
     height: auto;
+    max-height: 39%;
+    object-fit: contain;
+
     top: 5%;
     left: 57%;
+
     z-index: 2;
 }
 
-/* NOME */
+/* =================================
+   NOME PRINCIPAL
+================================= */
 
 .nome {
     position: absolute;
     inset: 0;
+
     font-family: 'Beth Ellen', cursive;
     font-weight: 400;
-    font-size: 10.2vw;
-    line-height: 1.35;
+    font-size: min(8.8vw, 16vh);
+    line-height: 1.25;
+
     color: #080808;
+
     z-index: 4;
     pointer-events: none;
 }
 
 .primeiro-nome {
     position: absolute;
-    top: 13%;
+
+    top: 16%;
     left: 25%;
+
     transform: rotate(-4deg);
 }
 
 .sobrenome {
     position: absolute;
-    top: 40%;
+
+    top: 38%;
     left: 44%;
+
     transform: rotate(-3deg);
 }
 
-/* MENU */
+/* =================================
+   BOTÕES DE NAVEGAÇÃO
+================================= */
 
 .menu {
     position: absolute;
+
     top: 73%;
     left: 36%;
-    width: 47%;
+    width: 46%;
+
     z-index: 5;
+
     display: flex;
     flex-direction: column;
-    gap: 1vw;
+    gap: 1.7vh;
 }
 
 .menu-linha {
     display: flex;
     justify-content: center;
-    gap: 1.5vw;
+    gap: 1.4vw;
 }
 
 .menu a {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 13.5vw;
-    padding: 0.4vw 0.7vw;
-    border: 2px solid rgba(255, 255, 255, 0.7);
+
+    width: 13.2vw;
+    height: 4.5vh;
+
+    padding: 0 0.6vw;
+
+    border: 2px solid rgba(255, 255, 255, 0.75);
     border-radius: 100px;
+
     background: rgba(255, 255, 255, 0.32);
     backdrop-filter: blur(5px);
+
     box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.5);
+
     font-family: 'Manrope', sans-serif;
-    font-size: 1.15vw;
+    font-size: min(1vw, 1.9vh);
     font-weight: 500;
+
     text-decoration: none;
     color: #383232;
-    transition: background 0.25s, box-shadow 0.25s;
+
+    transition:
+        background 0.25s,
+        box-shadow 0.25s,
+        transform 0.25s;
 }
 
 .menu a:hover {
     background: rgba(255, 255, 255, 0.8);
-    box-shadow: 0 0 12px rgba(255, 255, 255, 0.7);
+
+    box-shadow:
+        0 0 15px rgba(255, 255, 255, 0.8);
+
+    transform: translateY(-2px);
 }
 
 .menu a:focus-visible {
@@ -164,51 +218,74 @@ img {
     outline-offset: 4px;
 }
 
-/* TEXTO INFERIOR */
+/* =================================
+   TEXTO INFERIOR
+================================= */
 
 .texto-rolagem {
     position: absolute;
+
     right: 3.5%;
     bottom: 6%;
-    font-size: 1.15vw;
+
+    font-size: min(1.1vw, 2vh);
     font-weight: 800;
     line-height: 1.4;
     text-align: center;
+
     z-index: 5;
 }
 
-/* SOBRE MIM */
+/* =================================
+   SOBRE MIM
+================================= */
 
 .sobre {
     position: relative;
+
     width: 100%;
-    aspect-ratio: 16 / 9;
-    background: url('assets/images/fundo-capa-2.png') center / 100% 100% no-repeat;
+    height: 100vh;
+    height: 100svh;
+
+    background-image: url('assets/images/fundo-capa-2.png');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
-/* CURSOR METÁLICO */
+/* =================================
+   CURSOR METÁLICO
+================================= */
 
 .cursor-metalico {
     position: fixed;
+
     top: 0;
     left: 0;
+
     width: 32px;
     height: 32px;
+
     object-fit: contain;
     pointer-events: none;
+
     z-index: 99999;
     opacity: 0;
 }
 
 @media (hover: hover) and (pointer: fine) {
+
     html.cursor-ativo,
     html.cursor-ativo * {
         cursor: none !important;
     }
+
 }
 
 @media (hover: none), (pointer: coarse) {
+
     .cursor-metalico {
         display: none;
     }
+
 }
