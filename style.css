@@ -492,7 +492,7 @@ img {
 
     width: 26%;
     left: 27%;
-    top: -4%;
+    top: -14.5%;
 
     z-index: 3;
 }
@@ -512,7 +512,7 @@ img {
     position: absolute;
 
     left: 29%;
-    top: 19%;
+    top: 8.5%;
     width: 28%;
 
     display: flex;
@@ -602,7 +602,7 @@ img {
 
     max-height: 80%;
 
-    top: 2%;
+    top: -8.5%;
     left: 61%;
 
     object-fit: contain;
@@ -618,12 +618,41 @@ img {
     width: 39.5%;
     height: auto;
 
-    top: -5%;
+    top: -15.5%;
     left: 56.5%;
 
     pointer-events: none;
 
     z-index: 4;
+}
+
+/* FLUTUAÇÃO SINCRONIZADA DA FOTO E DOT ART */
+
+.foto-sobre,
+.dot-sobre {
+    animation: flutuar-sobre 7s ease-in-out infinite;
+    will-change: transform;
+}
+
+@keyframes flutuar-sobre {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    25% {
+        transform: translate(0.25vw, -0.45vw);
+    }
+
+    50% {
+        transform: translate(0, -0.9vw);
+    }
+
+    75% {
+        transform: translate(-0.25vw, -0.45vw);
+    }
+
 }
 
 /* ==================================== */
@@ -733,7 +762,9 @@ img {
 
     .foto-capa,
     .estrela,
-    .orbita {
+    .orbita,
+    .foto-sobre,
+    .dot-sobre {
         animation: none;
         transition: none;
     }
