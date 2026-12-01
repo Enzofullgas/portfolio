@@ -1,9 +1,7 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-/* =================================
-   CONFIGURAÇÕES GERAIS
-================================= */
+/* CONFIGURAÇÕES GERAIS */
 
 * {
     margin: 0;
@@ -34,9 +32,7 @@ img {
     overflow: hidden;
 }
 
-/* =================================
-   CAPA
-================================= */
+/* CAPA */
 
 .capa {
     position: relative;
@@ -50,29 +46,28 @@ img {
     background-repeat: no-repeat;
 }
 
-/* =================================
-   DOT ART
-================================= */
+/* DOT ART */
 
 .dot-art {
     position: absolute;
     pointer-events: none;
-    object-fit: contain;
     z-index: 1;
 }
 
-/* DOT ART CONTÍNUA ENTRE AS SEÇÕES */
+/* DOT ART ESQUERDA CONTÍNUA */
 
 .dot-esquerda {
-    width: 48%;
+    height: 165vh;
+    height: 165dvh;
 
-    height: 150vh;
-    height: 150dvh;
+    width: auto;
+    max-width: none;
+    max-height: none;
 
     left: -5%;
-    top: 0;
+    top: -5vh;
 
-    object-position: left top;
+    object-fit: initial;
     z-index: 1;
 }
 
@@ -81,20 +76,17 @@ img {
 .dot-direita {
     width: 27%;
     height: auto;
-
     right: -1%;
     top: -2%;
+    object-fit: contain;
 }
 
-/* =================================
-   ESTRELAS METÁLICAS
-================================= */
+/* ESTRELAS METÁLICAS */
 
 .estrela {
     position: absolute;
     width: 9%;
     height: auto;
-
     pointer-events: none;
     z-index: 3;
 }
@@ -102,39 +94,29 @@ img {
 .estrela-superior {
     top: 3%;
     left: 3%;
-
     transform: rotate(-12deg);
 }
 
 .estrela-inferior {
     right: 4%;
     bottom: 17%;
-
     transform: rotate(8deg);
 }
 
-/* =================================
-   COLAGEM DE FOTOGRAFIAS
-================================= */
+/* COLAGEM DE FOTOGRAFIAS */
 
 .colagem-capa {
     position: absolute;
-
     width: 21%;
     height: auto;
     max-height: 39%;
-
     object-fit: contain;
-
     top: 5%;
     left: 57%;
-
     z-index: 2;
 }
 
-/* =================================
-   NOME PRINCIPAL
-================================= */
+/* NOME PRINCIPAL */
 
 .nome {
     position: absolute;
@@ -142,45 +124,35 @@ img {
 
     font-family: 'Beth Ellen', cursive;
     font-weight: 400;
-
     font-size: min(7.4vw, 13vh);
     line-height: 1.15;
 
     color: #080808;
-
     z-index: 4;
     pointer-events: none;
 }
 
 .primeiro-nome {
     position: absolute;
-
     top: 18%;
     left: 25%;
-
     transform: rotate(-4deg);
 }
 
 .sobrenome {
     position: absolute;
-
     top: 39%;
     left: 44%;
-
     transform: rotate(-3deg);
 }
 
-/* =================================
-   BOTÕES DE NAVEGAÇÃO
-================================= */
+/* BOTÕES DE NAVEGAÇÃO */
 
 .menu {
     position: absolute;
-
     top: 72%;
     left: 36%;
     width: 46%;
-
     z-index: 5;
 
     display: flex;
@@ -201,7 +173,6 @@ img {
 
     width: 13vw;
     height: 4.3vh;
-
     padding: 0 0.6vw;
 
     border: 2px solid rgba(255, 255, 255, 0.75);
@@ -210,8 +181,7 @@ img {
     background: rgba(255, 255, 255, 0.32);
     backdrop-filter: blur(5px);
 
-    box-shadow:
-        inset 0 0 8px rgba(255, 255, 255, 0.5);
+    box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.5);
 
     font-family: 'Manrope', sans-serif;
     font-size: min(0.9vw, 1.8vh);
@@ -228,10 +198,7 @@ img {
 
 .menu a:hover {
     background: rgba(255, 255, 255, 0.8);
-
-    box-shadow:
-        0 0 15px rgba(255, 255, 255, 0.8);
-
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
     transform: translateY(-2px);
 }
 
@@ -240,32 +207,25 @@ img {
     outline-offset: 4px;
 }
 
-/* =================================
-   TEXTO INFERIOR
-================================= */
+/* TEXTO INFERIOR */
 
 .texto-rolagem {
     position: absolute;
-
     right: 3.5%;
     bottom: 6%;
 
     font-size: min(1.05vw, 1.9vh);
     font-weight: 800;
     line-height: 1.4;
-
     text-align: center;
 
     z-index: 5;
 }
 
-/* =================================
-   SOBRE MIM
-================================= */
+/* SOBRE MIM */
 
 .sobre {
     position: relative;
-
     width: 100%;
     height: 100vh;
     height: 100dvh;
@@ -276,13 +236,10 @@ img {
     background-repeat: no-repeat;
 }
 
-/* =================================
-   CURSOR METÁLICO
-================================= */
+/* CURSOR METÁLICO */
 
 .cursor-metalico {
     position: fixed;
-
     top: 0;
     left: 0;
 
@@ -297,18 +254,14 @@ img {
 }
 
 @media (hover: hover) and (pointer: fine) {
-
     html.cursor-ativo,
     html.cursor-ativo * {
         cursor: none !important;
     }
-
 }
 
 @media (hover: none), (pointer: coarse) {
-
     .cursor-metalico {
         display: none;
     }
-
 }
