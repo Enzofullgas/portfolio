@@ -35,61 +35,64 @@ img {
 }
 
 /* =================================
-   CAPA
+   COMPOSIÇÃO 1920 X 1080
 ================================= */
 
-.capa {
+.capa,
+.sobre {
     position: relative;
-
     width: 100%;
-    height: 100vh;
-    height: 100dvh;
+    aspect-ratio: 16 / 9;
 
-    background-image: url('assets/images/fundo-capa-1.png');
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
 }
 
 /* =================================
-   DOT ART
+   FUNDOS
 ================================= */
 
-.dot-art {
+.capa {
+    background-image: url('assets/images/fundo-capa-1.png');
+}
+
+.sobre {
+    background-image: url('assets/images/fundo-capa-2.png');
+}
+
+/* =================================
+   DOT ART ESQUERDA VETORIAL
+================================= */
+
+.dot-esquerda {
     position: absolute;
+
+    width: 45%;
+    height: auto;
+
+    left: -7%;
+    top: 3vw;
+
     pointer-events: none;
     z-index: 1;
 }
 
-/* DOT ART ESQUERDA CONTÍNUA */
-
-.dot-esquerda {
-    height: 165vh;
-    height: 165dvh;
-
-    width: auto;
-    max-width: none;
-    max-height: none;
-
-    left: -6%;
-    top: 2vh;
-
-    object-fit: initial;
-    image-rendering: auto;
-
-    z-index: 1;
-}
-
-/* DOT ART DIREITA */
+/* =================================
+   DOT ART DIREITA
+================================= */
 
 .dot-direita {
+    position: absolute;
+
     width: 27%;
     height: auto;
 
     right: -1%;
     top: -2%;
 
-    object-fit: contain;
+    pointer-events: none;
+    z-index: 1;
 }
 
 /* =================================
@@ -121,7 +124,7 @@ img {
 }
 
 /* =================================
-   COLAGEM DE FOTOGRAFIAS
+   COLAGEM
 ================================= */
 
 .colagem-capa {
@@ -129,13 +132,11 @@ img {
 
     width: 21%;
     height: auto;
-    max-height: 39%;
-
-    object-fit: contain;
 
     top: 5%;
     left: 57%;
 
+    object-fit: contain;
     z-index: 2;
 }
 
@@ -150,13 +151,13 @@ img {
     font-family: 'Beth Ellen', cursive;
     font-weight: 400;
 
-    font-size: min(8.9vw, 15.6dvh);
-    line-height: 1.15;
+    font-size: 9.8vw;
+    line-height: 1;
 
     color: #080808;
 
-    z-index: 4;
     pointer-events: none;
+    z-index: 4;
 }
 
 .primeiro-nome {
@@ -171,28 +172,28 @@ img {
 .sobrenome {
     position: absolute;
 
-    top: 34%;
-    left: 43%;
+    top: 37%;
+    left: 44%;
 
     transform: rotate(-3deg);
 }
 
 /* =================================
-   BOTÕES DE NAVEGAÇÃO
+   MENU
 ================================= */
 
 .menu {
     position: absolute;
 
-    top: 72%;
+    top: 73%;
     left: 36%;
     width: 46%;
 
-    z-index: 5;
-
     display: flex;
     flex-direction: column;
-    gap: 2vh;
+    gap: 1.4vw;
+
+    z-index: 5;
 }
 
 .menu-linha {
@@ -207,7 +208,7 @@ img {
     justify-content: center;
 
     width: 13vw;
-    height: 4.3vh;
+    height: 2.4vw;
 
     padding: 0 0.6vw;
 
@@ -221,7 +222,7 @@ img {
         inset 0 0 8px rgba(255, 255, 255, 0.5);
 
     font-family: 'Manrope', sans-serif;
-    font-size: min(0.9vw, 1.8vh);
+    font-size: 0.9vw;
     font-weight: 500;
 
     text-decoration: none;
@@ -257,30 +258,12 @@ img {
     right: 3.5%;
     bottom: 6%;
 
-    font-size: min(1.05vw, 1.9vh);
+    font-size: 1.05vw;
     font-weight: 800;
     line-height: 1.4;
 
     text-align: center;
-
     z-index: 5;
-}
-
-/* =================================
-   SOBRE MIM
-================================= */
-
-.sobre {
-    position: relative;
-
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-
-    background-image: url('assets/images/fundo-capa-2.png');
-    background-size: 100% 100%;
-    background-position: center;
-    background-repeat: no-repeat;
 }
 
 /* =================================
