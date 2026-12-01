@@ -1,21 +1,24 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Enzo Borges | Portfólio</title>
 
-    <link rel="stylesheet" href="./style.css?v=17">
+    <link rel="stylesheet" href="./style.css?v=20">
+
 </head>
 
 <body>
 
     <main class="portfolio">
 
-        <!-- DOT ART CONTÍNUA -->
+        <!-- DOT ART ESQUERDA CONTÍNUA -->
 
         <img class="dot-esquerda"
              src="assets/images/dot-art-esquerda-vetorial.svg"
@@ -25,37 +28,19 @@
 
         <section class="capa" id="inicio">
 
+            <!-- DOT ART DIREITA -->
+
             <img class="dot-direita"
                  src="assets/images/dot-art-direita.png"
                  alt="">
 
             <!-- DOT ART CENTRAL -->
 
-            <svg class="dot-centro"
-                 viewBox="0 0 64 48"
-                 aria-hidden="true"
-                 fill="#080808">
+            <img class="dot-centro"
+                 src="assets/images/dot-art-centro.svg"
+                 alt="">
 
-                <circle cx="32" cy="4" r="2"/>
-                <circle cx="32" cy="12" r="2"/>
-                <circle cx="24" cy="20" r="2"/>
-                <circle cx="32" cy="20" r="2"/>
-                <circle cx="40" cy="20" r="2"/>
-                <circle cx="8" cy="28" r="2"/>
-                <circle cx="16" cy="28" r="2"/>
-                <circle cx="24" cy="28" r="2"/>
-                <circle cx="32" cy="28" r="2"/>
-                <circle cx="40" cy="28" r="2"/>
-                <circle cx="48" cy="28" r="2"/>
-                <circle cx="56" cy="28" r="2"/>
-                <circle cx="24" cy="36" r="2"/>
-                <circle cx="32" cy="36" r="2"/>
-                <circle cx="40" cy="36" r="2"/>
-                <circle cx="32" cy="44" r="2"/>
-
-            </svg>
-
-            <!-- ESTRELAS ANIMADAS -->
+            <!-- ESTRELA SUPERIOR -->
 
             <div class="orbita orbita-superior">
 
@@ -64,6 +49,8 @@
                      alt="">
 
             </div>
+
+            <!-- ESTRELA DIREITA -->
 
             <div class="orbita orbita-inferior">
 
@@ -79,15 +66,15 @@
 
                 <img class="foto-capa foto-3"
                      src="assets/images/foto-capa-3.png"
-                     alt="Fotografia">
+                     alt="Fotografia superior">
 
                 <img class="foto-capa foto-2"
                      src="assets/images/foto-capa-2.png"
-                     alt="Fotografia">
+                     alt="Fotografia oval">
 
                 <img class="foto-capa foto-1"
                      src="assets/images/foto-capa-1.png"
-                     alt="Fotografia">
+                     alt="Fotografia no espelho">
 
             </div>
 
@@ -101,14 +88,17 @@
 
             </h1>
 
-            <!-- MENU -->
+            <!-- MENU DE NAVEGAÇÃO -->
 
-            <nav class="menu" aria-label="Navegação principal">
+            <nav class="menu"
+                 aria-label="Navegação principal">
 
                 <div class="menu-linha">
 
                     <a href="#sobre">Sobre mim</a>
+
                     <a href="#design">Design</a>
+
                     <a href="#publicidade">Publicidade</a>
 
                 </div>
@@ -116,13 +106,14 @@
                 <div class="menu-linha">
 
                     <a href="#automacao">Automação</a>
+
                     <a href="#artbook">Artbook</a>
 
                 </div>
 
             </nav>
 
-            <!-- TEXTO INFERIOR -->
+            <!-- TEXTO DE ROLAGEM -->
 
             <p class="texto-rolagem">
 
@@ -136,43 +127,44 @@
 
         <!-- PÁGINA 2 - SOBRE MIM -->
 
-        <section class="sobre pagina" id="sobre">
+        <section class="sobre" id="sobre">
 
         </section>
 
-        <!-- PÁGINA 3 - DESIGN -->
+        <!-- PÁGINA 3 - DESIGN E IDENTIDADE VISUAL -->
 
-        <section class="design pagina" id="design">
+        <section class="design" id="design">
 
         </section>
 
-        <!-- PÁGINA 4 - PUBLICIDADE -->
+        <!-- PÁGINA 4 - CONTEÚDOS DIGITAIS -->
 
-        <section class="publicidade pagina" id="publicidade">
+        <section class="publicidade" id="publicidade">
 
         </section>
 
         <!-- PÁGINA 5 - AUTOMAÇÃO -->
 
-        <section class="automacao pagina" id="automacao">
+        <section class="automacao" id="automacao">
 
         </section>
 
         <!-- PÁGINA 6 - WEBSITE E DESENVOLVIMENTO -->
 
-        <section class="desenvolvimento pagina" id="desenvolvimento">
+        <section class="desenvolvimento" id="desenvolvimento">
 
         </section>
 
         <!-- PÁGINA 7 - ARTBOOK -->
 
-        <section class="artbook pagina" id="artbook">
+        <section class="artbook" id="artbook">
 
         </section>
 
-        <!-- PÁGINA 8 - CONTINUAÇÃO ARTBOOK -->
+        <!-- PÁGINA 8 - CONTINUAÇÃO DO ARTBOOK -->
 
-        <section class="artbook-continuacao pagina">
+        <section class="artbook-continuacao"
+                 id="artbook-continuacao">
 
         </section>
 
@@ -182,62 +174,31 @@
 
     <a href="#inicio"
        class="voltar-topo"
-       id="voltarTopo"
+       id="voltar-topo"
        aria-label="Voltar ao topo"
        title="Voltar ao topo">
 
-        <svg width="25"
-             height="25"
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="28"
+             height="28"
              viewBox="0 0 24 24"
              fill="none"
-             aria-hidden="true">
+             stroke="currentColor"
+             stroke-width="1.7"
+             stroke-linecap="round"
+             stroke-linejoin="round">
 
-            <path d="M12 20V4M5 11L12 4L19 11"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"/>
+            <path d="M12 19V5"/>
+
+            <path d="M5 12L12 5L19 12"/>
 
         </svg>
 
     </a>
 
-    <!-- SCRIPT ORIGINAL -->
+    <!-- JAVASCRIPT -->
 
-    <script src="./script.js?v=17"></script>
-
-    <!-- VISIBILIDADE DO BOTÃO -->
-
-    <script>
-
-        const botaoTopo = document.getElementById('voltarTopo');
-
-        function atualizarBotaoTopo() {
-
-            const alturaCapa =
-                document.getElementById('inicio').offsetHeight;
-
-            botaoTopo.classList.toggle(
-                'visivel',
-                window.scrollY > alturaCapa * 0.45
-            );
-
-        }
-
-        window.addEventListener(
-            'scroll',
-            atualizarBotaoTopo,
-            { passive: true }
-        );
-
-        window.addEventListener(
-            'resize',
-            atualizarBotaoTopo
-        );
-
-        atualizarBotaoTopo();
-
-    </script>
+    <script src="./script.js?v=20"></script>
 
 </body>
 
