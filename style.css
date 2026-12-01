@@ -571,8 +571,26 @@ img {
     outline-offset: 4px;
 }
 
+/* NOVA DOT ART DECORATIVA */
+/* VERSÃO 38 */
+
+.dot-extra-sobre {
+    position: absolute;
+
+    width: 3.5%;
+    height: auto;
+
+    left: 24%;
+    top: 21.5%;
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+
+    z-index: 2;
+}
+
 /* TEXTO DE APRESENTAÇÃO */
-/* VERSÃO 37 - POSIÇÃO VERTICAL AJUSTADA */
 
 .apresentacao-sobre {
     position: absolute;
@@ -722,7 +740,9 @@ img {
     outline-offset: 4px;
 }
 
-/* CURSOR METÁLICO */
+/* ==================================== */
+/* CURSOR METÁLICO COM DOIS ESTADOS      */
+/* ==================================== */
 
 .cursor-metalico {
     position: fixed;
@@ -733,14 +753,56 @@ img {
     width: 32px;
     height: 32px;
 
-    object-fit: contain;
-
     pointer-events: none;
 
     z-index: 99999;
 
     opacity: 0;
+
+    will-change: transform;
 }
+
+/* CONFIGURAÇÃO DAS DUAS IMAGENS */
+
+.cursor-metalico img {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+}
+
+/* CURSOR PADRÃO */
+
+.cursor-normal {
+    opacity: 1;
+}
+
+/* CURSOR DE MÃOZINHA */
+
+.cursor-maozinha {
+    opacity: 0;
+
+    transform: translate(-8px, -2px);
+}
+
+/* ESTADO INTERATIVO */
+
+.cursor-metalico.interativo .cursor-normal {
+    opacity: 0;
+}
+
+.cursor-metalico.interativo .cursor-maozinha {
+    opacity: 1;
+}
+
+/* ESCONDER O CURSOR ORIGINAL DO NAVEGADOR */
 
 @media (hover: hover) and (pointer: fine) {
 
@@ -750,6 +812,8 @@ img {
     }
 
 }
+
+/* DESATIVAR CURSOR PERSONALIZADO NO CELULAR */
 
 @media (hover: none), (pointer: coarse) {
 
