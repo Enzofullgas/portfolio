@@ -46,148 +46,105 @@ img {
     -webkit-user-drag: none;
 }
 
-/* FUNDO CONTÍNUO */
+/* PORTFÓLIO CONTÍNUO */
 
 .portfolio {
     position: relative;
     width: 100%;
     isolation: isolate;
     overflow: hidden;
-
+    container-type: inline-size;
     background-color: #f8f4f0;
-    background-image: url('assets/images/textura.png');
-
-    background-repeat: repeat-y;
-    background-size: 100% auto;
-    background-position: center top;
 }
 
-/* OITO PÁGINAS */
+/* FUNDO CONTÍNUO */
+
+.fundo-continuo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* TEXTURA DE PAPEL SEM DEFORMAÇÃO */
+
+.textura-papel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    pointer-events: none;
+}
+
+/* REPETIÇÃO DA TEXTURA */
+
+.papel {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    flex-shrink: 0;
+
+    background-image: url('assets/images/fundo-base.png');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* ESPELHAMENTO VERTICAL DO PAPEL */
+
+.papel:nth-child(even) {
+    transform: scaleY(-1);
+}
+
+/* BLURS ROSAS PERSONALIZADOS */
+
+/*
+    X = posição horizontal em todo o site
+    Y = posição vertical em todo o site
+    Tamanho = porcentagem da largura do site
+
+    As coordenadas são definidas exclusivamente
+    no index.html.
+*/
+
+.blur {
+    position: absolute;
+
+    left: var(--x);
+    top: var(--y);
+
+    width: var(--tamanho);
+
+    aspect-ratio: 1 / 1;
+
+    background-image: url('assets/images/blur-rosa.png');
+
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    transform: translate(-50%, -50%);
+
+    opacity: 1;
+
+    pointer-events: none;
+}
+
+/* ESTRUTURA DAS OITO PÁGINAS */
 
 .pagina {
     position: relative;
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
+
     margin: 0;
     padding: 0;
-    border: 0;
+
     background: transparent;
-}
-
-/* CAMADA CONTÍNUA DE BLURS */
-
-.camada-blurs {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-}
-
-.blur {
-    position: absolute;
-
-    width: var(--tamanho, 40%);
-    aspect-ratio: 1 / 1;
-
-    left: var(--x);
-    top: var(--y);
-
-    transform: translate(-50%, -50%);
-
-    background-image: url('assets/images/blur-rosa.png');
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-
-    opacity: var(--opacidade, 1);
-}
-
-/* POSICIONAMENTO PERSONALIZADO DOS BLURS */
-
-.b1 {
-    --x: 53%;
-    --y: 0%;
-    --tamanho: 43%;
-}
-
-.b2 {
-    --x: 4%;
-    --y: 12.5%;
-    --tamanho: 64%;
-}
-
-.b3 {
-    --x: 83%;
-    --y: 9.4%;
-    --tamanho: 45%;
-}
-
-.b4 {
-    --x: 26%;
-    --y: 24.6%;
-    --tamanho: 45%;
-}
-
-.b5 {
-    --x: 98%;
-    --y: 31%;
-    --tamanho: 48%;
-}
-
-.b6 {
-    --x: 12.9%;
-    --y: 40.4%;
-    --tamanho: 48%;
-}
-
-.b7 {
-    --x: 95.2%;
-    --y: 46.1%;
-    --tamanho: 42%;
-}
-
-.b8 {
-    display: block;
-    --x: 11.7%;
-    --y: 53.3%;
-    --tamanho: 56%;
-}
-
-.b9 {
-    --x: 9.6%;
-    --y: 68.5%;
-    --tamanho: 42%;
-}
-
-.b10 {
-    --x: 89.6%;
-    --y: 63.7%;
-    --tamanho: 60%;
-}
-
-.b11 {
-    --x: 77.4%;
-    --y: 76.3%;
-    --tamanho: 35%;
-}
-
-.b12 {
-    --x: 12.7%;
-    --y: 86.3%;
-    --tamanho: 57%;
-}
-
-.b13 {
-    --x: 93.4%;
-    --y: 95%;
-    --tamanho: 50%;
-}
-
-/* BLUR EXCLUÍDO */
-
-.b14 {
-    display: none;
 }
 
 /* DOT ART ESQUERDA CONTÍNUA */
@@ -214,7 +171,7 @@ img {
     z-index: 1;
 }
 
-/* DOT ART CENTRAL */
+/* PEQUENA DOT ART CENTRAL */
 
 .dot-centro {
     position: absolute;
@@ -257,6 +214,7 @@ img {
     pointer-events: auto;
 
     scale: 1;
+
     transition: scale 0.4s ease;
 
     animation: girar-estrela 15s linear infinite;
@@ -327,6 +285,7 @@ img {
     pointer-events: auto;
 
     scale: 1;
+
     transition: scale 0.4s ease;
 }
 
@@ -429,6 +388,7 @@ img {
     line-height: 1;
 
     color: #080808;
+
     pointer-events: none;
     z-index: 4;
 }
@@ -475,16 +435,17 @@ img {
 
     width: 13vw;
     height: 2.4vw;
+
     padding: 0 0.6vw;
 
     border: 2px solid rgba(255, 255, 255, 0.75);
     border-radius: 100px;
 
     background: rgba(255, 255, 255, 0.32);
+
     backdrop-filter: blur(5px);
 
-    box-shadow:
-        inset 0 0 8px rgba(255, 255, 255, 0.5);
+    box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.5);
 
     font-family: 'Manrope', sans-serif;
     font-size: 0.9vw;
@@ -501,7 +462,9 @@ img {
 
 .menu a:hover {
     background: rgba(255, 255, 255, 0.8);
+
     box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+
     transform: translateY(-2px);
 }
 
@@ -510,19 +473,20 @@ img {
     outline-offset: 4px;
 }
 
-/* TEXTO DE ROLAGEM - BABY DOLL */
+/* TEXTO DE ROLAGEM */
 
 .texto-rolagem {
     position: absolute;
-    right: 4.5%;
+    right: 5%;
     top: 73%;
 
     font-family: 'Baby Doll', cursive;
     font-size: 1.15vw;
     font-weight: 400;
-    line-height: 1.5;
 
+    line-height: 1.5;
     text-align: center;
+
     z-index: 5;
 }
 
@@ -530,38 +494,42 @@ img {
 
 .voltar-topo {
     position: fixed;
-    right: 30px;
-    bottom: 30px;
 
-    width: 58px;
-    height: 58px;
+    right: 28px;
+    bottom: 28px;
+
+    width: 62px;
+    height: 62px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    color: #080808;
-
     border: 2px solid rgba(255, 255, 255, 0.85);
     border-radius: 50%;
 
-    background: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.42);
+
     backdrop-filter: blur(8px);
 
-    box-shadow:
-        inset 0 0 8px rgba(255, 255, 255, 0.45);
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.5);
 
-    z-index: 999;
+    color: #080808;
+
+    z-index: 1000;
+
+    cursor: pointer;
 
     opacity: 0;
     visibility: hidden;
+
     transform: translateY(12px);
 
     transition:
-        opacity 0.35s ease,
-        visibility 0.35s,
-        transform 0.35s ease,
-        background 0.25s ease;
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        transform 0.3s ease,
+        background 0.3s ease;
 }
 
 .voltar-topo.visivel {
@@ -575,10 +543,16 @@ img {
     transform: translateY(-4px);
 }
 
+.voltar-topo:focus-visible {
+    outline: 2px solid #333;
+    outline-offset: 4px;
+}
+
 /* CURSOR METÁLICO */
 
 .cursor-metalico {
     position: fixed;
+
     top: 0;
     left: 0;
 
@@ -586,9 +560,11 @@ img {
     height: 32px;
 
     object-fit: contain;
+
     pointer-events: none;
 
     z-index: 99999;
+
     opacity: 0;
 }
 
@@ -626,6 +602,11 @@ img {
 
     .foto-capa {
         transform: rotate(var(--rotacao));
+    }
+
+    .voltar-topo,
+    .menu a {
+        transition: none;
     }
 
 }
