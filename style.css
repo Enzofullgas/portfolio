@@ -1,6 +1,9 @@
-/* Configurações gerais do portfólio */
 
 @import url('https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* =================================
+   CONFIGURAÇÕES GERAIS
+================================= */
 
 * {
     margin: 0;
@@ -14,9 +17,247 @@ html {
 
 body {
     font-family: 'Manrope', sans-serif;
+    background-color: #f3f0eb;
+    color: #080808;
     overflow-x: hidden;
 }
 
-h1, h2 {
+img {
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* =================================
+   CAPA
+================================= */
+
+.capa {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    background-image: url('assets/images/fundo-capa-1.png');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* =================================
+   DOT ART
+================================= */
+
+.dot-art {
+    position: absolute;
+    height: auto;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.dot-esquerda {
+    width: 34%;
+    left: 4%;
+    top: 9%;
+}
+
+.dot-direita {
+    width: 22%;
+    right: 1%;
+    top: 3%;
+}
+
+/* =================================
+   ESTRELAS METÁLICAS
+================================= */
+
+.estrela {
+    position: absolute;
+    height: auto;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.estrela-superior {
+    width: 10%;
+    top: 4%;
+    left: 3%;
+    transform: rotate(-12deg);
+}
+
+.estrela-inferior {
+    width: 10%;
+    right: 5%;
+    bottom: 17%;
+    transform: rotate(8deg);
+}
+
+/* =================================
+   COLAGEM DE FOTOGRAFIAS
+================================= */
+
+.colagem-capa {
+    position: absolute;
+    width: 23%;
+    height: auto;
+    top: 5%;
+    left: 57%;
+    z-index: 2;
+}
+
+/* =================================
+   NOME PRINCIPAL
+================================= */
+
+.nome {
+    position: absolute;
+    inset: 0;
     font-family: 'Beth Ellen', cursive;
+    font-weight: 400;
+    font-size: 10.2vw;
+    line-height: 1.35;
+    color: #080808;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.primeiro-nome {
+    position: absolute;
+    top: 13%;
+    left: 25%;
+    transform: rotate(-4deg);
+}
+
+.sobrenome {
+    position: absolute;
+    top: 40%;
+    left: 44%;
+    transform: rotate(-3deg);
+}
+
+/* =================================
+   BOTÕES DE NAVEGAÇÃO
+================================= */
+
+.menu {
+    position: absolute;
+    top: 73%;
+    left: 36%;
+    width: 47%;
+    z-index: 5;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1vw;
+}
+
+.menu-linha {
+    display: flex;
+    justify-content: center;
+    gap: 1.5vw;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 13.5vw;
+    padding: 0.4vw 0.7vw;
+
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    border-radius: 100px;
+
+    background: rgba(255, 255, 255, 0.32);
+    backdrop-filter: blur(5px);
+
+    box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.5);
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.15vw;
+    font-weight: 500;
+
+    text-decoration: none;
+    color: #383232;
+
+    transition: background 0.25s, box-shadow 0.25s;
+}
+
+.menu a:hover {
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.7);
+}
+
+.menu a:focus-visible {
+    outline: 2px solid #333;
+    outline-offset: 4px;
+}
+
+/* =================================
+   TEXTO INFERIOR
+================================= */
+
+.texto-rolagem {
+    position: absolute;
+    right: 3.5%;
+    bottom: 6%;
+
+    font-size: 1.15vw;
+    font-weight: 800;
+    line-height: 1.4;
+    text-align: center;
+
+    z-index: 5;
+}
+
+/* =================================
+   FUNDO DA SEGUNDA SEÇÃO
+================================= */
+
+.sobre {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    background-image: url('assets/images/fundo-capa-2.png');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* =================================
+   CURSOR METÁLICO
+================================= */
+
+.cursor-metalico {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 32px;
+    height: 32px;
+
+    object-fit: contain;
+    pointer-events: none;
+
+    z-index: 99999;
+    opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    html.cursor-ativo,
+    html.cursor-ativo * {
+        cursor: none !important;
+    }
+
+}
+
+@media (hover: none), (pointer: coarse) {
+
+    .cursor-metalico {
+        display: none;
+    }
+
 }
