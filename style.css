@@ -78,7 +78,7 @@ img {
     z-index: 1;
 }
 
-/* NOVA DOT ART CENTRAL */
+/* DOT ART CENTRAL */
 
 .dot-centro {
     position: absolute;
@@ -98,30 +98,127 @@ img {
     height: auto;
     pointer-events: none;
     z-index: 3;
+    transform-origin: center;
 }
 
 .estrela-superior {
     top: 2%;
     left: 3%;
     transform: rotate(-12deg);
+    animation: girar-estrela-superior 24s linear infinite;
 }
 
 .estrela-inferior {
     right: 5%;
     top: 64%;
     transform: rotate(8deg);
+    animation: girar-estrela-inferior 30s linear infinite;
 }
 
-/* COLAGEM */
+/* ANIMAÇÕES DAS ESTRELAS */
+
+@keyframes girar-estrela-superior {
+    from {
+        transform: rotate(-12deg);
+    }
+
+    to {
+        transform: rotate(348deg);
+    }
+}
+
+@keyframes girar-estrela-inferior {
+    from {
+        transform: rotate(8deg);
+    }
+
+    to {
+        transform: rotate(-352deg);
+    }
+}
+
+/* COLAGEM DE FOTOGRAFIAS */
 
 .colagem-capa {
     position: absolute;
     width: 19%;
-    height: auto;
+    aspect-ratio: 1 / 1;
     top: 4%;
     left: 57%;
-    object-fit: contain;
     z-index: 2;
+}
+
+.foto-capa {
+    position: absolute;
+    height: auto;
+    object-fit: contain;
+    pointer-events: none;
+    transform-origin: center;
+}
+
+/* FOTO SUPERIOR ESQUERDA */
+
+.foto-3 {
+    width: 49%;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    transform: rotate(-5deg);
+    animation: flutuar-foto-3 6s ease-in-out infinite;
+}
+
+/* FOTO OVAL DIREITA */
+
+.foto-2 {
+    width: 61%;
+    top: 13%;
+    left: 43%;
+    z-index: 2;
+    transform: rotate(3deg);
+    animation: flutuar-foto-2 8s ease-in-out infinite;
+}
+
+/* FOTO INFERIOR ESQUERDA */
+
+.foto-1 {
+    width: 43%;
+    top: 49%;
+    left: 15%;
+    z-index: 3;
+    transform: rotate(-2deg);
+    animation: flutuar-foto-1 7s ease-in-out infinite;
+}
+
+/* ANIMAÇÕES DAS FOTOGRAFIAS */
+
+@keyframes flutuar-foto-3 {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-0.6vw) rotate(-8deg);
+    }
+}
+
+@keyframes flutuar-foto-2 {
+    0%, 100% {
+        transform: translateY(0) rotate(3deg);
+    }
+
+    50% {
+        transform: translateY(0.7vw) rotate(6deg);
+    }
+}
+
+@keyframes flutuar-foto-1 {
+    0%, 100% {
+        transform: translate(0, 0) rotate(-2deg);
+    }
+
+    50% {
+        transform: translate(-0.35vw, 0.5vw) rotate(1deg);
+    }
 }
 
 /* NOME PRINCIPAL */
@@ -219,7 +316,7 @@ img {
     z-index: 5;
 }
 
-/* AJUSTE PARA TELAS DE COMPUTADOR MAIS BAIXAS */
+/* AJUSTE PARA TELAS MAIS BAIXAS */
 
 @media (min-width: 900px) and (min-aspect-ratio: 16/9) {
 
@@ -262,4 +359,23 @@ img {
     .cursor-metalico {
         display: none;
     }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .estrela,
+    .foto-capa {
+        animation: none;
+    }
+
+    .menu a {
+        transition: none;
+    }
+
 }
