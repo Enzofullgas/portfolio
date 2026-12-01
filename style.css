@@ -54,14 +54,14 @@ img {
     background-image: url('assets/images/fundo-capa-2.png');
 }
 
-/* DOT ART ESQUERDA VETORIAL */
+/* DOT ART ESQUERDA */
 
 .dot-esquerda {
     position: absolute;
-    width: 45%;
+    width: 36%;
     height: auto;
-    left: -7%;
-    top: 3vw;
+    left: -1%;
+    top: 2.5vw;
     pointer-events: none;
     z-index: 1;
 }
@@ -70,33 +70,45 @@ img {
 
 .dot-direita {
     position: absolute;
-    width: 27%;
+    width: 24%;
     height: auto;
-    right: -1%;
+    right: 0;
     top: -2%;
     pointer-events: none;
     z-index: 1;
+}
+
+/* NOVA DOT ART CENTRAL */
+
+.dot-centro {
+    position: absolute;
+    width: 4.5%;
+    height: auto;
+    top: 7%;
+    left: 45%;
+    pointer-events: none;
+    z-index: 3;
 }
 
 /* ESTRELAS METÁLICAS */
 
 .estrela {
     position: absolute;
-    width: 9%;
+    width: 8%;
     height: auto;
     pointer-events: none;
     z-index: 3;
 }
 
 .estrela-superior {
-    top: 3%;
+    top: 2%;
     left: 3%;
     transform: rotate(-12deg);
 }
 
 .estrela-inferior {
-    right: 4%;
-    bottom: 17%;
+    right: 5%;
+    top: 64%;
     transform: rotate(8deg);
 }
 
@@ -104,9 +116,9 @@ img {
 
 .colagem-capa {
     position: absolute;
-    width: 21%;
+    width: 19%;
     height: auto;
-    top: 5%;
+    top: 4%;
     left: 57%;
     object-fit: contain;
     z-index: 2;
@@ -119,7 +131,7 @@ img {
     inset: 0;
     font-family: 'Beth Ellen', cursive;
     font-weight: 400;
-    font-size: 9.8vw;
+    font-size: 8.8vw;
     line-height: 1;
     color: #080808;
     pointer-events: none;
@@ -144,12 +156,12 @@ img {
 
 .menu {
     position: absolute;
-    top: 67%;
+    top: 70%;
     left: 36%;
     width: 46%;
     display: flex;
     flex-direction: column;
-    gap: 1.4vw;
+    gap: 0.8vw;
     z-index: 5;
 }
 
@@ -193,17 +205,36 @@ img {
     outline-offset: 4px;
 }
 
-/* TEXTO INFERIOR */
+/* TEXTO DE ROLAGEM */
 
 .texto-rolagem {
     position: absolute;
     right: 3.5%;
-    bottom: 19%;
-    font-size: 1.05vw;
+    top: 82%;
+    width: 23%;
+    font-size: 0.85vw;
     font-weight: 800;
     line-height: 1.4;
     text-align: center;
     z-index: 5;
+}
+
+/* AJUSTE PARA TELAS DE COMPUTADOR MAIS BAIXAS */
+
+@media (min-width: 900px) and (min-aspect-ratio: 16/9) {
+
+    .menu {
+        top: 65%;
+    }
+
+    .estrela-inferior {
+        top: 58%;
+    }
+
+    .texto-rolagem {
+        top: 75%;
+    }
+
 }
 
 /* CURSOR METÁLICO */
