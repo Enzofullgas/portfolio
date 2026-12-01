@@ -55,9 +55,7 @@ img {
     overflow: hidden;
 
     background-color: #f8f4f0;
-
-    background-image:
-        url('assets/images/textura.png');
+    background-image: url('assets/images/textura.png');
 
     background-repeat: repeat-y;
     background-size: 100% auto;
@@ -97,9 +95,7 @@ img {
 
     transform: translate(-50%, -50%);
 
-    background-image:
-        url('assets/images/blur-rosa.png');
-
+    background-image: url('assets/images/blur-rosa.png');
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
@@ -107,7 +103,7 @@ img {
     opacity: var(--opacidade, 1);
 }
 
-/* BLURS - CAPA */
+/* POSICIONAMENTO PERSONALIZADO DOS BLURS */
 
 .b1 {
     --x: 53%;
@@ -118,7 +114,7 @@ img {
 .b2 {
     --x: 4%;
     --y: 12.5%;
-    --tamanho: 48%;
+    --tamanho: 64%;
 }
 
 .b3 {
@@ -127,15 +123,11 @@ img {
     --tamanho: 45%;
 }
 
-/* BLURS - SOBRE MIM */
-
 .b4 {
     --x: 26%;
     --y: 24.6%;
     --tamanho: 45%;
 }
-
-/* BLURS - DESIGN */
 
 .b5 {
     --x: 98%;
@@ -143,66 +135,59 @@ img {
     --tamanho: 48%;
 }
 
-/* BLURS - PUBLICIDADE */
-
 .b6 {
-    --x: 6%;
-    --y: 46%;
-    --tamanho: 43%;
+    --x: 12.9%;
+    --y: 40.4%;
+    --tamanho: 48%;
 }
 
 .b7 {
-    --x: 96%;
-    --y: 44%;
-    --tamanho: 37%;
-}
-
-/* BLURS - AUTOMAÇÃO */
-
-.b8 {
-    --x: 9%;
-    --y: 50%;
-    --tamanho: 32%;
-}
-
-.b9 {
-    --x: 76%;
-    --y: 56.5%;
-    --tamanho: 45%;
-}
-
-/* BLURS - WEBSITE */
-
-.b10 {
-    --x: 15%;
-    --y: 66%;
+    --x: 95.2%;
+    --y: 46.1%;
     --tamanho: 42%;
 }
 
-.b11 {
-    --x: 94%;
-    --y: 71%;
-    --tamanho: 39%;
+.b8 {
+    display: block;
+    --x: 11.7%;
+    --y: 53.3%;
+    --tamanho: 56%;
 }
 
-/* BLURS - ARTBOOK */
+.b9 {
+    --x: 9.6%;
+    --y: 68.5%;
+    --tamanho: 42%;
+}
 
-.b12 {
-    --x: 50%;
-    --y: 77%;
+.b10 {
+    --x: 89.6%;
+    --y: 63.7%;
+    --tamanho: 60%;
+}
+
+.b11 {
+    --x: 77.4%;
+    --y: 76.3%;
     --tamanho: 35%;
 }
 
-.b13 {
-    --x: 5%;
-    --y: 87.5%;
-    --tamanho: 44%;
+.b12 {
+    --x: 12.7%;
+    --y: 86.3%;
+    --tamanho: 57%;
 }
 
-.b14 {
-    --x: 95%;
-    --y: 87.5%;
+.b13 {
+    --x: 93.4%;
+    --y: 95%;
     --tamanho: 50%;
+}
+
+/* BLUR EXCLUÍDO */
+
+.b14 {
+    display: none;
 }
 
 /* DOT ART ESQUERDA CONTÍNUA */
@@ -333,11 +318,14 @@ img {
     pointer-events: none;
 }
 
+/* CONFIGURAÇÕES DAS FOTOS */
+
 .foto-capa {
     position: absolute;
     height: auto;
     object-fit: contain;
     pointer-events: auto;
+
     scale: 1;
     transition: scale 0.4s ease;
 }
@@ -349,7 +337,9 @@ img {
     top: 0;
     left: 0;
     z-index: 2;
+
     --rotacao: -7deg;
+
     animation: flutuar-foto 7s ease-in-out infinite;
 }
 
@@ -360,7 +350,9 @@ img {
     top: 12%;
     left: 40%;
     z-index: 1;
+
     --rotacao: 5deg;
+
     animation: flutuar-foto 8s ease-in-out infinite;
     animation-delay: -2s;
 }
@@ -372,7 +364,9 @@ img {
     top: 43%;
     left: 14%;
     z-index: 3;
+
     --rotacao: -2deg;
+
     animation: flutuar-foto 6s ease-in-out infinite;
     animation-delay: -3s;
 }
@@ -428,10 +422,12 @@ img {
 .nome {
     position: absolute;
     inset: 0;
+
     font-family: 'Beth Ellen', cursive;
     font-weight: 400;
     font-size: 8.5vw;
     line-height: 1;
+
     color: #080808;
     pointer-events: none;
     z-index: 4;
@@ -493,6 +489,7 @@ img {
     font-family: 'Manrope', sans-serif;
     font-size: 0.9vw;
     font-weight: 500;
+
     text-decoration: none;
     color: #383232;
 
@@ -513,7 +510,7 @@ img {
     outline-offset: 4px;
 }
 
-/* TEXTO DE ROLAGEM */
+/* TEXTO DE ROLAGEM - BABY DOLL */
 
 .texto-rolagem {
     position: absolute;
@@ -524,8 +521,8 @@ img {
     font-size: 1.15vw;
     font-weight: 400;
     line-height: 1.5;
-    text-align: center;
 
+    text-align: center;
     z-index: 5;
 }
 
@@ -584,10 +581,13 @@ img {
     position: fixed;
     top: 0;
     left: 0;
+
     width: 32px;
     height: 32px;
+
     object-fit: contain;
     pointer-events: none;
+
     z-index: 99999;
     opacity: 0;
 }
