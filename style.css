@@ -1,131 +1,413 @@
 
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+@import url('https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-    <title>Enzo Borges | Portfólio</title>
+/* CONFIGURAÇÕES GERAIS */
 
-    <link rel="stylesheet" href="./style.css?v=14">
-</head>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-<body>
+html {
+    scroll-behavior: smooth;
+}
 
-    <main class="portfolio">
+body {
+    font-family: 'Manrope', sans-serif;
+    background: #f3f0eb;
+    color: #080808;
+    overflow-x: hidden;
+}
 
-        <!-- DOT ART CONTÍNUA -->
+img {
+    user-select: none;
+    -webkit-user-drag: none;
+}
 
-        <img class="dot-esquerda"
-             src="assets/images/dot-art-esquerda-vetorial.svg"
-             alt="">
+.portfolio {
+    position: relative;
+    width: 100%;
+    isolation: isolate;
+    overflow: hidden;
+}
 
-        <!-- CAPA -->
+/* COMPOSIÇÃO 1920 X 1080 */
 
-        <section class="capa" id="inicio">
+.capa,
+.sobre {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
 
-            <!-- DOT ARTS -->
+/* FUNDOS */
 
-            <img class="dot-direita"
-                 src="assets/images/dot-art-direita.png"
-                 alt="">
+.capa {
+    background-image: url('assets/images/fundo-capa-1.png');
+}
 
-            <img class="dot-centro"
-                 src="assets/images/dot-art-centro.svg"
-                 alt="">
+.sobre {
+    background-image: url('assets/images/fundo-capa-2.png');
+}
 
-            <!-- ESTRELAS METÁLICAS -->
+/* DOT ART ESQUERDA CONTÍNUA */
 
-            <div class="orbita orbita-superior">
+.dot-esquerda {
+    position: absolute;
+    width: 38%;
+    height: auto;
+    left: -5%;
+    top: 3vw;
+    pointer-events: none;
+    z-index: 1;
+}
 
-                <img class="estrela estrela-superior"
-                     src="assets/images/estrela.png"
-                     alt="">
+/* DOT ART DIREITA */
 
-            </div>
+.dot-direita {
+    position: absolute;
+    width: 27%;
+    height: auto;
+    right: -1%;
+    top: -2%;
+    pointer-events: none;
+    z-index: 1;
+}
 
-            <div class="orbita orbita-inferior">
+/* PEQUENA DOT ART CENTRAL */
 
-                <img class="estrela estrela-inferior"
-                     src="assets/images/estrela.png"
-                     alt="">
+.dot-centro {
+    position: absolute;
+    width: 3.5%;
+    height: auto;
+    top: 9%;
+    left: 45%;
+    pointer-events: none;
+    z-index: 2;
+}
 
-            </div>
+/* ESTRELAS METÁLICAS */
 
-            <!-- COLAGEM DE FOTOGRAFIAS -->
+.orbita {
+    position: absolute;
+    aspect-ratio: 1 / 1;
+    z-index: 5;
+    pointer-events: none;
+}
 
-            <div class="colagem-capa">
+.orbita-superior {
+    width: 9%;
+    top: 3%;
+    left: 3%;
+    animation: orbita-suave 9s linear infinite;
+}
 
-                <img class="foto-capa foto-3"
-                     src="assets/images/foto-capa-3.png"
-                     alt="Fotografia com moldura de renda">
+.orbita-inferior {
+    width: 11.5%;
+    top: 48%;
+    right: 6%;
+    animation: orbita-suave 11s linear infinite reverse;
+}
 
-                <img class="foto-capa foto-2"
-                     src="assets/images/foto-capa-2.png"
-                     alt="Fotografia com moldura oval">
+.estrela {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: auto;
+    scale: 1;
+    transition: scale 0.4s ease;
+    animation: girar-estrela 15s linear infinite;
+}
 
-                <img class="foto-capa foto-1"
-                     src="assets/images/foto-capa-1.png"
-                     alt="Fotografia no espelho">
+.estrela-inferior {
+    animation-direction: reverse;
+}
 
-            </div>
+/* ÓRBITA DAS ESTRELAS */
 
-            <!-- NOME PRINCIPAL -->
+@keyframes orbita-suave {
+    0% {
+        transform: translate(0, -0.6vw);
+    }
 
-            <h1 class="nome">
+    25% {
+        transform: translate(0.8vw, 0);
+    }
 
-                <span class="primeiro-nome">Enzo</span>
+    50% {
+        transform: translate(0, 0.6vw);
+    }
 
-                <span class="sobrenome">Borges</span>
+    75% {
+        transform: translate(-0.8vw, 0);
+    }
 
-            </h1>
+    100% {
+        transform: translate(0, -0.6vw);
+    }
+}
 
-            <!-- MENU DE NAVEGAÇÃO -->
+/* ROTAÇÃO DAS ESTRELAS */
 
-            <nav class="menu"
-                 aria-label="Navegação principal">
+@keyframes girar-estrela {
+    from {
+        transform: rotate(0deg);
+    }
 
-                <div class="menu-linha">
+    to {
+        transform: rotate(360deg);
+    }
+}
 
-                    <a href="#sobre">Sobre mim</a>
+/* COLAGEM DE FOTOGRAFIAS */
 
-                    <a href="#design">Design</a>
+.colagem-capa {
+    position: absolute;
+    width: 23%;
+    height: 43%;
+    top: 3%;
+    left: 50.5%;
+    z-index: 3;
+    pointer-events: none;
+}
 
-                    <a href="#publicidade">Publicidade</a>
+/* CONFIGURAÇÕES DAS FOTOS */
 
-                </div>
+.foto-capa {
+    position: absolute;
+    height: auto;
+    object-fit: contain;
+    pointer-events: auto;
+    scale: 1;
+    transition: scale 0.4s ease;
+}
 
-                <div class="menu-linha">
+/* FOTO SUPERIOR ESQUERDA */
 
-                    <a href="#automacao">Automação</a>
+.foto-3 {
+    width: 49%;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    --rotacao: -7deg;
+    animation: flutuar-foto 7s ease-in-out infinite;
+}
 
-                    <a href="#artbook">Artbook</a>
+/* FOTO OVAL */
 
-                </div>
+.foto-2 {
+    width: 62%;
+    top: 12%;
+    left: 40%;
+    z-index: 1;
+    --rotacao: 5deg;
+    animation: flutuar-foto 8s ease-in-out infinite;
+    animation-delay: -2s;
+}
 
-            </nav>
+/* FOTO DO ESPELHO */
 
-            <!-- TEXTO DE ROLAGEM -->
+.foto-1 {
+    width: 40%;
+    top: 43%;
+    left: 14%;
+    z-index: 3;
+    --rotacao: -2deg;
+    animation: flutuar-foto 6s ease-in-out infinite;
+    animation-delay: -3s;
+}
 
-            <p class="texto-rolagem">
+/* MOVIMENTO DAS FOTOGRAFIAS */
 
-                Role para baixo para me conhecer e
-                <br>
-                conhecer meu trabalho
+@keyframes flutuar-foto {
+    0%,
+    100% {
+        transform:
+            translate(0, 0)
+            rotate(var(--rotacao));
+    }
 
-            </p>
+    25% {
+        transform:
+            translate(0.35vw, -0.4vw)
+            rotate(calc(var(--rotacao) + 2deg));
+    }
 
-        </section>
+    50% {
+        transform:
+            translate(0, -0.8vw)
+            rotate(calc(var(--rotacao) + 1deg));
+    }
 
-        <!-- SOBRE MIM -->
+    75% {
+        transform:
+            translate(-0.35vw, -0.4vw)
+            rotate(calc(var(--rotacao) - 2deg));
+    }
+}
 
-        <section class="sobre" id="sobre">
+/* INTERAÇÃO COM O CURSOR */
 
-        </section>
+@media (hover: hover) and (pointer: fine) {
 
-    </main>
+    .foto-capa:hover {
+        scale: 1.12;
+        z-index: 10;
+    }
 
-    <script src="./script.js?v=8"></script>
+    .estrela:hover {
+        scale: 1.20;
+    }
 
-</body>
-</html>
+}
+
+/* NOME PRINCIPAL */
+
+.nome {
+    position: absolute;
+    inset: 0;
+    font-family: 'Beth Ellen', cursive;
+    font-weight: 400;
+    font-size: 8.5vw;
+    line-height: 1;
+    color: #080808;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.primeiro-nome {
+    position: absolute;
+    top: 15%;
+    left: 25%;
+    transform: rotate(-4deg);
+}
+
+.sobrenome {
+    position: absolute;
+    top: 36%;
+    left: 44%;
+    transform: rotate(-3deg);
+}
+
+/* MENU DE NAVEGAÇÃO */
+
+.menu {
+    position: absolute;
+    top: 64%;
+    left: 36%;
+    width: 46%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9vw;
+    z-index: 6;
+}
+
+.menu-linha {
+    display: flex;
+    justify-content: center;
+    gap: 1.5vw;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 13vw;
+    height: 2.4vw;
+    padding: 0 0.6vw;
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.32);
+    backdrop-filter: blur(5px);
+    box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.5);
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.9vw;
+    font-weight: 500;
+    text-decoration: none;
+    color: #383232;
+    transition:
+        background 0.25s,
+        box-shadow 0.25s,
+        transform 0.25s;
+}
+
+.menu a:hover {
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+    transform: translateY(-2px);
+}
+
+.menu a:focus-visible {
+    outline: 2px solid #333;
+    outline-offset: 4px;
+}
+
+/* TEXTO DE ROLAGEM */
+
+.texto-rolagem {
+    position: absolute;
+    right: 3.5%;
+    top: 76%;
+    font-size: 0.95vw;
+    font-weight: 800;
+    line-height: 1.4;
+    text-align: center;
+    z-index: 5;
+}
+
+/* CURSOR METÁLICO */
+
+.cursor-metalico {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 99999;
+    opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    html.cursor-ativo,
+    html.cursor-ativo * {
+        cursor: none !important;
+    }
+
+}
+
+@media (hover: none), (pointer: coarse) {
+
+    .cursor-metalico {
+        display: none;
+    }
+
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .foto-capa,
+    .estrela,
+    .orbita {
+        animation: none;
+        transition: none;
+    }
+
+    .foto-capa {
+        transform: rotate(var(--rotacao));
+    }
+
+}
