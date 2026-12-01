@@ -1,84 +1,149 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Enzo Borges | Portfólio</title>
 
-    <link rel="stylesheet" href="./style.css?v=20">
-
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <main class="portfolio">
+    <main class="portfolio" id="topo">
 
-        <!-- DOT ART ESQUERDA CONTÍNUA -->
+        <!-- FUNDO CONTÍNUO -->
 
-        <img class="dot-esquerda"
-             src="assets/images/dot-art-esquerda-vetorial.svg"
-             alt="">
+        <div class="fundo-continuo" aria-hidden="true">
+
+            <!-- PÁGINA 1 -->
+
+            <div class="blur" style="--x: 54%; --y: 0; --tamanho: 42vw;"></div>
+
+            <div class="blur" style="--x: 5%; --y: 1; --tamanho: 48vw;"></div>
+
+            <div class="blur" style="--x: 83%; --y: 0.76; --tamanho: 44vw;"></div>
+
+            <!-- PÁGINA 2 -->
+
+            <div class="blur" style="--x: 26%; --y: 1.96; --tamanho: 43vw;"></div>
+
+            <!-- PÁGINA 3 -->
+
+            <div class="blur" style="--x: 98%; --y: 2.49; --tamanho: 44vw;"></div>
+
+            <!-- PÁGINA 4 -->
+
+            <div class="blur" style="--x: 6%; --y: 3.92; --tamanho: 42vw;"></div>
+
+            <div class="blur" style="--x: 99%; --y: 3.49; --tamanho: 43vw;"></div>
+
+            <!-- PÁGINA 5 -->
+
+            <div class="blur" style="--x: 76%; --y: 4.48; --tamanho: 43vw;"></div>
+
+            <!-- PÁGINA 6 -->
+
+            <div class="blur" style="--x: 16%; --y: 5.29; --tamanho: 44vw;"></div>
+
+            <div class="blur" style="--x: 92%; --y: 5.46; --tamanho: 43vw;"></div>
+
+            <!-- PÁGINA 7 -->
+
+            <div class="blur" style="--x: 50%; --y: 6.23; --tamanho: 40vw;"></div>
+
+            <div class="blur" style="--x: 5%; --y: 6.93; --tamanho: 42vw;"></div>
+
+            <div class="blur" style="--x: 97%; --y: 7; --tamanho: 45vw;"></div>
+
+            <!-- PÁGINA 8 -->
+
+            <div class="blur" style="--x: 45%; --y: 7.96; --tamanho: 45vw;"></div>
+
+        </div>
+
+
+        <!-- DOT ART CONTÍNUA -->
+
+        <img
+            src="assets/images/dot-art-esquerda-vetorial.svg"
+            class="dot-esquerda"
+            alt=""
+        >
+
 
         <!-- PÁGINA 1 - CAPA -->
 
-        <section class="capa" id="inicio">
+        <section class="pagina capa" id="inicio">
 
-            <!-- DOT ART DIREITA -->
+            <img
+                src="assets/images/dot-art-direita.png"
+                class="dot-direita"
+                alt=""
+            >
 
-            <img class="dot-direita"
-                 src="assets/images/dot-art-direita.png"
-                 alt="">
+            <img
+                src="assets/images/dot-art-centro.svg"
+                class="dot-centro"
+                alt=""
+            >
 
-            <!-- DOT ART CENTRAL -->
-
-            <img class="dot-centro"
-                 src="assets/images/dot-art-centro.svg"
-                 alt="">
 
             <!-- ESTRELA SUPERIOR -->
 
             <div class="orbita orbita-superior">
 
-                <img class="estrela estrela-superior"
-                     src="assets/images/estrela.png"
-                     alt="">
+                <img
+                    src="assets/images/estrela.png"
+                    class="estrela estrela-superior"
+                    alt=""
+                >
 
             </div>
+
 
             <!-- ESTRELA DIREITA -->
 
             <div class="orbita orbita-inferior">
 
-                <img class="estrela estrela-inferior"
-                     src="assets/images/estrela.png"
-                     alt="">
+                <img
+                    src="assets/images/estrela.png"
+                    class="estrela estrela-inferior"
+                    alt=""
+                >
 
             </div>
+
 
             <!-- COLAGEM DE FOTOGRAFIAS -->
 
             <div class="colagem-capa">
 
-                <img class="foto-capa foto-3"
-                     src="assets/images/foto-capa-3.png"
-                     alt="Fotografia superior">
+                <img
+                    src="assets/images/foto-capa-3.png"
+                    class="foto-capa foto-3"
+                    alt="Fotografia pessoal"
+                >
 
-                <img class="foto-capa foto-2"
-                     src="assets/images/foto-capa-2.png"
-                     alt="Fotografia oval">
+                <img
+                    src="assets/images/foto-capa-2.png"
+                    class="foto-capa foto-2"
+                    alt="Retrato pessoal"
+                >
 
-                <img class="foto-capa foto-1"
-                     src="assets/images/foto-capa-1.png"
-                     alt="Fotografia no espelho">
+                <img
+                    src="assets/images/foto-capa-1.png"
+                    class="foto-capa foto-1"
+                    alt="Fotografia no espelho"
+                >
 
             </div>
 
-            <!-- NOME PRINCIPAL -->
+
+            <!-- NOME -->
 
             <h1 class="nome">
 
@@ -88,10 +153,10 @@
 
             </h1>
 
-            <!-- MENU DE NAVEGAÇÃO -->
 
-            <nav class="menu"
-                 aria-label="Navegação principal">
+            <!-- MENU -->
+
+            <nav class="menu" aria-label="Navegação principal">
 
                 <div class="menu-linha">
 
@@ -113,92 +178,224 @@
 
             </nav>
 
+
             <!-- TEXTO DE ROLAGEM -->
 
             <p class="texto-rolagem">
 
-                Role a página e descubra
-                <br>
+                Role a página e descubra<br>
                 mais dos meus trabalhos
 
             </p>
 
         </section>
 
+
         <!-- PÁGINA 2 - SOBRE MIM -->
 
-        <section class="sobre" id="sobre">
+        <section
+            class="pagina sobre"
+            id="sobre"
+            aria-label="Sobre mim"
+        >
 
         </section>
 
-        <!-- PÁGINA 3 - DESIGN E IDENTIDADE VISUAL -->
 
-        <section class="design" id="design">
+        <!-- PÁGINA 3 - DESIGN -->
+
+        <section
+            class="pagina design"
+            id="design"
+            aria-label="Design e identidade visual"
+        >
 
         </section>
 
-        <!-- PÁGINA 4 - CONTEÚDOS DIGITAIS -->
 
-        <section class="publicidade" id="publicidade">
+        <!-- PÁGINA 4 - PUBLICIDADE -->
+
+        <section
+            class="pagina publicidade"
+            id="publicidade"
+            aria-label="Conteúdos digitais"
+        >
 
         </section>
+
 
         <!-- PÁGINA 5 - AUTOMAÇÃO -->
 
-        <section class="automacao" id="automacao">
+        <section
+            class="pagina automacao"
+            id="automacao"
+            aria-label="Automação"
+        >
 
         </section>
 
-        <!-- PÁGINA 6 - WEBSITE E DESENVOLVIMENTO -->
 
-        <section class="desenvolvimento" id="desenvolvimento">
+        <!-- PÁGINA 6 - WEBSITE -->
+
+        <section
+            class="pagina website"
+            id="website"
+            aria-label="Website e desenvolvimento"
+        >
 
         </section>
+
 
         <!-- PÁGINA 7 - ARTBOOK -->
 
-        <section class="artbook" id="artbook">
+        <section
+            class="pagina artbook"
+            id="artbook"
+            aria-label="Artbook"
+        >
 
         </section>
 
-        <!-- PÁGINA 8 - CONTINUAÇÃO DO ARTBOOK -->
 
-        <section class="artbook-continuacao"
-                 id="artbook-continuacao">
+        <!-- PÁGINA 8 - CONTINUAÇÃO ARTBOOK -->
+
+        <section
+            class="pagina artbook-continuacao"
+            id="artbook-continuacao"
+            aria-label="Continuação do Artbook"
+        >
 
         </section>
 
     </main>
 
+
     <!-- BOTÃO VOLTAR AO TOPO -->
 
-    <a href="#inicio"
-       class="voltar-topo"
-       id="voltar-topo"
-       aria-label="Voltar ao topo"
-       title="Voltar ao topo">
+    <button
+        class="voltar-topo"
+        id="voltarTopo"
+        aria-label="Voltar ao topo"
+        title="Voltar ao topo"
+    >
 
-        <svg xmlns="http://www.w3.org/2000/svg"
-             width="28"
-             height="28"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="1.7"
-             stroke-linecap="round"
-             stroke-linejoin="round">
+        <svg
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+        >
 
-            <path d="M12 19V5"/>
-
-            <path d="M5 12L12 5L19 12"/>
+            <path d="M12 20V4"></path>
+            <path d="M5 11L12 4L19 11"></path>
 
         </svg>
 
-    </a>
+    </button>
 
-    <!-- JAVASCRIPT -->
 
-    <script src="./script.js?v=20"></script>
+    <!-- CURSOR PERSONALIZADO -->
+
+    <img
+        src="assets/images/cursor.png"
+        class="cursor-metalico"
+        id="cursorMetalico"
+        alt=""
+        aria-hidden="true"
+    >
+
+
+    <script>
+
+        /* BOTÃO VOLTAR AO TOPO */
+
+        const voltarTopo = document.getElementById('voltarTopo');
+
+        function atualizarBotaoTopo() {
+
+            voltarTopo.classList.toggle(
+                'visivel',
+                window.scrollY > window.innerHeight * 0.65
+            );
+
+        }
+
+        window.addEventListener(
+            'scroll',
+            atualizarBotaoTopo,
+            { passive: true }
+        );
+
+        atualizarBotaoTopo();
+
+        voltarTopo.addEventListener('click', () => {
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: window.matchMedia(
+                    '(prefers-reduced-motion: reduce)'
+                ).matches ? 'auto' : 'smooth'
+
+            });
+
+        });
+
+
+        /* CURSOR PERSONALIZADO */
+
+        const cursor = document.getElementById('cursorMetalico');
+
+        const dispositivoMouse = window.matchMedia(
+            '(hover: hover) and (pointer: fine)'
+        );
+
+        function esconderCursor() {
+
+            cursor.style.opacity = '0';
+
+            document.documentElement.classList.remove(
+                'cursor-ativo'
+            );
+
+        }
+
+        window.addEventListener('mousemove', (event) => {
+
+            if (!dispositivoMouse.matches) return;
+
+            if (!cursor.complete || !cursor.naturalWidth) return;
+
+            cursor.style.transform =
+                `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+
+            cursor.style.opacity = '1';
+
+            document.documentElement.classList.add(
+                'cursor-ativo'
+            );
+
+        });
+
+        document.documentElement.addEventListener(
+            'mouseleave',
+            esconderCursor
+        );
+
+        window.addEventListener('blur', esconderCursor);
+
+        dispositivoMouse.addEventListener(
+            'change',
+            esconderCursor
+        );
+
+    </script>
 
 </body>
 
