@@ -1,9 +1,7 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-/* =================================
-   CONFIGURAÇÕES GERAIS
-================================= */
+/* CONFIGURAÇÕES GERAIS */
 
 * {
     margin: 0;
@@ -34,24 +32,19 @@ img {
     overflow: hidden;
 }
 
-/* =================================
-   COMPOSIÇÃO 1920 X 1080
-================================= */
+/* COMPOSIÇÃO 1920 X 1080 */
 
 .capa,
 .sobre {
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
-
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
 }
 
-/* =================================
-   FUNDOS
-================================= */
+/* FUNDOS */
 
 .capa {
     background-image: url('assets/images/fundo-capa-1.png');
@@ -61,50 +54,36 @@ img {
     background-image: url('assets/images/fundo-capa-2.png');
 }
 
-/* =================================
-   DOT ART ESQUERDA VETORIAL
-================================= */
+/* DOT ART ESQUERDA VETORIAL */
 
 .dot-esquerda {
     position: absolute;
-
     width: 45%;
     height: auto;
-
     left: -7%;
     top: 3vw;
-
     pointer-events: none;
     z-index: 1;
 }
 
-/* =================================
-   DOT ART DIREITA
-================================= */
+/* DOT ART DIREITA */
 
 .dot-direita {
     position: absolute;
-
     width: 27%;
     height: auto;
-
     right: -1%;
     top: -2%;
-
     pointer-events: none;
     z-index: 1;
 }
 
-/* =================================
-   ESTRELAS METÁLICAS
-================================= */
+/* ESTRELAS METÁLICAS */
 
 .estrela {
     position: absolute;
-
     width: 9%;
     height: auto;
-
     pointer-events: none;
     z-index: 3;
 }
@@ -112,87 +91,65 @@ img {
 .estrela-superior {
     top: 3%;
     left: 3%;
-
     transform: rotate(-12deg);
 }
 
 .estrela-inferior {
     right: 4%;
     bottom: 17%;
-
     transform: rotate(8deg);
 }
 
-/* =================================
-   COLAGEM
-================================= */
+/* COLAGEM */
 
 .colagem-capa {
     position: absolute;
-
     width: 21%;
     height: auto;
-
     top: 5%;
     left: 57%;
-
     object-fit: contain;
     z-index: 2;
 }
 
-/* =================================
-   NOME PRINCIPAL
-================================= */
+/* NOME PRINCIPAL */
 
 .nome {
     position: absolute;
     inset: 0;
-
     font-family: 'Beth Ellen', cursive;
     font-weight: 400;
-
     font-size: 9.8vw;
     line-height: 1;
-
     color: #080808;
-
     pointer-events: none;
     z-index: 4;
 }
 
 .primeiro-nome {
     position: absolute;
-
     top: 15%;
     left: 25%;
-
     transform: rotate(-4deg);
 }
 
 .sobrenome {
     position: absolute;
-
     top: 37%;
     left: 44%;
-
     transform: rotate(-3deg);
 }
 
-/* =================================
-   MENU
-================================= */
+/* MENU */
 
 .menu {
     position: absolute;
-
-    top: 73%;
+    top: 67%;
     left: 36%;
     width: 46%;
-
     display: flex;
     flex-direction: column;
     gap: 1.4vw;
-
     z-index: 5;
 }
 
@@ -206,28 +163,19 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 13vw;
     height: 2.4vw;
-
     padding: 0 0.6vw;
-
     border: 2px solid rgba(255, 255, 255, 0.75);
     border-radius: 100px;
-
     background: rgba(255, 255, 255, 0.32);
     backdrop-filter: blur(5px);
-
-    box-shadow:
-        inset 0 0 8px rgba(255, 255, 255, 0.5);
-
+    box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.5);
     font-family: 'Manrope', sans-serif;
     font-size: 0.9vw;
     font-weight: 500;
-
     text-decoration: none;
     color: #383232;
-
     transition:
         background 0.25s,
         box-shadow 0.25s,
@@ -236,10 +184,7 @@ img {
 
 .menu a:hover {
     background: rgba(255, 255, 255, 0.8);
-
-    box-shadow:
-        0 0 15px rgba(255, 255, 255, 0.8);
-
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
     transform: translateY(-2px);
 }
 
@@ -248,57 +193,42 @@ img {
     outline-offset: 4px;
 }
 
-/* =================================
-   TEXTO INFERIOR
-================================= */
+/* TEXTO INFERIOR */
 
 .texto-rolagem {
     position: absolute;
-
     right: 3.5%;
-    bottom: 6%;
-
+    bottom: 19%;
     font-size: 1.05vw;
     font-weight: 800;
     line-height: 1.4;
-
     text-align: center;
     z-index: 5;
 }
 
-/* =================================
-   CURSOR METÁLICO
-================================= */
+/* CURSOR METÁLICO */
 
 .cursor-metalico {
     position: fixed;
-
     top: 0;
     left: 0;
-
     width: 32px;
     height: 32px;
-
     object-fit: contain;
     pointer-events: none;
-
     z-index: 99999;
     opacity: 0;
 }
 
 @media (hover: hover) and (pointer: fine) {
-
     html.cursor-ativo,
     html.cursor-ativo * {
         cursor: none !important;
     }
-
 }
 
 @media (hover: none), (pointer: coarse) {
-
     .cursor-metalico {
         display: none;
     }
-
 }
