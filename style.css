@@ -1,3 +1,4 @@
+
 /* FONTES LOCAIS */
 
 @font-face {
@@ -55,7 +56,7 @@ img {
 /* COMPOSIÇÃO 1920 X 1080 */
 
 .capa,
-.sobre {
+.pagina {
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
@@ -64,7 +65,7 @@ img {
     background-repeat: no-repeat;
 }
 
-/* FUNDOS */
+/* FUNDOS DAS OITO PÁGINAS */
 
 .capa {
     background-image: url('assets/images/fundo-capa-1.png');
@@ -72,6 +73,30 @@ img {
 
 .sobre {
     background-image: url('assets/images/fundo-capa-2.png');
+}
+
+.design {
+    background-image: url('assets/images/fundo-capa-3.png');
+}
+
+.publicidade {
+    background-image: url('assets/images/fundo-capa-4.png');
+}
+
+.automacao {
+    background-image: url('assets/images/fundo-capa-5.png');
+}
+
+.desenvolvimento {
+    background-image: url('assets/images/fundo-capa-6.png');
+}
+
+.artbook {
+    background-image: url('assets/images/fundo-capa-7.png');
+}
+
+.artbook-continuacao {
+    background-image: url('assets/images/fundo-capa-8.png');
 }
 
 /* DOT ART ESQUERDA CONTÍNUA */
@@ -151,6 +176,7 @@ img {
 /* ÓRBITA DAS ESTRELAS */
 
 @keyframes orbita-suave {
+
     0% {
         transform: translate(0, -0.6vw);
     }
@@ -170,11 +196,13 @@ img {
     100% {
         transform: translate(0, -0.6vw);
     }
+
 }
 
 /* ROTAÇÃO DAS ESTRELAS */
 
 @keyframes girar-estrela {
+
     from {
         transform: rotate(0deg);
     }
@@ -182,6 +210,7 @@ img {
     to {
         transform: rotate(360deg);
     }
+
 }
 
 /* COLAGEM DE FOTOGRAFIAS */
@@ -245,6 +274,7 @@ img {
 /* MOVIMENTO DAS FOTOGRAFIAS */
 
 @keyframes flutuar-foto {
+
     0%,
     100% {
         transform:
@@ -269,6 +299,7 @@ img {
             translate(-0.35vw, -0.4vw)
             rotate(calc(var(--rotacao) - 2deg));
     }
+
 }
 
 /* INTERAÇÃO COM O CURSOR */
@@ -372,13 +403,78 @@ img {
 .texto-rolagem {
     position: absolute;
     right: 5%;
-    top: 72%;
+    top: 74%;
     font-family: 'Baby Doll', cursive;
     font-size: 1.15vw;
     font-weight: 400;
     line-height: 1.4;
     text-align: center;
     z-index: 5;
+}
+
+/* BOTÃO VOLTAR AO TOPO */
+
+.voltar-topo {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.45);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow:
+        inset 0 0 10px rgba(255, 255, 255, 0.5),
+        0 4px 15px rgba(0, 0, 0, 0.08);
+
+    color: #080808;
+    text-decoration: none;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(15px);
+
+    transition:
+        opacity 0.4s ease,
+        visibility 0.4s ease,
+        transform 0.4s ease,
+        background 0.3s ease;
+
+    z-index: 9999;
+}
+
+/* BOTÃO VISÍVEL DURANTE A ROLAGEM */
+
+.voltar-topo.visivel {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/* INTERAÇÃO COM O BOTÃO */
+
+.voltar-topo.visivel:hover {
+    background: rgba(255, 255, 255, 0.85);
+    transform: translateY(-3px) scale(1.1);
+}
+
+.voltar-topo:focus-visible {
+    outline: 2px solid #333;
+    outline-offset: 4px;
 }
 
 /* CURSOR METÁLICO */
@@ -412,6 +508,24 @@ img {
 
 }
 
+/* BOTÃO EM TELAS MENORES */
+
+@media (max-width: 768px) {
+
+    .voltar-topo {
+        width: 44px;
+        height: 44px;
+        right: 16px;
+        bottom: 16px;
+    }
+
+    .voltar-topo svg {
+        width: 21px;
+        height: 21px;
+    }
+
+}
+
 /* ACESSIBILIDADE */
 
 @media (prefers-reduced-motion: reduce) {
@@ -429,6 +543,10 @@ img {
 
     .foto-capa {
         transform: rotate(var(--rotacao));
+    }
+
+    .voltar-topo {
+        transition: none;
     }
 
 }
