@@ -7,7 +7,7 @@
 
     <title>Enzo Borges | Portfólio</title>
 
-    <link rel="stylesheet" href="style.css?v=46">
+    <link rel="stylesheet" href="style.css?v=47">
 
     <!-- PRÉ-CARREGAMENTO DOS CURSORES -->
 
@@ -284,7 +284,7 @@
             <!-- DOT ART DA IDENTIDADE VISUAL -->
 
             <img
-                src="assets/images/dot-art-projetos%20%281%29.svg?v=46"
+                src="assets/images/dot-art-projetos%20%281%29.svg?v=47"
                 class="dot-design"
                 alt=""
             >
@@ -329,9 +329,9 @@
 
             </div>
 
-            <!-- COLAGEM DA APRESENTAÇÃO DE IDENTIDADE -->
+            <!-- SLIDES EM ÓRBITA AO REDOR DA DOT ART -->
 
-            <div class="colagem-acervo" aria-label="Slides da apresentação Acervo Etiqueta">
+            <div class="colagem-acervo" id="colagemAcervo" aria-label="Slides da apresentação Acervo Etiqueta">
 
                 <button
                     class="slide-acervo slide-acervo-1"
@@ -450,6 +450,7 @@
 
     </main>
 
+
     <!-- MODAL DA APRESENTAÇÃO COMPLETA ACERVO ETIQUETA -->
 
     <div
@@ -483,7 +484,6 @@
         </div>
 
     </div>
-
 
     <!-- BOTÃO VOLTAR AO TOPO -->
 
@@ -711,23 +711,171 @@
         );
 
 
+        /* CARROSSEL ORBITAL DOS SLIDES DO ACERVO ETIQUETA */
+
+        const areaCarrossel = document.getElementById('colagemAcervo');
+
+        const slidesCarrossel = Array.from(
+            document.querySelectorAll('.slide-acervo')
+        );
+
+        const movimentoReduzido = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches;
+
+        const trajetoriasCarrossel = [
+            {
+                fase: -1.5708,
+                velocidade: 0.145,
+                raioX: 0.325,
+                raioY: 0.335,
+                faseIrregular: 0.2,
+                inclinacao: -3
+            },
+
+            {
+                fase: -0.3142,
+                velocidade: 0.151,
+                raioX: 0.315,
+                raioY: 0.325,
+                faseIrregular: 1.1,
+                inclinacao: 2
+            },
+
+            {
+                fase: 0.9425,
+                velocidade: 0.140,
+                raioX: 0.330,
+                raioY: 0.340,
+                faseIrregular: 2.0,
+                inclinacao: -2
+            },
+
+            {
+                fase: 2.1991,
+                velocidade: 0.148,
+                raioX: 0.320,
+                raioY: 0.325,
+                faseIrregular: 3.1,
+                inclinacao: 3
+            },
+
+            {
+                fase: 3.4558,
+                velocidade: 0.138,
+                raioX: 0.335,
+                raioY: 0.335,
+                faseIrregular: 4.2,
+                inclinacao: -1
+            }
+        ];
+
+        let inicioCarrossel = null;
+
+        function posicionarSlidesCarrossel(tempo) {
+
+            if (!areaCarrossel || !slidesCarrossel.length) return;
+
+            const largura = areaCarrossel.clientWidth;
+            const altura = areaCarrossel.clientHeight;
+
+            slidesCarrossel.forEach((slide, indice) => {
+
+                const trajeto = trajetoriasCarrossel[indice];
+
+                const angulo =
+                    trajeto.fase +
+                    tempo * trajeto.velocidade;
+
+                const irregularidadeX =
+                    Math.cos(angulo * 2.1 + trajeto.faseIrregular) *
+                    largura * 0.018;
+
+                const irregularidadeY =
+                    Math.sin(angulo * 1.7 + trajeto.faseIrregular) *
+                    altura * 0.025;
+
+                const x =
+                    Math.cos(angulo) * largura * trajeto.raioX +
+                    irregularidadeX;
+
+                const y =
+                    Math.sin(angulo) * altura * trajeto.raioY +
+                    irregularidadeY;
+
+                const rotacao =
+                    trajeto.inclinacao +
+                    Math.sin(angulo * 1.25 + trajeto.faseIrregular) * 2.5;
+
+                slide.style.transform =
+                    `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0) rotate(${rotacao}deg)`;
+
+            });
+
+        }
+
+        function animarCarrosselSlides(timestamp) {
+
+            if (inicioCarrossel === null) {
+                inicioCarrossel = timestamp;
+            }
+
+            const tempo = (timestamp - inicioCarrossel) / 1000;
+
+            posicionarSlidesCarrossel(tempo);
+
+            window.requestAnimationFrame(animarCarrosselSlides);
+
+        }
+
+        if (areaCarrossel && slidesCarrossel.length) {
+
+            if (movimentoReduzido) {
+
+                posicionarSlidesCarrossel(0);
+
+            } else {
+
+                window.requestAnimationFrame(
+                    animarCarrosselSlides
+                );
+
+            }
+
+        }
+
+        window.addEventListener('resize', () => {
+
+            if (movimentoReduzido) {
+                posicionarSlidesCarrossel(0);
+            }
+
+        });
 
         /* MODAL DA APRESENTAÇÃO COMPLETA ACERVO ETIQUETA */
 
         const modalApresentacao = document.getElementById('modalApresentacao');
+
         const videoApresentacaoCompleta = document.getElementById('videoApresentacaoCompleta');
+
         const fecharModalApresentacao = document.getElementById('fecharModalApresentacao');
+
         const botoesApresentacao = document.querySelectorAll('[data-apresentacao]');
 
         function abrirModalApresentacao() {
 
             modalApresentacao.classList.add('aberto');
+
             modalApresentacao.setAttribute('aria-hidden', 'false');
+
             document.body.classList.add('modal-aberto');
 
             const tentativaPlay = videoApresentacaoCompleta.play();
 
-            if (tentativaPlay && typeof tentativaPlay.catch === 'function') {
+            if (
+                tentativaPlay &&
+                typeof tentativaPlay.catch === 'function'
+            ) {
                 tentativaPlay.catch(() => {});
             }
 
@@ -738,32 +886,49 @@
         function fecharApresentacao() {
 
             modalApresentacao.classList.remove('aberto');
+
             modalApresentacao.setAttribute('aria-hidden', 'true');
+
             document.body.classList.remove('modal-aberto');
 
             videoApresentacaoCompleta.pause();
+
             videoApresentacaoCompleta.currentTime = 0;
 
         }
 
         botoesApresentacao.forEach((botao) => {
-            botao.addEventListener('click', abrirModalApresentacao);
+
+            botao.addEventListener(
+                'click',
+                abrirModalApresentacao
+            );
+
         });
 
-        fecharModalApresentacao.addEventListener('click', fecharApresentacao);
+        fecharModalApresentacao.addEventListener(
+            'click',
+            fecharApresentacao
+        );
 
         modalApresentacao.addEventListener('click', (event) => {
+
             if (event.target === modalApresentacao) {
                 fecharApresentacao();
             }
+
         });
 
         document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && modalApresentacao.classList.contains('aberto')) {
+
+            if (
+                event.key === 'Escape' &&
+                modalApresentacao.classList.contains('aberto')
+            ) {
                 fecharApresentacao();
             }
-        });
 
+        });
 
     </script>
 
