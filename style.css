@@ -861,6 +861,9 @@ img {
 
 .design {
     overflow: hidden;
+    /* Sobe somente a página 3 para encostar o título no fim visual de Sobre mim.
+       As regras e os elementos das páginas 1 e 2 permanecem intactos. */
+    margin-top: -18.5vw;
 }
 
 /* DOT ART NO CENTRO DA ÓRBITA */
