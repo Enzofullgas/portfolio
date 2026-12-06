@@ -7,7 +7,7 @@
 
     <title>Enzo Borges | Portfólio</title>
 
-    <link rel="stylesheet" href="style.css?v=47">
+    <link rel="stylesheet" href="style.css?v=48">
 
     <!-- PRÉ-CARREGAMENTO DOS CURSORES -->
 
@@ -284,7 +284,7 @@
             <!-- DOT ART DA IDENTIDADE VISUAL -->
 
             <img
-                src="assets/images/dot-art-projetos%20%281%29.svg?v=47"
+                src="assets/images/dot-art-projetos%20%281%29.svg?v=48"
                 class="dot-design"
                 alt=""
             >
@@ -711,10 +711,9 @@
         );
 
 
-        /* CARROSSEL ORBITAL DOS SLIDES DO ACERVO ETIQUETA */
+        /* CARROSSEL IRREGULAR DOS SLIDES DO ACERVO ETIQUETA */
 
         const areaCarrossel = document.getElementById('colagemAcervo');
-
         const slidesCarrossel = Array.from(
             document.querySelectorAll('.slide-acervo')
         );
@@ -723,92 +722,231 @@
             '(prefers-reduced-motion: reduce)'
         ).matches;
 
-        const trajetoriasCarrossel = [
-            {
-                fase: -1.5708,
-                velocidade: 0.145,
-                raioX: 0.325,
-                raioY: 0.335,
-                faseIrregular: 0.2,
-                inclinacao: -3
-            },
+        /*
+           Caminho fechado inspirado no traçado desenhado pelo Enzo:
+           começa no alto à direita, percorre a parte superior,
+           faz uma curva mais aberta à esquerda, desce pela base
+           e retorna pelo lado direito. Não é uma elipse perfeita.
+        */
 
-            {
-                fase: -0.3142,
-                velocidade: 0.151,
-                raioX: 0.315,
-                raioY: 0.325,
-                faseIrregular: 1.1,
-                inclinacao: 2
-            },
-
-            {
-                fase: 0.9425,
-                velocidade: 0.140,
-                raioX: 0.330,
-                raioY: 0.340,
-                faseIrregular: 2.0,
-                inclinacao: -2
-            },
-
-            {
-                fase: 2.1991,
-                velocidade: 0.148,
-                raioX: 0.320,
-                raioY: 0.325,
-                faseIrregular: 3.1,
-                inclinacao: 3
-            },
-
-            {
-                fase: 3.4558,
-                velocidade: 0.138,
-                raioX: 0.335,
-                raioY: 0.335,
-                faseIrregular: 4.2,
-                inclinacao: -1
-            }
+        const pontosCaminhoAcervo = [
+            [0.79, 0.08],
+            [0.64, 0.09],
+            [0.47, 0.12],
+            [0.31, 0.18],
+            [0.20, 0.27],
+            [0.15, 0.39],
+            [0.17, 0.51],
+            [0.24, 0.60],
+            [0.29, 0.72],
+            [0.39, 0.84],
+            [0.55, 0.90],
+            [0.70, 0.89],
+            [0.83, 0.83],
+            [0.86, 0.73],
+            [0.86, 0.61],
+            [0.84, 0.49],
+            [0.83, 0.35],
+            [0.84, 0.20]
         ];
 
-        let inicioCarrossel = null;
+        const rotacoesBaseSlides = [-4, 3, -2, 4, -3];
+        const DURACAO_VOLTA_CARROSSEL = 108000;
+        const AMOSTRAS_POR_SEGMENTO = 36;
 
-        function posicionarSlidesCarrossel(tempo) {
+        let tabelaCaminhoAcervo = [];
+        let comprimentoCaminhoAcervo = 0;
+        let larguraCaminhoAcervo = 0;
+        let alturaCaminhoAcervo = 0;
+        let tempoDecorridoCarrossel = 0;
+        let ultimoFrameCarrossel = null;
 
-            if (!areaCarrossel || !slidesCarrossel.length) return;
+        function pontoCatmullRom(p0, p1, p2, p3, t) {
 
-            const largura = areaCarrossel.clientWidth;
-            const altura = areaCarrossel.clientHeight;
+            const t2 = t * t;
+            const t3 = t2 * t;
+
+            return {
+                x: 0.5 * (
+                    (2 * p1.x) +
+                    (-p0.x + p2.x) * t +
+                    (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2 +
+                    (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * t3
+                ),
+                y: 0.5 * (
+                    (2 * p1.y) +
+                    (-p0.y + p2.y) * t +
+                    (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * t2 +
+                    (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * t3
+                )
+            };
+
+        }
+
+        function reconstruirCaminhoAcervo() {
+
+            if (!areaCarrossel) return;
+
+            larguraCaminhoAcervo = areaCarrossel.clientWidth;
+            alturaCaminhoAcervo = areaCarrossel.clientHeight;
+
+            if (!larguraCaminhoAcervo || !alturaCaminhoAcervo) return;
+
+            const pontos = pontosCaminhoAcervo.map(([x, y]) => ({
+                x: x * larguraCaminhoAcervo,
+                y: y * alturaCaminhoAcervo
+            }));
+
+            const tabela = [];
+            let distanciaAcumulada = 0;
+            let pontoAnterior = null;
+
+            for (let i = 0; i < pontos.length; i++) {
+
+                const p0 = pontos[(i - 1 + pontos.length) % pontos.length];
+                const p1 = pontos[i];
+                const p2 = pontos[(i + 1) % pontos.length];
+                const p3 = pontos[(i + 2) % pontos.length];
+
+                for (let amostra = 0; amostra < AMOSTRAS_POR_SEGMENTO; amostra++) {
+
+                    const t = amostra / AMOSTRAS_POR_SEGMENTO;
+                    const ponto = pontoCatmullRom(p0, p1, p2, p3, t);
+
+                    if (pontoAnterior) {
+                        distanciaAcumulada += Math.hypot(
+                            ponto.x - pontoAnterior.x,
+                            ponto.y - pontoAnterior.y
+                        );
+                    }
+
+                    tabela.push({
+                        x: ponto.x,
+                        y: ponto.y,
+                        distancia: distanciaAcumulada
+                    });
+
+                    pontoAnterior = ponto;
+
+                }
+
+            }
+
+            const primeiroPonto = tabela[0];
+            const ultimoPonto = tabela[tabela.length - 1];
+
+            distanciaAcumulada += Math.hypot(
+                primeiroPonto.x - ultimoPonto.x,
+                primeiroPonto.y - ultimoPonto.y
+            );
+
+            tabela.push({
+                x: primeiroPonto.x,
+                y: primeiroPonto.y,
+                distancia: distanciaAcumulada
+            });
+
+            tabelaCaminhoAcervo = tabela;
+            comprimentoCaminhoAcervo = distanciaAcumulada;
+
+        }
+
+        function pontoPorDistanciaAcervo(distancia) {
+
+            if (!tabelaCaminhoAcervo.length || !comprimentoCaminhoAcervo) {
+                return { x: 0, y: 0, angulo: 0 };
+            }
+
+            const distanciaNormalizada = (
+                (distancia % comprimentoCaminhoAcervo) +
+                comprimentoCaminhoAcervo
+            ) % comprimentoCaminhoAcervo;
+
+            let inicio = 0;
+            let fim = tabelaCaminhoAcervo.length - 1;
+
+            while (inicio < fim) {
+
+                const meio = Math.floor((inicio + fim) / 2);
+
+                if (tabelaCaminhoAcervo[meio].distancia < distanciaNormalizada) {
+                    inicio = meio + 1;
+                } else {
+                    fim = meio;
+                }
+
+            }
+
+            const pontoB = tabelaCaminhoAcervo[inicio];
+            const pontoA = tabelaCaminhoAcervo[Math.max(0, inicio - 1)];
+
+            const intervalo = pontoB.distancia - pontoA.distancia;
+            const proporcao = intervalo > 0
+                ? (distanciaNormalizada - pontoA.distancia) / intervalo
+                : 0;
+
+            const x = pontoA.x + (pontoB.x - pontoA.x) * proporcao;
+            const y = pontoA.y + (pontoB.y - pontoA.y) * proporcao;
+
+            const proximoIndice = Math.min(
+                tabelaCaminhoAcervo.length - 1,
+                inicio + 2
+            );
+
+            const pontoProximo = tabelaCaminhoAcervo[proximoIndice];
+            const angulo = Math.atan2(
+                pontoProximo.y - pontoA.y,
+                pontoProximo.x - pontoA.x
+            ) * 180 / Math.PI;
+
+            return { x, y, angulo };
+
+        }
+
+        function posicionarSlidesCarrossel() {
+
+            if (
+                !areaCarrossel ||
+                !slidesCarrossel.length ||
+                !comprimentoCaminhoAcervo
+            ) return;
+
+            const deslocamentoAtual =
+                (tempoDecorridoCarrossel / DURACAO_VOLTA_CARROSSEL) *
+                comprimentoCaminhoAcervo;
 
             slidesCarrossel.forEach((slide, indice) => {
 
-                const trajeto = trajetoriasCarrossel[indice];
+                /*
+                   Todos percorrem exatamente o mesmo caminho,
+                   com espaçamento fixo de 1/5 da volta entre eles.
+                   Assim, não ultrapassam uns aos outros nem se agrupam.
+                */
 
-                const angulo =
-                    trajeto.fase +
-                    tempo * trajeto.velocidade;
+                const distanciaDoSlide =
+                    deslocamentoAtual +
+                    (comprimentoCaminhoAcervo * indice / slidesCarrossel.length);
 
-                const irregularidadeX =
-                    Math.cos(angulo * 2.1 + trajeto.faseIrregular) *
-                    largura * 0.018;
+                const ponto = pontoPorDistanciaAcervo(distanciaDoSlide);
 
-                const irregularidadeY =
-                    Math.sin(angulo * 1.7 + trajeto.faseIrregular) *
-                    altura * 0.025;
+                const deslocamentoX = ponto.x - larguraCaminhoAcervo / 2;
+                const deslocamentoY = ponto.y - alturaCaminhoAcervo / 2;
 
-                const x =
-                    Math.cos(angulo) * largura * trajeto.raioX +
-                    irregularidadeX;
-
-                const y =
-                    Math.sin(angulo) * altura * trajeto.raioY +
-                    irregularidadeY;
+                /* Rotação discreta e independente para manter o aspecto de colagem. */
 
                 const rotacao =
-                    trajeto.inclinacao +
-                    Math.sin(angulo * 1.25 + trajeto.faseIrregular) * 2.5;
+                    rotacoesBaseSlides[indice] +
+                    Math.sin((tempoDecorridoCarrossel / 1000) * 0.11 + indice * 1.7) * 1.2 +
+                    Math.sin(ponto.angulo * Math.PI / 180) * 1.1;
 
                 slide.style.transform =
-                    `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0) rotate(${rotacao}deg)`;
+                    `translate(-50%, -50%) translate3d(${deslocamentoX}px, ${deslocamentoY}px, 0) rotate(${rotacao}deg)`;
+
+                /* As imagens que passam mais abaixo ficam visualmente à frente. */
+
+                slide.style.zIndex = String(
+                    4 + Math.round((ponto.y / alturaCaminhoAcervo) * 5)
+                );
 
             });
 
@@ -816,13 +954,24 @@
 
         function animarCarrosselSlides(timestamp) {
 
-            if (inicioCarrossel === null) {
-                inicioCarrossel = timestamp;
+            if (ultimoFrameCarrossel !== null) {
+
+                const intervalo = Math.min(
+                    timestamp - ultimoFrameCarrossel,
+                    50
+                );
+
+                /* Pausa ao passar o mouse pela área, facilitando o clique nos slides. */
+
+                if (!areaCarrossel.matches(':hover')) {
+                    tempoDecorridoCarrossel += intervalo;
+                }
+
             }
 
-            const tempo = (timestamp - inicioCarrossel) / 1000;
+            ultimoFrameCarrossel = timestamp;
 
-            posicionarSlidesCarrossel(tempo);
+            posicionarSlidesCarrossel();
 
             window.requestAnimationFrame(animarCarrosselSlides);
 
@@ -830,44 +979,31 @@
 
         if (areaCarrossel && slidesCarrossel.length) {
 
-            if (movimentoReduzido) {
+            reconstruirCaminhoAcervo();
+            posicionarSlidesCarrossel();
 
-                posicionarSlidesCarrossel(0);
-
-            } else {
-
-                window.requestAnimationFrame(
-                    animarCarrosselSlides
-                );
-
+            if (!movimentoReduzido) {
+                window.requestAnimationFrame(animarCarrosselSlides);
             }
+
+            window.addEventListener('resize', () => {
+                reconstruirCaminhoAcervo();
+                posicionarSlidesCarrossel();
+            });
 
         }
-
-        window.addEventListener('resize', () => {
-
-            if (movimentoReduzido) {
-                posicionarSlidesCarrossel(0);
-            }
-
-        });
 
         /* MODAL DA APRESENTAÇÃO COMPLETA ACERVO ETIQUETA */
 
         const modalApresentacao = document.getElementById('modalApresentacao');
-
         const videoApresentacaoCompleta = document.getElementById('videoApresentacaoCompleta');
-
         const fecharModalApresentacao = document.getElementById('fecharModalApresentacao');
-
         const botoesApresentacao = document.querySelectorAll('[data-apresentacao]');
 
         function abrirModalApresentacao() {
 
             modalApresentacao.classList.add('aberto');
-
             modalApresentacao.setAttribute('aria-hidden', 'false');
-
             document.body.classList.add('modal-aberto');
 
             const tentativaPlay = videoApresentacaoCompleta.play();
@@ -886,24 +1022,16 @@
         function fecharApresentacao() {
 
             modalApresentacao.classList.remove('aberto');
-
             modalApresentacao.setAttribute('aria-hidden', 'true');
-
             document.body.classList.remove('modal-aberto');
 
             videoApresentacaoCompleta.pause();
-
             videoApresentacaoCompleta.currentTime = 0;
 
         }
 
         botoesApresentacao.forEach((botao) => {
-
-            botao.addEventListener(
-                'click',
-                abrirModalApresentacao
-            );
-
+            botao.addEventListener('click', abrirModalApresentacao);
         });
 
         fecharModalApresentacao.addEventListener(
@@ -912,22 +1040,18 @@
         );
 
         modalApresentacao.addEventListener('click', (event) => {
-
             if (event.target === modalApresentacao) {
                 fecharApresentacao();
             }
-
         });
 
         document.addEventListener('keydown', (event) => {
-
             if (
                 event.key === 'Escape' &&
                 modalApresentacao.classList.contains('aberto')
             ) {
                 fecharApresentacao();
             }
-
         });
 
     </script>
