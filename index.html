@@ -7,7 +7,7 @@
 
     <title>Enzo Borges | Portfólio</title>
 
-    <link rel="stylesheet" href="style.css?v=48">
+    <link rel="stylesheet" href="style.css?v=50">
 
     <!-- PRÉ-CARREGAMENTO DOS CURSORES -->
 
@@ -284,7 +284,7 @@
             <!-- DOT ART DA IDENTIDADE VISUAL -->
 
             <img
-                src="assets/images/dot-art-projetos%20%281%29.svg?v=48"
+                src="assets/images/dot-art-projetos%20%281%29.svg?v=50"
                 class="dot-design"
                 alt=""
             >
@@ -750,6 +750,15 @@
             [0.84, 0.20]
         ];
 
+        /*
+           Mantém o mesmo desenho irregular, mas concentra a trilha
+           em 68% do espaço anterior, ao redor do centro da dot art.
+           Isso deixa uma margem para as miniaturas não ultrapassarem
+           os limites da página durante a volta.
+        */
+
+        const ESCALA_CAMINHO_CARROSSEL = 0.68;
+
         const rotacoesBaseSlides = [-4, 3, -2, 4, -3];
         const DURACAO_VOLTA_CARROSSEL = 108000;
         const AMOSTRAS_POR_SEGMENTO = 36;
@@ -793,8 +802,8 @@
             if (!larguraCaminhoAcervo || !alturaCaminhoAcervo) return;
 
             const pontos = pontosCaminhoAcervo.map(([x, y]) => ({
-                x: x * larguraCaminhoAcervo,
-                y: y * alturaCaminhoAcervo
+                x: (0.5 + (x - 0.5) * ESCALA_CAMINHO_CARROSSEL) * larguraCaminhoAcervo,
+                y: (0.5 + (y - 0.5) * ESCALA_CAMINHO_CARROSSEL) * alturaCaminhoAcervo
             }));
 
             const tabela = [];
