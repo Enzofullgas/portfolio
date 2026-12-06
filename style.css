@@ -1,4 +1,4 @@
-/* VERSÃO 50 - CSS BASE PRESERVADO + ÓRBITA MAIS COMPACTA */
+/* VERSÃO 51 - EIXO DO CARROSSEL ALINHADO AO CENTRO DA DOT ART */
 
 /* FONTES LOCAIS */
 
@@ -863,8 +863,8 @@ img {
 
 .design {
     overflow: hidden;
-    /* Sobe somente a página 3 para encostar o título no fim visual de Sobre mim.
-       As regras e os elementos das páginas 1 e 2 permanecem intactos. */
+
+    /* Sobe somente a página 3, sem modificar as duas anteriores. */
     margin-top: -18.5vw;
 }
 
@@ -1049,12 +1049,13 @@ img {
     }
 }
 
-/* ÁREA DO CARROSSEL À DIREITA, POR CIMA DA DOT ART */
+/* ÁREA DO CARROSSEL À DIREITA.
+   O CENTRO DESTA ÁREA COINCIDE COM O CENTRO DA DOT ART. */
 
 .colagem-acervo {
     position: absolute;
     left: 55%;
-    top: 5%;
+    top: 1%;
     width: 42%;
     height: 88%;
     z-index: 3;
@@ -1229,10 +1230,12 @@ body.modal-aberto {
         top: 4%;
     }
 
+    /* Centro da órbita alinhado ao centro da dot art em telas menores. */
+
     .colagem-acervo {
-        left: 54%;
+        left: 53%;
         width: 44%;
-        top: 5%;
+        top: -1%;
         height: 88%;
     }
 
