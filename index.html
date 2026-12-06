@@ -7,7 +7,7 @@
 
     <title>Enzo Borges | Portfólio</title>
 
-    <link rel="stylesheet" href="style.css?v=40">
+    <link rel="stylesheet" href="style.css?v=41">
 
     <!-- PRÉ-CARREGAMENTO DOS CURSORES -->
 
@@ -37,17 +37,29 @@
             <!-- 13 BLURS PERSONALIZADOS -->
 
             <div class="blur" style="--x:53%; --y:0%; --tamanho:43%;"></div>
+
             <div class="blur" style="--x:4%; --y:12.5%; --tamanho:64%;"></div>
+
             <div class="blur" style="--x:83%; --y:9.4%; --tamanho:45%;"></div>
+
             <div class="blur" style="--x:26%; --y:24.6%; --tamanho:45%;"></div>
+
             <div class="blur" style="--x:98%; --y:31%; --tamanho:48%;"></div>
+
             <div class="blur" style="--x:12.9%; --y:40.4%; --tamanho:48%;"></div>
+
             <div class="blur" style="--x:95.2%; --y:46.1%; --tamanho:42%;"></div>
+
             <div class="blur" style="--x:11.7%; --y:53.3%; --tamanho:56%;"></div>
+
             <div class="blur" style="--x:9.6%; --y:68.5%; --tamanho:42%;"></div>
+
             <div class="blur" style="--x:89.6%; --y:63.7%; --tamanho:60%;"></div>
+
             <div class="blur" style="--x:77.4%; --y:76.3%; --tamanho:35%;"></div>
+
             <div class="blur" style="--x:12.7%; --y:86.3%; --tamanho:57%;"></div>
+
             <div class="blur" style="--x:93.4%; --y:95%; --tamanho:50%;"></div>
 
         </div>
@@ -281,7 +293,7 @@
 
             <h2 class="titulo-design">Design &amp; Identidade Visual</h2>
 
-            <!-- IDENTIDADE ACERVO ETIQUETA -->
+            <!-- IDENTIDADE ACERVO ETIQUETA E PASTA DE POSTS -->
 
             <div class="identidade-acervo">
 
@@ -291,26 +303,22 @@
                     alt="Logo Acervo Etiqueta"
                 >
 
+                <a
+                    href="#publicidade"
+                    class="pasta-posts"
+                    aria-label="Ir para os conteúdos digitais do Acervo Etiqueta"
+                >
+                    <img
+                        src="assets/images/pasta-posts.png"
+                        alt="Pasta Posts"
+                    >
+                </a>
+
                 <p class="texto-acervo">
                     Acervo Etiqueta é um bazar curado de peças vintage restauradas. A identidade parte da etiqueta como elemento constante, enquanto os fundos e as composições se transformam a cada drop.
                 </p>
 
             </div>
-
-            <!-- PASTA COM OS CONTEÚDOS DIGITAIS -->
-
-            <a
-                href="#publicidade"
-                class="pasta-posts"
-                aria-label="Ir para os conteúdos digitais do Acervo Etiqueta"
-            >
-
-                <img
-                    src="assets/images/pasta-posts.png"
-                    alt="Pasta Posts"
-                >
-
-            </a>
 
             <!-- COLAGEM DA APRESENTAÇÃO DE IDENTIDADE -->
 
@@ -450,13 +458,7 @@
             <span aria-hidden="true">×</span>
         </button>
 
-        <div
-            class="conteudo-modal-apresentacao"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Apresentação completa Acervo Etiqueta"
-        >
-
+        <div class="conteudo-modal-apresentacao" role="dialog" aria-modal="true" aria-label="Apresentação completa Acervo Etiqueta">
             <video
                 id="videoApresentacaoCompleta"
                 src="assets/images/Acervo%20Etiqueta/Video%20identidade%20acervo%20etiqueta.mp4"
@@ -464,7 +466,6 @@
                 playsinline
                 preload="none"
             ></video>
-
         </div>
 
     </div>
@@ -708,11 +709,7 @@
             document.body.classList.add('modal-aberto');
 
             const tentativaPlay = videoApresentacaoCompleta.play();
-
-            if (
-                tentativaPlay &&
-                typeof tentativaPlay.catch === 'function'
-            ) {
+            if (tentativaPlay && typeof tentativaPlay.catch === 'function') {
                 tentativaPlay.catch(() => {});
             }
 
@@ -725,7 +722,6 @@
             modalApresentacao.classList.remove('aberto');
             modalApresentacao.setAttribute('aria-hidden', 'true');
             document.body.classList.remove('modal-aberto');
-
             videoApresentacaoCompleta.pause();
             videoApresentacaoCompleta.currentTime = 0;
 
@@ -735,28 +731,18 @@
             botao.addEventListener('click', abrirModalApresentacao);
         });
 
-        fecharModalApresentacao.addEventListener(
-            'click',
-            fecharApresentacao
-        );
+        fecharModalApresentacao.addEventListener('click', fecharApresentacao);
 
         modalApresentacao.addEventListener('click', (event) => {
-
             if (event.target === modalApresentacao) {
                 fecharApresentacao();
             }
-
         });
 
         document.addEventListener('keydown', (event) => {
-
-            if (
-                event.key === 'Escape' &&
-                modalApresentacao.classList.contains('aberto')
-            ) {
+            if (event.key === 'Escape' && modalApresentacao.classList.contains('aberto')) {
                 fecharApresentacao();
             }
-
         });
 
     </script>
