@@ -138,7 +138,6 @@ img {
 }
 
 /* AJUSTE DO ATALHO SOBRE MIM */
-/* VERSÃO 39 */
 
 #sobre {
     scroll-margin-top: 9vw;
@@ -616,47 +615,54 @@ img {
     z-index: 3;
 }
 
-/* CONJUNTO FLUTUANTE DA FOTOGRAFIA */
+/* CONJUNTO FOTO + DOT ART: UMA ÚNICA MOLDURA */
 
 .conjunto-sobre {
     position: absolute;
 
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
+    left: 56%;
+    top: 8.7%;
+    width: 26.4%;
+    height: 72%;
 
     pointer-events: none;
-
     z-index: 3;
 
     animation: flutuar-conjunto-sobre 8s ease-in-out infinite;
-
     will-change: transform;
 }
 
-/* FOTOGRAFIA REDUZIDA E ALINHADA AO FINAL DO TEXTO */
+/* FOTO DENTRO DA MOLDURA */
 
 .foto-sobre {
     position: absolute;
-    width: 27%;
-    height: auto;
+
+    width: 88%;
+    height: 86%;
+
+    top: 12%;
+    left: 6%;
+
     max-height: none;
-    top: 2%;
-    left: 64%;
+
     object-fit: contain;
+
     z-index: 3;
 }
 
-/* ORNAMENTO MENOR, POSICIONADO SOBRE A BORDA SUPERIOR DA FOTO */
+/* DOT ART COMO MOLDURA SUPERIOR */
 
 .dot-sobre {
     position: absolute;
-    width: 31%;
+
+    width: 100%;
     height: auto;
-    top: -7%;
-    left: 63%;
+
+    top: 0;
+    left: 0;
+
     pointer-events: none;
+
     z-index: 4;
 }
 
@@ -850,8 +856,6 @@ img {
 /* PÁGINA 3 - DESIGN E IDENTIDADE VISUAL */
 /* ==================================== */
 
-/* APROXIMA A PÁGINA 3 DO FINAL DA PÁGINA SOBRE, SEM DEIXAR UM VÃO GRANDE */
-
 .design {
     overflow: hidden;
     margin-top: -18.5vw;
@@ -947,7 +951,7 @@ img {
 
 .logo-acervo {
     display: block;
-    width: 72%;
+    width: 64%;
     max-width: 100%;
     height: auto;
     object-fit: contain;
@@ -957,7 +961,7 @@ img {
 }
 
 .legenda-logo {
-    width: 72%;
+    width: 64%;
     margin-top: -0.1vw;
     padding-right: 1%;
     text-align: right;
@@ -982,10 +986,16 @@ img {
 
 @keyframes flutuar-logo-acervo {
     0%, 100% {
-        transform: translateY(0) rotate(-1deg);
+        transform: translate(0, 0) rotate(-1deg);
+    }
+    25% {
+        transform: translate(0.38vw, -0.28vw) rotate(1deg);
     }
     50% {
-        transform: translateY(-0.65vw) rotate(1deg);
+        transform: translate(0, -0.62vw) rotate(-0.5deg);
+    }
+    75% {
+        transform: translate(-0.38vw, -0.25vw) rotate(1deg);
     }
 }
 
@@ -1048,7 +1058,7 @@ img {
     padding: 0;
     border: 0;
     background: transparent;
-    width: 38%;
+    width: 36%;
     height: auto;
     aspect-ratio: 16 / 9;
     overflow: visible;
@@ -1074,7 +1084,7 @@ img {
 .slide-acervo-5 {
     left: 2%;
     top: 10%;
-    width: 30%;
+    width: 27%;
     --rotacao-slide: -5deg;
     z-index: 4;
     animation-delay: -4.1s;
@@ -1083,9 +1093,9 @@ img {
 /* SLIDE 1 - SUPERIOR DIREITO */
 
 .slide-acervo-1 {
-    left: 58%;
-    top: 8%;
-    width: 39%;
+    left: 56%;
+    top: 7%;
+    width: 36%;
     --rotacao-slide: 4deg;
     z-index: 3;
 }
@@ -1093,9 +1103,9 @@ img {
 /* SLIDE 2 - MEIO ESQUERDO */
 
 .slide-acervo-2 {
-    left: 0;
-    top: 42%;
-    width: 39%;
+    left: 1%;
+    top: 39%;
+    width: 36%;
     --rotacao-slide: -3deg;
     z-index: 4;
     animation-delay: -1.8s;
@@ -1104,20 +1114,20 @@ img {
 /* SLIDE 3 - MEIO DIREITO */
 
 .slide-acervo-3 {
-    left: 56%;
-    top: 46%;
-    width: 39%;
+    left: 53%;
+    top: 42%;
+    width: 36%;
     --rotacao-slide: 3deg;
     z-index: 4;
     animation-delay: -3.4s;
 }
 
-/* SLIDE 4 - PARTE INFERIOR, MAIS PRÓXIMO DO CENTRO */
+/* SLIDE 4 - PARTE INFERIOR */
 
 .slide-acervo-4 {
     left: 18%;
-    top: 76%;
-    width: 38%;
+    top: 68%;
+    width: 35%;
     --rotacao-slide: -4deg;
     z-index: 5;
     animation-delay: -2.6s;
@@ -1250,16 +1260,6 @@ body.modal-aberto {
         font-size: 3.3vw;
     }
 
-    .foto-sobre {
-        width: 27%;
-        left: 64%;
-    }
-
-    .dot-sobre {
-        width: 31%;
-        left: 63%;
-    }
-
     .identidade-acervo {
         left: 5%;
         top: 29%;
@@ -1302,6 +1302,8 @@ body.modal-aberto {
     }
 
 }
+
+/* ACESSIBILIDADE - MOVIMENTO REDUZIDO */
 
 @media (prefers-reduced-motion: reduce) {
 
