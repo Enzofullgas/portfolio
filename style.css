@@ -652,7 +652,7 @@ img {
     z-index: 3;
 }
 
-/* DOT ART ACIMA DA FOTOGRAFIA */
+/* DOT ART AO LADO E ACIMA DA FOTOGRAFIA, SEM PASSAR PELO ROSTO */
 
 .dot-sobre {
     position: absolute;
@@ -660,7 +660,7 @@ img {
     width: 39.5%;
     height: auto;
 
-    top: 0%;
+    top: -12%;
     left: 56.5%;
 
     pointer-events: none;
@@ -858,26 +858,29 @@ img {
 /* PÁGINA 3 - DESIGN E IDENTIDADE VISUAL */
 /* ==================================== */
 
+/* REDUZ O ESPAÇO VAZIO AO FINAL DA PÁGINA SOBRE, SEM ALTERAR SUA COMPOSIÇÃO */
+
 .design {
     overflow: hidden;
+    margin-top: -7vw;
 }
 
-/* DOT ART DE PROJETOS: SVG CORRIGIDO, NO FUNDO DA COLAGEM */
+/* DOT ART BOTÂNICA EM PONTOS: ARQUIVO TRANSPARENTE E AO FUNDO */
 
 .dot-design {
     position: absolute;
     display: block;
-    width: 67%;
-    height: auto;
-    right: -2%;
-    top: 2%;
+    height: 86%;
+    width: auto;
+    left: 45%;
+    top: 8%;
     z-index: 1;
-    opacity: 0.78;
-    mix-blend-mode: multiply;
+    opacity: 0.86;
     pointer-events: none;
+    object-fit: contain;
 }
 
-/* TÍTULO COM BETH ELLEN */
+/* TÍTULO - BETH ELLEN */
 
 .titulo-design {
     position: absolute;
@@ -885,42 +888,61 @@ img {
     top: 5.5%;
     z-index: 5;
     font-family: 'Beth Ellen', cursive;
-    font-size: 3.35vw;
+    font-size: 2.65vw;
     font-weight: 400;
-    line-height: 1.1;
+    line-height: 1.25;
     white-space: nowrap;
     color: #080808;
 }
 
-/* LOGO E PASTA NA MESMA LINHA; TEXTO CENTRALIZADO ABAIXO */
+/* COMPOSIÇÃO DA MARCA: PASTA À ESQUERDA, LOGO À DIREITA E TEXTO ABAIXO */
 
 .identidade-acervo {
     position: absolute;
-    left: 7.5%;
+    left: 5.5%;
     top: 25%;
-    width: 35%;
+    width: 36%;
     z-index: 5;
     display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+    grid-template-columns: 0.82fr 1.55fr;
     grid-template-areas:
-        "logo pasta"
+        "pasta logo"
         "texto texto";
     align-items: center;
     justify-items: center;
-    column-gap: 1.2vw;
-    row-gap: 1.5vw;
+    column-gap: 1.15vw;
+    row-gap: 1.4vw;
+}
+
+.marca-acervo {
+    grid-area: logo;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
 }
 
 .logo-acervo {
-    grid-area: logo;
     display: block;
-    width: 88%;
+    width: 70%;
     max-width: 100%;
     height: auto;
     object-fit: contain;
     transform-origin: center;
     animation: flutuar-logo-acervo 7.5s ease-in-out infinite;
     transition: scale 0.35s ease;
+}
+
+.legenda-logo {
+    width: 70%;
+    margin-top: -0.1vw;
+    padding-right: 1%;
+    text-align: right;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.72vw;
+    line-height: 1.2;
+    color: #171515;
 }
 
 .texto-acervo {
@@ -943,13 +965,13 @@ img {
     }
 }
 
-/* PASTA COM MOVIMENTO SUAVE NOS EIXOS X E Y */
+/* PASTA POSTS - FLUTUAÇÃO SUAVE EM X, Y E ROTAÇÃO */
 
 .pasta-posts {
     grid-area: pasta;
     position: relative;
     display: block;
-    width: 92%;
+    width: 55%;
     max-width: 100%;
     height: auto;
     z-index: 6;
@@ -984,14 +1006,14 @@ img {
     }
 }
 
-/* COLAGEM DOS SLIDES: MESMO TAMANHO, COM MENOS DISTÂNCIA ENTRE ELES */
+/* COLAGEM REORGANIZADA COMO NA REFERÊNCIA DO CANVA */
 
 .colagem-acervo {
     position: absolute;
-    left: 40%;
-    top: 14%;
-    width: 58%;
-    height: 80%;
+    left: 42%;
+    top: 10%;
+    width: 54%;
+    height: 86%;
     z-index: 3;
     pointer-events: none;
 }
@@ -1002,13 +1024,13 @@ img {
     padding: 0;
     border: 0;
     background: transparent;
-    width: 27%;
+    width: 25%;
     height: auto;
     aspect-ratio: 16 / 9;
     overflow: visible;
     cursor: pointer;
     pointer-events: auto;
-    filter: drop-shadow(0 0.45vw 0.6vw rgba(50, 34, 34, 0.16));
+    filter: drop-shadow(0 0.42vw 0.58vw rgba(50, 34, 34, 0.16));
     transform-origin: center;
     transition: scale 0.35s ease, filter 0.35s ease;
     animation: flutuar-slide-acervo 7s ease-in-out infinite;
@@ -1023,47 +1045,58 @@ img {
     pointer-events: none;
 }
 
-.slide-acervo-1 {
-    left: 1%;
-    top: 7%;
-    --rotacao-slide: -8deg;
-    z-index: 2;
+/* VÍDEO 5 - CANTO SUPERIOR ESQUERDO */
+
+.slide-acervo-5 {
+    left: 4%;
+    top: 14%;
+    width: 21%;
+    --rotacao-slide: -5deg;
+    z-index: 4;
+    animation-delay: -4.1s;
 }
 
-.slide-acervo-2 {
+/* SLIDE 1 - CANTO SUPERIOR DIREITO */
+
+.slide-acervo-1 {
     left: 34%;
-    top: 1%;
-    width: 28%;
-    --rotacao-slide: 6deg;
+    top: 12%;
+    width: 27%;
+    --rotacao-slide: 4deg;
     z-index: 3;
+}
+
+/* SLIDE 2 - MEIO ESQUERDO */
+
+.slide-acervo-2 {
+    left: -2%;
+    top: 40%;
+    width: 26%;
+    --rotacao-slide: -3deg;
+    z-index: 4;
     animation-delay: -1.8s;
 }
 
+/* SLIDE 3 - MEIO DIREITO */
+
 .slide-acervo-3 {
-    left: 15%;
-    top: 34%;
+    left: 32%;
+    top: 42%;
     width: 28%;
-    --rotacao-slide: 4deg;
+    --rotacao-slide: 3deg;
     z-index: 4;
     animation-delay: -3.4s;
 }
 
-.slide-acervo-4 {
-    left: 55%;
-    top: 41%;
-    width: 28%;
-    --rotacao-slide: -7deg;
-    z-index: 2;
-    animation-delay: -2.6s;
-}
+/* SLIDE 4 - PARTE INFERIOR */
 
-.slide-acervo-5 {
-    left: 2%;
-    top: 67%;
-    width: 25%;
-    --rotacao-slide: 5deg;
+.slide-acervo-4 {
+    left: 10%;
+    top: 69%;
+    width: 27%;
+    --rotacao-slide: -4deg;
     z-index: 5;
-    animation-delay: -4.1s;
+    animation-delay: -2.6s;
 }
 
 @keyframes flutuar-slide-acervo {
@@ -1071,7 +1104,7 @@ img {
         transform: translateY(0) rotate(var(--rotacao-slide));
     }
     50% {
-        transform: translateY(-0.55vw) rotate(calc(var(--rotacao-slide) + 1.5deg));
+        transform: translateY(-0.45vw) rotate(calc(var(--rotacao-slide) + 1.2deg));
     }
 }
 
@@ -1079,13 +1112,13 @@ img {
 
     .logo-acervo:hover,
     .pasta-posts:hover {
-        scale: 1.12;
+        scale: 1.10;
     }
 
     .slide-acervo:hover {
-        scale: 1.08;
+        scale: 1.06;
         z-index: 10;
-        filter: drop-shadow(0 0.75vw 0.9vw rgba(50, 34, 34, 0.24));
+        filter: drop-shadow(0 0.7vw 0.85vw rgba(50, 34, 34, 0.24));
     }
 
 }
@@ -1175,28 +1208,38 @@ body.modal-aberto {
 @media (max-width: 700px) {
 
     .titulo-design {
-        font-size: 4.5vw;
+        font-size: 3.4vw;
         left: 5%;
         top: 5%;
     }
 
     .identidade-acervo {
         left: 5%;
-        top: 22%;
-        width: 36%;
-        column-gap: 1.6vw;
+        top: 25%;
+        width: 37%;
+        column-gap: 1.5vw;
         row-gap: 1.5vw;
     }
 
     .texto-acervo {
-        font-size: 1.55vw;
+        font-size: 1.35vw;
+    }
+
+    .legenda-logo {
+        font-size: 0.85vw;
+    }
+
+    .dot-design {
+        height: 82%;
+        left: 44%;
+        top: 10%;
     }
 
     .colagem-acervo {
-        left: 40%;
-        width: 58%;
-        top: 15%;
-        height: 79%;
+        left: 42%;
+        width: 55%;
+        top: 12%;
+        height: 83%;
     }
 
     .fechar-modal-apresentacao {
@@ -1213,8 +1256,6 @@ body.modal-aberto {
     }
 
 }
-
-/* ACESSIBILIDADE - MOVIMENTO REDUZIDO */
 
 @media (prefers-reduced-motion: reduce) {
 
