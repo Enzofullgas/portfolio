@@ -138,6 +138,7 @@ img {
 }
 
 /* AJUSTE DO ATALHO SOBRE MIM */
+/* VERSÃO 39 */
 
 #sobre {
     scroll-margin-top: 9vw;
@@ -634,37 +635,28 @@ img {
     will-change: transform;
 }
 
-/* FOTOGRAFIA COM PAPEL E CLIPE */
+/* FOTOGRAFIA REDUZIDA E ALINHADA AO FINAL DO TEXTO */
 
 .foto-sobre {
     position: absolute;
-
-    width: 33.5%;
+    width: 27%;
     height: auto;
-
-    max-height: 80%;
-
-    top: -2%;
-    left: 61%;
-
+    max-height: none;
+    top: 2%;
+    left: 64%;
     object-fit: contain;
-
     z-index: 3;
 }
 
-/* DOT ART AO LADO E ACIMA DA FOTOGRAFIA, SEM PASSAR PELO ROSTO */
+/* ORNAMENTO MENOR, POSICIONADO SOBRE A BORDA SUPERIOR DA FOTO */
 
 .dot-sobre {
     position: absolute;
-
-    width: 39.5%;
+    width: 31%;
     height: auto;
-
-    top: -12%;
-    left: 56.5%;
-
+    top: -7%;
+    left: 63%;
     pointer-events: none;
-
     z-index: 4;
 }
 
@@ -858,60 +850,90 @@ img {
 /* PÁGINA 3 - DESIGN E IDENTIDADE VISUAL */
 /* ==================================== */
 
-/* REDUZ O ESPAÇO VAZIO AO FINAL DA PÁGINA SOBRE, SEM ALTERAR SUA COMPOSIÇÃO */
+/* APROXIMA A PÁGINA 3 DO FINAL DA PÁGINA SOBRE, SEM DEIXAR UM VÃO GRANDE */
 
 .design {
     overflow: hidden;
-    margin-top: -7vw;
+    margin-top: -18.5vw;
 }
 
-/* DOT ART BOTÂNICA EM PONTOS: ARQUIVO TRANSPARENTE E AO FUNDO */
+/* DOT ART VERTICAL NO LADO DIREITO, ATRÁS DOS SLIDES */
 
 .dot-design {
     position: absolute;
     display: block;
-    height: 86%;
+    height: 82%;
     width: auto;
-    left: 45%;
-    top: 8%;
+    left: 58%;
+    top: 9%;
     z-index: 1;
-    opacity: 0.86;
+    opacity: 0.9;
     pointer-events: none;
     object-fit: contain;
+    transform: scaleX(1.18);
+    transform-origin: center;
 }
 
-/* TÍTULO - BETH ELLEN */
+/* TÍTULO EM DUAS LINHAS, COM O AMPERSAND DESTACADO */
 
 .titulo-design {
     position: absolute;
-    left: 6.5%;
-    top: 5.5%;
+    left: 7.8%;
+    top: 5%;
+    width: 49%;
+    height: 23%;
     z-index: 5;
     font-family: 'Beth Ellen', cursive;
-    font-size: 2.65vw;
     font-weight: 400;
-    line-height: 1.25;
-    white-space: nowrap;
     color: #080808;
 }
 
-/* COMPOSIÇÃO DA MARCA: PASTA À ESQUERDA, LOGO À DIREITA E TEXTO ABAIXO */
+.titulo-design-design {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 2.7vw;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+.titulo-design-e {
+    position: absolute;
+    left: 20%;
+    top: 18%;
+    font-size: 5.4vw;
+    line-height: 0.9;
+    white-space: nowrap;
+}
+
+.titulo-design-identidade {
+    position: absolute;
+    left: 29%;
+    top: 48%;
+    font-size: 2.65vw;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+/* GRUPO À ESQUERDA: PASTA + LOGO EM CIMA, TEXTO CENTRALIZADO ABAIXO */
 
 .identidade-acervo {
     position: absolute;
     left: 5.5%;
-    top: 25%;
-    width: 36%;
+    top: 29%;
+    width: 46%;
+    height: 68%;
     z-index: 5;
     display: grid;
-    grid-template-columns: 0.82fr 1.55fr;
+    grid-template-columns: 0.82fr 1.7fr;
+    grid-template-rows: 44% 56%;
     grid-template-areas:
         "pasta logo"
         "texto texto";
     align-items: center;
     justify-items: center;
-    column-gap: 1.15vw;
-    row-gap: 1.4vw;
+    column-gap: 1.1vw;
+    row-gap: 0;
 }
 
 .marca-acervo {
@@ -919,13 +941,13 @@ img {
     width: 100%;
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
 }
 
 .logo-acervo {
     display: block;
-    width: 70%;
+    width: 72%;
     max-width: 100%;
     height: auto;
     object-fit: contain;
@@ -935,7 +957,7 @@ img {
 }
 
 .legenda-logo {
-    width: 70%;
+    width: 72%;
     margin-top: -0.1vw;
     padding-right: 1%;
     text-align: right;
@@ -947,7 +969,9 @@ img {
 
 .texto-acervo {
     grid-area: texto;
+    align-self: start;
     width: 100%;
+    padding-top: 1.5vw;
     font-family: 'Manrope', sans-serif;
     font-size: 1.55vw;
     line-height: 1.45;
@@ -965,13 +989,13 @@ img {
     }
 }
 
-/* PASTA POSTS - FLUTUAÇÃO SUAVE EM X, Y E ROTAÇÃO */
+/* PASTA POSTS À ESQUERDA DA LOGO, COM MOVIMENTO EM X, Y E ROTAÇÃO */
 
 .pasta-posts {
     grid-area: pasta;
     position: relative;
     display: block;
-    width: 55%;
+    width: 58%;
     max-width: 100%;
     height: auto;
     z-index: 6;
@@ -1006,13 +1030,13 @@ img {
     }
 }
 
-/* COLAGEM REORGANIZADA COMO NA REFERÊNCIA DO CANVA */
+/* COLAGEM À DIREITA, ORGANIZADA EM DUAS COLUNAS */
 
 .colagem-acervo {
     position: absolute;
-    left: 42%;
+    left: 55%;
     top: 10%;
-    width: 54%;
+    width: 42%;
     height: 86%;
     z-index: 3;
     pointer-events: none;
@@ -1024,7 +1048,7 @@ img {
     padding: 0;
     border: 0;
     background: transparent;
-    width: 25%;
+    width: 38%;
     height: auto;
     aspect-ratio: 16 / 9;
     overflow: visible;
@@ -1045,23 +1069,23 @@ img {
     pointer-events: none;
 }
 
-/* VÍDEO 5 - CANTO SUPERIOR ESQUERDO */
+/* VÍDEO 5 - SUPERIOR ESQUERDO */
 
 .slide-acervo-5 {
-    left: 4%;
-    top: 14%;
-    width: 21%;
+    left: 2%;
+    top: 10%;
+    width: 30%;
     --rotacao-slide: -5deg;
     z-index: 4;
     animation-delay: -4.1s;
 }
 
-/* SLIDE 1 - CANTO SUPERIOR DIREITO */
+/* SLIDE 1 - SUPERIOR DIREITO */
 
 .slide-acervo-1 {
-    left: 34%;
-    top: 12%;
-    width: 27%;
+    left: 58%;
+    top: 8%;
+    width: 39%;
     --rotacao-slide: 4deg;
     z-index: 3;
 }
@@ -1069,9 +1093,9 @@ img {
 /* SLIDE 2 - MEIO ESQUERDO */
 
 .slide-acervo-2 {
-    left: -2%;
-    top: 40%;
-    width: 26%;
+    left: 0;
+    top: 42%;
+    width: 39%;
     --rotacao-slide: -3deg;
     z-index: 4;
     animation-delay: -1.8s;
@@ -1080,20 +1104,20 @@ img {
 /* SLIDE 3 - MEIO DIREITO */
 
 .slide-acervo-3 {
-    left: 32%;
-    top: 42%;
-    width: 28%;
+    left: 56%;
+    top: 46%;
+    width: 39%;
     --rotacao-slide: 3deg;
     z-index: 4;
     animation-delay: -3.4s;
 }
 
-/* SLIDE 4 - PARTE INFERIOR */
+/* SLIDE 4 - PARTE INFERIOR, MAIS PRÓXIMO DO CENTRO */
 
 .slide-acervo-4 {
-    left: 10%;
-    top: 69%;
-    width: 27%;
+    left: 18%;
+    top: 76%;
+    width: 38%;
     --rotacao-slide: -4deg;
     z-index: 5;
     animation-delay: -2.6s;
@@ -1208,21 +1232,43 @@ body.modal-aberto {
 @media (max-width: 700px) {
 
     .titulo-design {
-        font-size: 3.4vw;
         left: 5%;
         top: 5%;
+        width: 55%;
+        height: 22%;
+    }
+
+    .titulo-design-design {
+        font-size: 3.5vw;
+    }
+
+    .titulo-design-e {
+        font-size: 6.2vw;
+    }
+
+    .titulo-design-identidade {
+        font-size: 3.3vw;
+    }
+
+    .foto-sobre {
+        width: 27%;
+        left: 64%;
+    }
+
+    .dot-sobre {
+        width: 31%;
+        left: 63%;
     }
 
     .identidade-acervo {
         left: 5%;
-        top: 25%;
-        width: 37%;
-        column-gap: 1.5vw;
-        row-gap: 1.5vw;
+        top: 29%;
+        width: 47%;
+        height: 68%;
     }
 
     .texto-acervo {
-        font-size: 1.35vw;
+        font-size: 1.45vw;
     }
 
     .legenda-logo {
@@ -1230,14 +1276,14 @@ body.modal-aberto {
     }
 
     .dot-design {
-        height: 82%;
-        left: 44%;
-        top: 10%;
+        height: 78%;
+        left: 58%;
+        top: 11%;
     }
 
     .colagem-acervo {
-        left: 42%;
-        width: 55%;
+        left: 54%;
+        width: 44%;
         top: 12%;
         height: 83%;
     }
