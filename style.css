@@ -863,7 +863,7 @@ img {
     overflow: hidden;
 }
 
-/* DOT ART AO FUNDO DOS SLIDES */
+/* DOT ART NO CENTRO DA ÓRBITA */
 
 .dot-design {
     position: absolute;
@@ -871,7 +871,7 @@ img {
     height: 82%;
     width: auto;
     left: 58%;
-    top: 9%;
+    top: 4%;
     z-index: 1;
     opacity: 0.9;
     pointer-events: none;
@@ -880,12 +880,12 @@ img {
     transform-origin: center;
 }
 
-/* TÍTULO EM DUAS LINHAS, COM O AMPERSAND DESTACADO */
+/* TÍTULO EM DUAS LINHAS */
 
 .titulo-design {
     position: absolute;
     left: 7.8%;
-    top: 5%;
+    top: 0%;
     width: 49%;
     height: 23%;
     z-index: 5;
@@ -921,18 +921,18 @@ img {
     white-space: nowrap;
 }
 
-/* COMPOSIÇÃO ESQUERDA: PASTA À ESQUERDA, LOGO À DIREITA E TEXTO ABAIXO */
+/* COMPOSIÇÃO ESQUERDA - ELEMENTOS MAIS PRÓXIMOS */
 
 .identidade-acervo {
     position: absolute;
     left: 5.5%;
-    top: 29%;
+    top: 22%;
     width: 46%;
-    height: 68%;
+    height: 70%;
     z-index: 5;
     display: grid;
     grid-template-columns: 0.82fr 1.7fr;
-    grid-template-rows: 44% 56%;
+    grid-template-rows: 39% 61%;
     grid-template-areas:
         "pasta logo"
         "texto texto";
@@ -951,7 +951,7 @@ img {
     justify-content: center;
 }
 
-/* A LOGO FICA APROXIMADAMENTE 35% MAIOR QUE A PASTA */
+/* LOGO 35% MAIOR QUE A PASTA */
 
 .logo-acervo {
     display: block;
@@ -979,7 +979,7 @@ img {
     grid-area: texto;
     align-self: start;
     width: 100%;
-    padding-top: 1.5vw;
+    padding-top: 0.65vw;
     font-family: 'Manrope', sans-serif;
     font-size: 1.55vw;
     line-height: 1.45;
@@ -1003,7 +1003,7 @@ img {
     }
 }
 
-/* PASTA POSTS COM MOVIMENTO EM X, Y E ROTAÇÃO */
+/* PASTA POSTS */
 
 .pasta-posts {
     grid-area: pasta;
@@ -1044,25 +1044,28 @@ img {
     }
 }
 
-/* COLAGEM DOS SLIDES - POSIÇÃO DA VERSÃO APROVADA */
+/* ÁREA DO CARROSSEL À DIREITA, POR CIMA DA DOT ART */
 
 .colagem-acervo {
     position: absolute;
     left: 55%;
-    top: 10%;
+    top: 5%;
     width: 42%;
-    height: 86%;
+    height: 88%;
     z-index: 3;
     pointer-events: none;
+    overflow: visible;
 }
 
 .slide-acervo {
     position: absolute;
+    left: 50%;
+    top: 50%;
     display: block;
     padding: 0;
     border: 0;
     background: transparent;
-    width: 36%;
+    width: 31%;
     height: auto;
     aspect-ratio: 16 / 9;
     overflow: visible;
@@ -1070,8 +1073,8 @@ img {
     pointer-events: auto;
     filter: drop-shadow(0 0.42vw 0.58vw rgba(50, 34, 34, 0.16));
     transform-origin: center;
+    will-change: transform;
     transition: scale 0.35s ease, filter 0.35s ease;
-    animation: flutuar-slide-acervo 7s ease-in-out infinite;
 }
 
 .slide-acervo img,
@@ -1083,58 +1086,7 @@ img {
     pointer-events: none;
 }
 
-.slide-acervo-5 {
-    left: 2%;
-    top: 10%;
-    width: 27%;
-    --rotacao-slide: -5deg;
-    z-index: 4;
-    animation-delay: -4.1s;
-}
-
-.slide-acervo-1 {
-    left: 56%;
-    top: 7%;
-    width: 36%;
-    --rotacao-slide: 4deg;
-    z-index: 3;
-}
-
-.slide-acervo-2 {
-    left: 1%;
-    top: 39%;
-    width: 36%;
-    --rotacao-slide: -3deg;
-    z-index: 4;
-    animation-delay: -1.8s;
-}
-
-.slide-acervo-3 {
-    left: 53%;
-    top: 42%;
-    width: 36%;
-    --rotacao-slide: 3deg;
-    z-index: 4;
-    animation-delay: -3.4s;
-}
-
-.slide-acervo-4 {
-    left: 18%;
-    top: 68%;
-    width: 35%;
-    --rotacao-slide: -4deg;
-    z-index: 5;
-    animation-delay: -2.6s;
-}
-
-@keyframes flutuar-slide-acervo {
-    0%, 100% {
-        transform: translateY(0) rotate(var(--rotacao-slide));
-    }
-    50% {
-        transform: translateY(-0.45vw) rotate(calc(var(--rotacao-slide) + 1.2deg));
-    }
-}
+/* O JAVASCRIPT DISTRIBUI AS CINCO IMAGENS EM ÓRBITA */
 
 @media (hover: hover) and (pointer: fine) {
     .logo-acervo:hover,
@@ -1143,7 +1095,7 @@ img {
     }
 
     .slide-acervo:hover {
-        scale: 1.06;
+        scale: 1.07;
         z-index: 10;
         filter: drop-shadow(0 0.7vw 0.85vw rgba(50, 34, 34, 0.24));
     }
@@ -1234,7 +1186,7 @@ body.modal-aberto {
 @media (max-width: 700px) {
     .titulo-design {
         left: 5%;
-        top: 5%;
+        top: 0;
         width: 55%;
         height: 22%;
     }
@@ -1253,9 +1205,9 @@ body.modal-aberto {
 
     .identidade-acervo {
         left: 5%;
-        top: 29%;
+        top: 22%;
         width: 47%;
-        height: 68%;
+        height: 70%;
     }
 
     .texto-acervo {
@@ -1269,14 +1221,14 @@ body.modal-aberto {
     .dot-design {
         height: 78%;
         left: 58%;
-        top: 11%;
+        top: 4%;
     }
 
     .colagem-acervo {
         left: 54%;
         width: 44%;
-        top: 12%;
-        height: 83%;
+        top: 5%;
+        height: 88%;
     }
 
     .fechar-modal-apresentacao {
@@ -1295,8 +1247,7 @@ body.modal-aberto {
 
 @media (prefers-reduced-motion: reduce) {
     .logo-acervo,
-    .pasta-posts,
-    .slide-acervo {
+    .pasta-posts {
         animation: none;
     }
 
