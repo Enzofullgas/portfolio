@@ -1606,10 +1606,10 @@ body.modal-aberto {
 .design {
     margin-top: -18.5vw;
 }
-/* Conteúdos Digitais: não puxar a seção para cima da Identidade Visual.
-   A página Sobre mim e a página Design permanecem sem alterações. */
+/* Ajuste exclusivo: subir toda a seção de Conteúdos Digitais em 168px.
+   A divisão Sobre mim / Design permanece exatamente como está. */
 .publicidade {
-    margin-top: 0;
+    margin-top: -168px;
 }
 
 
