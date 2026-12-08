@@ -1381,3 +1381,178 @@ body.modal-aberto {
 @media (prefers-reduced-motion: reduce) {
     .item-conteudo, .modal-conteudo, .fechar-modal-conteudo, .seta-carrossel { transition:none; }
 }
+
+
+/* ==================================== */
+/* REFINEMENTS — PAGE-TO-PAGE POLISH     */
+/* ==================================== */
+
+/* Avoid section transition gaps and keep page composition consistent. */
+.pagina { margin-block: 0; }
+.publicidade, .automacao, .website, .artbook { scroll-margin-top: 0; }
+
+/* Content Digital: one-media items remain single media; only jacket carousel is visible. */
+#carrosselJaqueta[hidden],
+#videoModalConteudo[hidden],
+#imagemModalStory[hidden] {
+    display: none !important;
+}
+.conteudo-jaqueta img {
+    object-fit: contain;
+}
+.item-conteudo {
+    transform-origin: center;
+    animation: conteudo-flutua 6.8s ease-in-out infinite;
+    will-change: transform;
+}
+.conteudo-jaqueta { animation-delay: -.8s; }
+.conteudo-save-date { animation-delay: -2.2s; }
+.conteudo-etiqueta { animation-delay: -3.5s; }
+.conteudo-story-jaqueta { animation-delay: -4.6s; }
+.estrela-couro { animation: decor-oscila 7s ease-in-out infinite; transform-origin: center; }
+.camera-decorativa { animation: camera-flutua 8s ease-in-out infinite; }
+.estrela-metal { animation: estrela-gira 9s ease-in-out infinite; transform-origin: center; }
+
+/* Back arrow: stable round button, no oversized/shifted glyph. */
+.fechar-modal-conteudo {
+    display: grid;
+    place-items: center;
+    width: clamp(42px, 3.5vw, 64px);
+    height: clamp(42px, 3.5vw, 64px);
+    padding: 0;
+    font-family: Arial, sans-serif;
+    font-size: clamp(22px, 1.8vw, 32px);
+    line-height: 1;
+    text-align: center;
+}
+.fechar-modal-conteudo span {
+    display: block;
+    line-height: 1;
+    transform: translateX(-1px);
+}
+
+/* Automation: larger spreadsheet previews and centered project name. */
+.texto-automacao h3 {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.2;
+}
+.galeria-planilha {
+    left: 50%;
+    top: 10%;
+    width: 48%;
+    height: 80%;
+}
+.galeria-planilha img {
+    width: 53%;
+    height: 40%;
+    animation: imagem-flutua 7.2s ease-in-out infinite;
+}
+.galeria-planilha img:nth-child(1) { left: 0; top: 1%; animation-delay: -.7s; }
+.galeria-planilha img:nth-child(2) { left: 1%; top: 53%; animation-delay: -3.1s; }
+.galeria-planilha img:nth-child(3) { right: 0; top: 25%; animation-delay: -4.4s; }
+
+/* Website: dot-art scaled down; desktop/mobile mockups repositioned and animated. */
+.dot-website {
+    left: 1%;
+    top: 8%;
+    width: 25%;
+    height: 75%;
+    opacity: .92;
+    animation: dot-art-respiro 8s ease-in-out infinite;
+}
+.galeria-website {
+    left: 5%;
+    top: 39%;
+    width: 51%;
+    height: 55%;
+}
+.website-desktop {
+    left: 0;
+    bottom: 0;
+    width: 78%;
+    height: 70%;
+    animation: imagem-flutua 7.5s ease-in-out infinite;
+}
+.website-mobile {
+    right: 1%;
+    top: 8%;
+    width: 27%;
+    height: 82%;
+    animation: imagem-flutua 6.5s ease-in-out infinite reverse;
+}
+
+/* Artbook heading/subtitle separation. */
+.titulo-artbook {
+    top: 26%;
+    line-height: 1.25;
+}
+.subtitulo-artbook {
+    top: 41%;
+    padding-inline: 4%;
+    line-height: 1.5;
+}
+
+/* Gentle continuous movement, matching the portfolio's existing floating elements. */
+@keyframes conteudo-flutua {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -10px; }
+}
+@keyframes imagem-flutua {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -12px; }
+}
+@keyframes decor-oscila {
+    0%, 100% { rotate: -2deg; translate: 0 0; }
+    50% { rotate: 3deg; translate: 0 -9px; }
+}
+@keyframes camera-flutua {
+    0%, 100% { translate: 0 0; rotate: -12deg; }
+    50% { translate: 0 -12px; rotate: -8deg; }
+}
+@keyframes estrela-gira {
+    0%, 100% { rotate: 0deg; translate: 0 0; }
+    50% { rotate: 12deg; translate: 0 -8px; }
+}
+@keyframes dot-art-respiro {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 5px -8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .item-conteudo,
+    .estrela-couro,
+    .camera-decorativa,
+    .estrela-metal,
+    .galeria-planilha img,
+    .dot-website,
+    .website-desktop,
+    .website-mobile {
+        animation: none !important;
+    }
+}
+
+@media (max-width: 700px) {
+    .dot-website { width: 23%; left: 0; top: 10%; height: 70%; }
+    .galeria-website { left: 4%; top: 40%; width: 52%; height: 54%; }
+    .website-desktop { width: 79%; height: 68%; }
+    .website-mobile { width: 27%; height: 80%; top: 10%; }
+    .titulo-artbook { top: 25%; }
+    .subtitulo-artbook { top: 42%; }
+    .fechar-modal-conteudo { width: 44px; height: 44px; font-size: 24px; }
+}
+
+/* Page transition spacing: bring each next-page composition closer to its start. */
+.titulo-conteudos { top: 7%; }
+.subtitulo-conteudos { top: 16%; }
+.conteudo-jaqueta { top: 29%; }
+.conteudo-save-date { top: 32%; }
+.conteudo-etiqueta { top: 47%; }
+.conteudo-story-jaqueta { top: 20%; }
+.titulo-automacao { top: 5%; }
+.subtitulo-automacao { top: 14%; }
+.texto-automacao { top: 26%; }
+.titulo-website { top: 5%; }
+.titulo-artbook { top: 23%; }
+.subtitulo-artbook { top: 39%; }
