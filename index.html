@@ -8,7 +8,7 @@
 
     <title>Enzo Borges | Portfólio</title>
 
-    <link rel="stylesheet" href="style.css?v=54">
+    <link rel="stylesheet" href="style.css?v=53">
 
     <!-- PRÉ-CARREGAMENTO DOS CURSORES -->
 
@@ -411,7 +411,10 @@
             <p class="subtitulo-conteudos">Criação de conteúdo | Copywriter</p>
 
             <button class="item-conteudo conteudo-jaqueta" type="button" data-conteudo="jaqueta-feed" aria-label="Abrir post da jaqueta com duas fotos">
-                <img src="assets/images/post-conteudo-02.png" alt="Fotografia da jaqueta de couro do Acervo Etiqueta">
+                <span class="mini-colagem-jaqueta" aria-hidden="true">
+                    <img class="mini-jaqueta-foto mini-jaqueta-foto-1" src="assets/images/post-conteudo-02.png" alt="">
+                    <img class="mini-jaqueta-foto mini-jaqueta-foto-2" src="assets/images/post-conteudo-03.png" alt="">
+                </span>
             </button>
 
             <button class="item-conteudo conteudo-save-date" type="button" data-conteudo="story-save-date" aria-label="Abrir story Save the Date">
@@ -479,8 +482,8 @@
 
     <!-- MODAL DOS CONTEÚDOS DIGITAIS -->
     <div class="modal-conteudo" id="modalConteudo" aria-hidden="true">
-        <button class="fechar-modal-conteudo" id="fecharModalConteudo" type="button" aria-label="Voltar para conteúdos"><span aria-hidden="true">←</span></button>
         <div class="painel-modal-conteudo" role="dialog" aria-modal="true" aria-labelledby="tituloModalConteudo">
+            <button class="fechar-modal-conteudo" id="fecharModalConteudo" type="button" aria-label="Voltar para conteúdos"><span aria-hidden="true">←</span></button>
             <div class="copy-modal-conteudo">
                 <h2 id="tituloModalConteudo">Conteúdo digital</h2>
                 <div id="descricaoModalConteudo"></div>
@@ -1066,7 +1069,7 @@
         const conteudosDigitais = {
             'jaqueta-feed': {
                 titulo: 'Post Instagram — Jaqueta',
-                descricao: '<p><strong>Ideia:</strong><br>Publicação com a fotografia da jaqueta em destaque, valorizando sua estética vintage. O carrossel apresenta diferentes ângulos e closes nos detalhes da peça, evidenciando seus acabamentos, zíperes e estado de conservação.</p><p><strong>Legenda:</strong><br>Jaqueta de couro legítimo, tamanho M — R$ $$$,$$</p><p>Jaqueta de couro com estética vintage, forro interno e ferragens preservadas. A peça passou por restauração na gola, não apresenta marcas de uso e está em perfeito estado.</p>',
+                descricao: '<p>Post de catálogo para o feed do Acervo Etiqueta. O carrossel apresenta a jaqueta em duas fotografias, permitindo observar a peça por diferentes ângulos.</p>',
                 tipo: 'carrossel'
             },
             'save-date': {
