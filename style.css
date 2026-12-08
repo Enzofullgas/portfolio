@@ -1,4 +1,5 @@
-/* VERSÃO 51 - EIXO DO CARROSSEL ALINHADO AO CENTRO DA DOT ART */
+
+/* VERSÃO 52 - PÁGINAS DE CONTEÚDO, AUTOMAÇÃO E WEBSITE */
 
 /* FONTES LOCAIS */
 
@@ -863,8 +864,8 @@ img {
 
 .design {
     overflow: hidden;
-
-    /* Sobe somente a página 3, sem modificar as duas anteriores. */
+    /* Sobe somente a página 3 para encostar o título no fim visual de Sobre mim.
+       As regras e os elementos das páginas 1 e 2 permanecem intactos. */
     margin-top: -18.5vw;
 }
 
@@ -1049,8 +1050,7 @@ img {
     }
 }
 
-/* ÁREA DO CARROSSEL À DIREITA.
-   O CENTRO DESTA ÁREA COINCIDE COM O CENTRO DA DOT ART. */
+/* ÁREA DO CARROSSEL À DIREITA, POR CIMA DA DOT ART */
 
 .colagem-acervo {
     position: absolute;
@@ -1230,8 +1230,6 @@ body.modal-aberto {
         top: 4%;
     }
 
-    /* Centro da órbita alinhado ao centro da dot art em telas menores. */
-
     .colagem-acervo {
         left: 53%;
         width: 44%;
@@ -1265,4 +1263,121 @@ body.modal-aberto {
     .fechar-modal-apresentacao {
         transition: none;
     }
+}
+
+
+/* ==================================== */
+/* PÁGINA 4 - CONTEÚDOS DIGITAIS         */
+/* ==================================== */
+.publicidade { overflow: hidden; }
+.titulo-conteudos {
+    position:absolute; left:36.5%; top:11%; width:42%;
+    font-family:'Beth Ellen',cursive; font-weight:400; font-size:3.2vw;
+    line-height:1.2; text-align:center; z-index:5;
+}
+.subtitulo-conteudos {
+    position:absolute; left:36.5%; top:20%; width:42%;
+    font-family:'Manrope',sans-serif; font-size:1.15vw; letter-spacing:.02em;
+    text-align:center; z-index:5;
+}
+.item-conteudo {
+    position:absolute; display:block; padding:0; border:0; background:transparent;
+    cursor:pointer; z-index:4; transition:scale .35s ease,filter .35s ease;
+    filter:drop-shadow(0 .45vw .65vw rgba(40,30,30,.16));
+}
+.item-conteudo img { display:block; width:100%; height:100%; object-fit:contain; }
+.conteudo-jaqueta { left:5.5%; top:31%; width:19%; height:34%; transform:rotate(7deg); }
+.conteudo-save-date { left:35.5%; top:35%; width:17%; height:46%; transform:rotate(-4deg); }
+.conteudo-etiqueta { left:59.5%; top:50%; width:15%; height:34%; transform:rotate(5deg); }
+.tecido-etiqueta { display:grid; place-items:center; width:100%; height:100%; overflow:hidden; border-radius:.5vw; background:linear-gradient(135deg,#302b2b,#77706d 48%,#242121); }
+.tecido-etiqueta img { width:72%; height:38%; padding:.45vw; object-fit:contain; background:#e8e1d7; transform:rotate(-3deg); }
+.icone-play { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:3.4vw; height:3.4vw; display:grid; place-items:center; padding-left:.2vw; border-radius:50%; background:rgba(20,20,20,.55); color:#fff; font-size:1.15vw; }
+.conteudo-story-jaqueta { left:79%; top:23%; width:15%; height:48%; transform:rotate(-4deg); }
+.decor { position:absolute; display:block; object-fit:contain; pointer-events:none; z-index:2; }
+.estrela-couro { left:19%; top:7%; width:10%; }
+.camera-decorativa { left:16%; top:71%; width:14%; transform:rotate(-12deg); }
+.estrela-metal { left:64%; top:34%; width:9%; }
+.texto-clique-posts { position:absolute; right:3%; bottom:15%; font-family:'Baby Doll',cursive; font-size:1.15vw; z-index:5; }
+
+/* MODAL DOS POSTS E STORIES */
+.modal-conteudo { position:fixed; inset:0; z-index:10001; display:flex; align-items:center; justify-content:center; padding:4vw; background:rgba(15,12,14,.78); backdrop-filter:blur(7px); opacity:0; visibility:hidden; transition:opacity .25s ease,visibility .25s ease; }
+.modal-conteudo.aberto { opacity:1; visibility:visible; }
+.painel-modal-conteudo { width:min(92vw,1400px); min-height:65vh; max-height:90vh; display:grid; grid-template-columns:1fr 1fr; gap:2.5vw; align-items:center; padding:2.2vw; border-radius:1.4vw; background:rgba(45,40,40,.86); color:#fff; }
+.copy-modal-conteudo { text-align:center; font-family:'Manrope',sans-serif; font-size:1.2vw; line-height:1.5; }
+.copy-modal-conteudo h2 { margin-bottom:1.2vw; font-family:'Beth Ellen',cursive; font-size:2.5vw; font-weight:400; }
+.copy-modal-conteudo p { margin:.9vw 0; }
+.visual-modal-conteudo { position:relative; display:flex; align-items:center; justify-content:center; min-width:0; max-height:78vh; }
+.visual-modal-conteudo video { width:100%; max-height:78vh; object-fit:contain; background:#111; }
+.carrossel-jaqueta { position:relative; width:100%; display:flex; align-items:center; justify-content:center; }
+.carrossel-jaqueta img { display:block; width:100%; max-height:76vh; object-fit:contain; }
+.seta-carrossel { position:absolute; top:50%; transform:translateY(-50%); width:2.8vw; height:2.8vw; border:1px solid rgba(255,255,255,.7); border-radius:50%; background:rgba(20,20,20,.55); color:#fff; font-size:2.2vw; line-height:1; cursor:pointer; z-index:3; }
+.seta-anterior { left:-1.2vw; }
+.seta-proxima { right:-1.2vw; }
+.contador-carrossel { position:absolute; bottom:1vw; left:50%; transform:translateX(-50%); padding:.25vw .7vw; border-radius:99px; background:rgba(0,0,0,.6); color:#fff; font-size:.9vw; }
+.imagem-modal-story { width:auto; max-width:100%; max-height:76vh; object-fit:contain; }
+.fechar-modal-conteudo { position:absolute; left:3vw; top:2.5vw; width:3.5vw; height:3.5vw; border:1px solid rgba(255,255,255,.7); border-radius:50%; color:#fff; background:rgba(255,255,255,.12); font-size:2.2vw; cursor:pointer; z-index:5; }
+
+/* ==================================== */
+/* PÁGINA 5 - AUTOMAÇÃO                  */
+/* ==================================== */
+.automacao { overflow:hidden; }
+.titulo-automacao { position:absolute; left:5.5%; top:7%; font-family:'Beth Ellen',cursive; font-size:3.2vw; font-weight:400; line-height:1.2; }
+.subtitulo-automacao { position:absolute; left:5.5%; top:17%; font-family:'Manrope',sans-serif; font-size:1.15vw; }
+.texto-automacao { position:absolute; left:5.5%; top:29%; width:43%; text-align:center; }
+.texto-automacao h3 { margin-bottom:1.2vw; color:#c48da0; font-family:Georgia,serif; font-size:2.7vw; }
+.texto-automacao p { margin:0 0 1.1vw; font-size:1.25vw; line-height:1.5; }
+.galeria-planilha { position:absolute; left:51%; top:12%; width:45%; height:77%; }
+.galeria-planilha img { position:absolute; display:block; width:48%; height:36%; object-fit:contain; filter:drop-shadow(0 .4vw .5vw rgba(40,30,30,.18)); }
+.galeria-planilha img:nth-child(1) { left:0; top:0; }
+.galeria-planilha img:nth-child(2) { left:2%; top:51%; }
+.galeria-planilha img:nth-child(3) { right:0; top:25%; }
+
+/* ==================================== */
+/* PÁGINA 6 - WEBSITE & DESENVOLVIMENTO  */
+/* ==================================== */
+.website { overflow:hidden; }
+.titulo-website { position:absolute; right:5%; top:8%; width:53%; text-align:center; font-family:'Beth Ellen',cursive; font-size:3vw; font-weight:400; line-height:1.25; z-index:5; }
+.dot-website { position:absolute; left:2%; top:2%; width:33%; height:83%; object-fit:contain; z-index:1; pointer-events:none; }
+.galeria-website { position:absolute; left:7%; top:43%; width:48%; height:48%; z-index:4; }
+.galeria-website img { position:absolute; display:block; object-fit:contain; filter:drop-shadow(0 .4vw .5vw rgba(40,30,30,.18)); }
+.website-desktop { left:0; bottom:0; width:75%; height:74%; }
+.website-mobile { right:0; top:-40%; width:28%; height:100%; }
+.texto-website { position:absolute; right:5%; top:31%; width:39%; z-index:5; text-align:center; }
+.texto-website h3 { margin-bottom:1vw; color:#c48da0; font-family:Georgia,serif; font-size:2.4vw; }
+.texto-website p { margin:0 0 1vw; font-size:1.15vw; line-height:1.5; }
+
+/* ==================================== */
+/* PÁGINA 7 - ARTBOOK                    */
+/* ==================================== */
+.artbook { overflow:hidden; }
+.titulo-artbook { position:absolute; left:0; right:0; top:21%; text-align:center; font-family:'Beth Ellen',cursive; font-size:3.4vw; font-weight:400; }
+.subtitulo-artbook { position:absolute; left:0; right:0; top:31%; text-align:center; font-family:monospace; font-size:1.2vw; color:#51494a; }
+
+/* AJUSTES DE TELA E ACESSIBILIDADE */
+@media (max-width:700px) {
+    .titulo-conteudos { font-size:4vw; top:8%; }
+    .subtitulo-conteudos { font-size:1.5vw; top:18%; }
+    .conteudo-jaqueta { left:4%; width:20%; }
+    .conteudo-save-date { left:34%; width:18%; }
+    .conteudo-etiqueta { left:58%; width:16%; }
+    .conteudo-story-jaqueta { left:79%; width:16%; }
+    .texto-clique-posts { font-size:1.4vw; }
+    .titulo-automacao { font-size:3.8vw; }
+    .subtitulo-automacao { font-size:1.4vw; }
+    .texto-automacao h3 { font-size:3vw; }
+    .texto-automacao p { font-size:1.4vw; }
+    .titulo-website { font-size:3.4vw; }
+    .texto-website h3 { font-size:2.8vw; }
+    .texto-website p { font-size:1.35vw; }
+    .titulo-artbook { font-size:4vw; }
+    .subtitulo-artbook { font-size:1.45vw; }
+    .painel-modal-conteudo { gap:3vw; padding:3vw; }
+    .copy-modal-conteudo { font-size:1.5vw; }
+    .copy-modal-conteudo h2 { font-size:3vw; }
+    .seta-carrossel { width:4vw; height:4vw; font-size:3vw; }
+    .contador-carrossel { font-size:1.3vw; }
+    .fechar-modal-conteudo { width:5vw; height:5vw; font-size:3vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .item-conteudo, .modal-conteudo, .fechar-modal-conteudo, .seta-carrossel { transition:none; }
 }
