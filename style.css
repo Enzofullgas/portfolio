@@ -1606,10 +1606,10 @@ body.modal-aberto {
 .design {
     margin-top: -18.5vw;
 }
-/* A composição de Conteúdos começa mais abaixo dentro da página;
-   deslocamos somente esta página para aproximar as duas composições. */
+/* Ajusta somente a distância antes de Conteúdos Digitais.
+   Mantém a divisão Sobre mim / Design intacta. */
 .publicidade {
-    margin-top: -39vw;
+    margin-top: -18.5vw;
 }
 
 
