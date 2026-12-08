@@ -1556,3 +1556,63 @@ body.modal-aberto {
 .titulo-website { top: 5%; }
 .titulo-artbook { top: 23%; }
 .subtitulo-artbook { top: 39%; }
+
+/* AJUSTES DA RODADA — SOBRE / DESIGN / CONTEÚDO DIGITAL */
+/* Reduz os espaços verticais que reapareceram entre as composições. */
+.design {
+    margin-top: -23vw !important;
+}
+.publicidade {
+    margin-top: -5vw !important;
+}
+
+/* Conteúdos digitais: hover recuperado para fotos e elementos decorativos. */
+.item-conteudo {
+    transition: scale .32s ease, filter .32s ease;
+}
+.item-conteudo:hover,
+.item-conteudo:focus-visible {
+    scale: 1.08;
+    filter: drop-shadow(0 .8vw 1vw rgba(40, 25, 25, .28));
+}
+.decor {
+    pointer-events: auto;
+    cursor: default;
+    transition: scale .32s ease, filter .32s ease;
+}
+.decor:hover {
+    scale: 1.12;
+    filter: drop-shadow(0 .6vw .8vw rgba(40, 25, 25, .2));
+}
+
+/* Modal: manter títulos em uma linha e posicionar a seta dentro do painel. */
+.copy-modal-conteudo h2 {
+    white-space: nowrap;
+    font-size: clamp(17px, 1.7vw, 30px);
+    line-height: 1.25;
+}
+.fechar-modal-conteudo {
+    left: clamp(64px, 5vw, 100px);
+    top: clamp(42px, 4vw, 80px);
+}
+
+@media (max-width: 700px) {
+    .design { margin-top: -20vw !important; }
+    .publicidade { margin-top: -3vw !important; }
+    .copy-modal-conteudo h2 {
+        white-space: normal;
+        font-size: clamp(18px, 5vw, 28px);
+    }
+    .fechar-modal-conteudo {
+        left: max(5vw, 18px);
+        top: max(4vw, 18px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .item-conteudo,
+    .decor {
+        transition: none !important;
+    }
+}
+
