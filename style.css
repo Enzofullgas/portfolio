@@ -1601,16 +1601,15 @@ body.modal-aberto {
 .titulo-artbook { top: 23%; }
 .subtitulo-artbook { top: 39%; }
 
-/* AJUSTE EXCLUSIVO DE ESPAÇAMENTO ENTRE DESIGN E CONTEÚDOS */
-/* Restaura o deslocamento original de Design (-18.5vw),
-   preservando a divisão Sobre mim / Design.
-   A página Conteúdos usa o mesmo deslocamento para manter
-   a continuidade sem sobreposição nem vão excessivo. */
+/* AJUSTE EXCLUSIVO: espaçamento entre DESIGN e CONTEÚDOS */
+/* Não alterar a divisão Sobre mim / Design. */
 .design {
     margin-top: -18.5vw;
 }
+/* A composição de Conteúdos começa mais abaixo dentro da página;
+   deslocamos somente esta página para aproximar as duas composições. */
 .publicidade {
-    margin-top: -18.5vw;
+    margin-top: -39vw;
 }
 
 
