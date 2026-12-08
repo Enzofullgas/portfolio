@@ -1606,10 +1606,10 @@ body.modal-aberto {
 .design {
     margin-top: -18.5vw;
 }
-/* Ajusta somente a distância antes de Conteúdos Digitais.
-   Mantém a divisão Sobre mim / Design intacta. */
+/* Conteúdos Digitais: não puxar a seção para cima da Identidade Visual.
+   A página Sobre mim e a página Design permanecem sem alterações. */
 .publicidade {
-    margin-top: -18.5vw;
+    margin-top: 0;
 }
 
 
@@ -1626,7 +1626,7 @@ body.modal-aberto {
 
 @media (max-width: 700px) {
     .design { margin-top: -18.5vw; }
-    .publicidade { margin-top: -18.5vw; }
+    .publicidade { margin-top: 0; }
     .copy-modal-conteudo h2 {
         white-space: normal;
         font-size: clamp(18px, 5vw, 28px);
