@@ -1601,13 +1601,16 @@ body.modal-aberto {
 .titulo-artbook { top: 23%; }
 .subtitulo-artbook { top: 39%; }
 
-/* AJUSTES DA RODADA — SOBRE / DESIGN / CONTEÚDO DIGITAL */
-/* Reduz os espaços verticais que reapareceram entre as composições. */
+/* AJUSTE EXCLUSIVO DE ESPAÇAMENTO ENTRE DESIGN E CONTEÚDOS */
+/* Restaura o deslocamento original de Design (-18.5vw),
+   preservando a divisão Sobre mim / Design.
+   A página Conteúdos usa o mesmo deslocamento para manter
+   a continuidade sem sobreposição nem vão excessivo. */
 .design {
-    margin-top: -23vw !important;
+    margin-top: -18.5vw;
 }
 .publicidade {
-    margin-top: -23vw !important;
+    margin-top: -18.5vw;
 }
 
 
@@ -1623,8 +1626,8 @@ body.modal-aberto {
 }
 
 @media (max-width: 700px) {
-    .design { margin-top: -20vw !important; }
-    .publicidade { margin-top: -20vw !important; }
+    .design { margin-top: -18.5vw; }
+    .publicidade { margin-top: -18.5vw; }
     .copy-modal-conteudo h2 {
         white-space: normal;
         font-size: clamp(18px, 5vw, 28px);
