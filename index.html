@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -7,7 +8,7 @@
 
     <title>Enzo Borges | Portfólio</title>
 
-    <link rel="stylesheet" href="style.css?v=51">
+    <link rel="stylesheet" href="style.css?v=52">
 
     <!-- PRÉ-CARREGAMENTO DOS CURSORES -->
 
@@ -154,7 +155,7 @@
 
                     <a href="#sobre">Sobre mim</a>
                     <a href="#design">Design</a>
-                    <a href="#publicidade">Publicidade</a>
+                    <a href="#publicidade">Conteúdos</a>
 
                 </div>
 
@@ -284,7 +285,7 @@
             <!-- DOT ART DA IDENTIDADE VISUAL -->
 
             <img
-                src="assets/images/dot-art-projetos%20%281%29.svg?v=51"
+                src="assets/images/dot-art-projetos%20%281%29.svg?v=49"
                 class="dot-design"
                 alt=""
             >
@@ -403,53 +404,99 @@
 
         </section>
 
-        <!-- PÁGINA 4 - PUBLICIDADE -->
+        <!-- PÁGINA 4 - CONTEÚDOS DIGITAIS -->
+        <section class="pagina publicidade" id="publicidade" aria-label="Conteúdos digitais">
+            <img src="assets/images/estrela-couro.png" class="decor estrela-couro" alt="" aria-hidden="true">
+            <h2 class="titulo-conteudos">Conteúdo digital</h2>
+            <p class="subtitulo-conteudos">Criação de conteúdo | Copywriter</p>
 
-        <section
-            class="pagina publicidade"
-            id="publicidade"
-            aria-label="Conteúdos digitais"
-        >
+            <button class="item-conteudo conteudo-jaqueta" type="button" data-conteudo="jaqueta-feed" aria-label="Abrir post da jaqueta com duas fotos">
+                <img src="assets/images/colagem-jaqueta.png" alt="Colagem de duas fotografias da jaqueta">
+            </button>
+
+            <button class="item-conteudo conteudo-save-date" type="button" data-conteudo="save-date" aria-label="Abrir vídeo Save the Date">
+                <img src="assets/images/story-save-date.png" alt="Story Save the Date">
+            </button>
+
+            <button class="item-conteudo conteudo-etiqueta" type="button" data-conteudo="save-date" aria-label="Assistir vídeo Save the Date">
+                <span class="tecido-etiqueta"><img src="assets/images/Acervo%20Etiqueta/logo-acervo.png" alt="Logo Acervo Etiqueta"></span>
+                <span class="icone-play" aria-hidden="true">▶</span>
+            </button>
+
+            <button class="item-conteudo conteudo-story-jaqueta" type="button" data-conteudo="story-jaqueta" aria-label="Abrir story catálogo da jaqueta">
+                <img src="assets/images/story-catalogo-jaqueta.png" alt="Story catálogo da jaqueta">
+            </button>
+
+            <img src="assets/images/camera-decorativa.png" class="decor camera-decorativa" alt="" aria-hidden="true">
+            <img src="assets/images/estrela-metal.png" class="decor estrela-metal" alt="" aria-hidden="true">
+            <p class="texto-clique-posts">Clique para ver mais dos posts</p>
         </section>
 
         <!-- PÁGINA 5 - AUTOMAÇÃO -->
-
-        <section
-            class="pagina automacao"
-            id="automacao"
-            aria-label="Automação"
-        >
+        <section class="pagina automacao" id="automacao" aria-label="Automação">
+            <h2 class="titulo-automacao">Automatização</h2>
+            <p class="subtitulo-automacao">Desenvolvimento de sistema | Google Planilhas</p>
+            <div class="texto-automacao">
+                <h3>Estoque Estela</h3>
+                <p>O projeto foi desenvolvido em três etapas, cada uma voltada a uma necessidade específica da gestão do estoque.</p>
+                <p>A primeira etapa consiste no cadastro e organização dos produtos. Em seguida, desenvolvi um sistema para contabilizar a quantidade de produtos disponíveis por marca, facilitando o acompanhamento e a visualização dos dados. Por fim, implementei a funcionalidade de recebimento e registro de pedidos, tornando o processo mais organizado e eficiente.</p>
+                <p>A partir dessa estrutura, o projeto também ganhou uma interface web, ampliando as possibilidades de acesso e interação com o sistema.</p>
+            </div>
+            <div class="galeria-planilha" aria-label="Etapas do sistema de estoque">
+                <img src="assets/images/estoque-estela-planilha-01.png" alt="Primeira etapa do sistema Estoque Estela no Google Planilhas">
+                <img src="assets/images/estoque-estela-planilha-02.png" alt="Segunda etapa do sistema Estoque Estela no Google Planilhas">
+                <img src="assets/images/estoque-estela-planilha-03.png" alt="Terceira etapa do sistema Estoque Estela no Google Planilhas">
+            </div>
         </section>
 
-        <!-- PÁGINA 6 - WEBSITE -->
-
-        <section
-            class="pagina website"
-            id="website"
-            aria-label="Website e desenvolvimento"
-        >
+        <!-- PÁGINA 6 - WEBSITE & DESENVOLVIMENTO -->
+        <section class="pagina website" id="website" aria-label="Website e desenvolvimento">
+            <img src="assets/images/dot-art-website-ajustado.svg" class="dot-website" alt="" aria-hidden="true">
+            <h2 class="titulo-website">Website &amp; Desenvolvimento</h2>
+            <div class="galeria-website" aria-label="Versões do website Estoque Estela">
+                <img class="website-desktop" src="assets/images/estoque-estela-web-desktop.png" alt="Versão desktop do website Estoque Estela">
+                <img class="website-mobile" src="assets/images/estoque-estela-web-mobile.jpeg" alt="Versão mobile do website Estoque Estela">
+            </div>
+            <div class="texto-website">
+                <h3>Estoque Estela</h3>
+                <p>Dando continuidade ao projeto desenvolvido no Google Planilhas, a próxima etapa foi a criação de uma interface web para o Estoque Estela, integrando o controle de produtos e a automatização dos processos em uma plataforma digital.</p>
+                <p>O sistema permite que, ao realizar um pedido pelo website, a quantidade do produto seja automaticamente descontada do estoque. Além disso, o pedido é registrado em uma aba específica da planilha, contendo o nome da cliente e as informações da compra, facilitando o acompanhamento e a organização dos pedidos.</p>
+                <p>Essa integração conecta o website à estrutura de controle desenvolvida anteriormente, tornando o gerenciamento do estoque mais prático e eficiente.</p>
+            </div>
         </section>
 
         <!-- PÁGINA 7 - ARTBOOK -->
-
-        <section
-            class="pagina artbook"
-            id="artbook"
-            aria-label="Artbook"
-        >
+        <section class="pagina artbook" id="artbook" aria-label="Artbook">
+            <h2 class="titulo-artbook">Artbook</h2>
+            <p class="subtitulo-artbook">Posts do LinkedIn | Trabalhos da faculdade | Fotos</p>
         </section>
 
-        <!-- PÁGINA 8 - CONTINUAÇÃO ARTBOOK -->
-
-        <section
-            class="pagina artbook-continuacao"
-            id="artbook-continuacao"
-            aria-label="Continuação do Artbook"
-        >
-        </section>
+        <!-- PÁGINA 8 - RESERVADA PARA A CONTINUAÇÃO DO ARTBOOK -->
+        <section class="pagina artbook-continuacao" id="artbook-continuacao" aria-label="Continuação do Artbook"></section>
 
     </main>
 
+
+    <!-- MODAL DOS CONTEÚDOS DIGITAIS -->
+    <div class="modal-conteudo" id="modalConteudo" aria-hidden="true">
+        <button class="fechar-modal-conteudo" id="fecharModalConteudo" type="button" aria-label="Voltar para conteúdos"><span aria-hidden="true">←</span></button>
+        <div class="painel-modal-conteudo" role="dialog" aria-modal="true" aria-labelledby="tituloModalConteudo">
+            <div class="copy-modal-conteudo">
+                <h2 id="tituloModalConteudo">Conteúdo digital</h2>
+                <div id="descricaoModalConteudo"></div>
+            </div>
+            <div class="visual-modal-conteudo">
+                <video id="videoModalConteudo" controls playsinline preload="none"></video>
+                <div class="carrossel-jaqueta" id="carrosselJaqueta" aria-label="Carrossel de fotos da jaqueta">
+                    <button type="button" class="seta-carrossel seta-anterior" id="fotoAnterior" aria-label="Foto anterior">‹</button>
+                    <img id="fotoCarrosselJaqueta" src="assets/images/post-conteudo-02.png" alt="Foto da jaqueta do Acervo Etiqueta">
+                    <button type="button" class="seta-carrossel seta-proxima" id="fotoProxima" aria-label="Próxima foto">›</button>
+                    <span class="contador-carrossel" id="contadorCarrossel">1 / 2</span>
+                </div>
+                <img class="imagem-modal-story" id="imagemModalStory" src="" alt="Prévia do story">
+            </div>
+        </div>
+    </div>
 
     <!-- MODAL DA APRESENTAÇÃO COMPLETA ACERVO ETIQUETA -->
 
@@ -752,11 +799,10 @@
 
         /*
            Mantém o mesmo desenho irregular, mas concentra a trilha
-           em 68% do espaço anterior, ao redor do centro da dot art.
+           em 82% do espaço anterior, ao redor do centro da dot art.
            Isso deixa uma margem para as miniaturas não ultrapassarem
            os limites da página durante a volta.
         */
-
         const ESCALA_CAMINHO_CARROSSEL = 0.68;
 
         const rotacoesBaseSlides = [-4, 3, -2, 4, -3];
@@ -1001,6 +1047,101 @@
             });
 
         }
+
+
+        /* MODAL E INTERAÇÕES DOS CONTEÚDOS DIGITAIS */
+        const modalConteudo = document.getElementById('modalConteudo');
+        const fecharModalConteudo = document.getElementById('fecharModalConteudo');
+        const tituloModalConteudo = document.getElementById('tituloModalConteudo');
+        const descricaoModalConteudo = document.getElementById('descricaoModalConteudo');
+        const videoModalConteudo = document.getElementById('videoModalConteudo');
+        const carrosselJaqueta = document.getElementById('carrosselJaqueta');
+        const fotoCarrosselJaqueta = document.getElementById('fotoCarrosselJaqueta');
+        const contadorCarrossel = document.getElementById('contadorCarrossel');
+        const imagemModalStory = document.getElementById('imagemModalStory');
+        const fotosJaqueta = ['assets/images/post-conteudo-02.png','assets/images/post-conteudo-03.png'];
+        let indiceFotoJaqueta = 0;
+        let modalAnterior = null;
+
+        const conteudosDigitais = {
+            'jaqueta-feed': {
+                titulo: 'Post Instagram — Jaqueta',
+                descricao: '<p>Post de catálogo para o feed do Acervo Etiqueta. O carrossel apresenta a jaqueta em duas fotografias, permitindo observar a peça por diferentes ângulos.</p>',
+                tipo: 'carrossel'
+            },
+            'save-date': {
+                titulo: 'Post Instagram — Save the Date',
+                descricao: '<p><strong>Ideia:</strong><br>Vídeo curto de lançamento que apresenta a identidade visual do Acervo Etiqueta em uma sequência de diferentes fundos de tecido. A logo percorre as texturas até chegar ao fundo cinza, onde desaparece gradualmente, dando lugar às informações de lançamento: Drop #001 e 07/12.</p><p><strong>Legenda:</strong><br>O Acervo Etiqueta está chegando para complementar seus looks de fim de ano. Salve a data: 07/12!</p>',
+                tipo: 'video'
+            },
+            'story-jaqueta': {
+                titulo: 'Story Instagram — Catálogo da jaqueta',
+                descricao: '<p>Adaptação do post da jaqueta para o formato de stories, funcionando como um segundo modelo de catálogo para outra mídia. A composição destaca a peça e suas características em uma apresentação vertical, mantendo a identidade visual do Acervo Etiqueta.</p>',
+                tipo: 'story',
+                imagem: 'assets/images/story-catalogo-jaqueta.png'
+            }
+        };
+
+        function atualizarFotoJaqueta() {
+            fotoCarrosselJaqueta.src = fotosJaqueta[indiceFotoJaqueta];
+            contadorCarrossel.textContent = `${indiceFotoJaqueta + 1} / ${fotosJaqueta.length}`;
+        }
+        function abrirConteudoDigital(chave, botao) {
+            const item = conteudosDigitais[chave];
+            if (!item) return;
+            modalAnterior = botao || document.activeElement;
+            tituloModalConteudo.textContent = item.titulo;
+            descricaoModalConteudo.innerHTML = item.descricao;
+            videoModalConteudo.pause();
+            videoModalConteudo.removeAttribute('src');
+            videoModalConteudo.load();
+            carrosselJaqueta.hidden = true;
+            videoModalConteudo.hidden = true;
+            imagemModalStory.hidden = true;
+            if (item.tipo === 'carrossel') {
+                indiceFotoJaqueta = 0;
+                atualizarFotoJaqueta();
+                carrosselJaqueta.hidden = false;
+            } else if (item.tipo === 'video') {
+                videoModalConteudo.src = 'assets/images/post-conteudo-01.mp4';
+                videoModalConteudo.hidden = false;
+                videoModalConteudo.load();
+            } else if (item.tipo === 'story') {
+                imagemModalStory.src = item.imagem;
+                imagemModalStory.hidden = false;
+            }
+            modalConteudo.classList.add('aberto');
+            modalConteudo.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('modal-aberto');
+            fecharModalConteudo.focus();
+        }
+        function fecharConteudoDigital() {
+            modalConteudo.classList.remove('aberto');
+            modalConteudo.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('modal-aberto');
+            videoModalConteudo.pause();
+            videoModalConteudo.removeAttribute('src');
+            videoModalConteudo.load();
+            if (modalAnterior && typeof modalAnterior.focus === 'function') modalAnterior.focus();
+        }
+        document.querySelectorAll('[data-conteudo]').forEach((botao) => {
+            botao.addEventListener('click', () => abrirConteudoDigital(botao.dataset.conteudo, botao));
+        });
+        fecharModalConteudo.addEventListener('click', fecharConteudoDigital);
+        modalConteudo.addEventListener('click', (event) => {
+            if (event.target === modalConteudo) fecharConteudoDigital();
+        });
+        document.getElementById('fotoAnterior').addEventListener('click', () => {
+            indiceFotoJaqueta = (indiceFotoJaqueta - 1 + fotosJaqueta.length) % fotosJaqueta.length;
+            atualizarFotoJaqueta();
+        });
+        document.getElementById('fotoProxima').addEventListener('click', () => {
+            indiceFotoJaqueta = (indiceFotoJaqueta + 1) % fotosJaqueta.length;
+            atualizarFotoJaqueta();
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && modalConteudo.classList.contains('aberto')) fecharConteudoDigital();
+        });
 
         /* MODAL DA APRESENTAÇÃO COMPLETA ACERVO ETIQUETA */
 
