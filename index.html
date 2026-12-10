@@ -8,7 +8,7 @@
 
     <title>Enzo Borges | Portfólio</title>
 
-    <link rel="stylesheet" href="style.css?v=56">
+    <link rel="stylesheet" href="style.css?v=55">
 
     <!-- PRÉ-CARREGAMENTO DOS CURSORES -->
 
@@ -411,8 +411,10 @@
             <p class="subtitulo-conteudos">Criação de conteúdo | Copywriter</p>
 
             <button class="item-conteudo conteudo-jaqueta" type="button" data-conteudo="jaqueta-feed" aria-label="Abrir post da jaqueta com duas fotos">
-                <img class="jaqueta-miniatura-foto jaqueta-miniatura-foto-1" src="assets/images/post-conteudo-02.png" alt="Primeira fotografia da jaqueta de couro do Acervo Etiqueta">
-                <img class="jaqueta-miniatura-foto jaqueta-miniatura-foto-2" src="assets/images/post-conteudo-03.png" alt="Segunda fotografia da jaqueta de couro do Acervo Etiqueta">
+                <span class="mini-colagem-jaqueta" aria-hidden="true">
+                    <img class="mini-jaqueta-foto mini-jaqueta-foto-1" src="assets/images/post-conteudo-02.png" alt="">
+                    <img class="mini-jaqueta-foto mini-jaqueta-foto-2" src="assets/images/post-conteudo-03.png" alt="">
+                </span>
             </button>
 
             <button class="item-conteudo conteudo-save-date" type="button" data-conteudo="story-save-date" aria-label="Abrir story Save the Date">
@@ -420,7 +422,7 @@
             </button>
 
             <button class="item-conteudo conteudo-etiqueta" type="button" data-conteudo="save-date" aria-label="Assistir vídeo Save the Date">
-                <video class="capa-video-save-date" src="assets/images/post-conteudo-01.mp4" autoplay muted loop playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>
+                <span class="tecido-etiqueta"><img src="assets/images/Acervo%20Etiqueta/logo-acervo.png" alt="Logo Acervo Etiqueta"></span>
                 <span class="icone-play" aria-hidden="true">▶</span>
             </button>
 
@@ -480,8 +482,8 @@
 
     <!-- MODAL DOS CONTEÚDOS DIGITAIS -->
     <div class="modal-conteudo" id="modalConteudo" aria-hidden="true">
-        <button class="fechar-modal-conteudo" id="fecharModalConteudo" type="button" aria-label="Voltar para conteúdos"><span aria-hidden="true">←</span></button>
         <div class="painel-modal-conteudo" role="dialog" aria-modal="true" aria-labelledby="tituloModalConteudo">
+            <button class="fechar-modal-conteudo" id="fecharModalConteudo" type="button" aria-label="Voltar para conteúdos"><span aria-hidden="true">←</span></button>
             <div class="copy-modal-conteudo">
                 <h2 id="tituloModalConteudo">Conteúdo digital</h2>
                 <div id="descricaoModalConteudo"></div>
@@ -1067,7 +1069,7 @@
         const conteudosDigitais = {
             'jaqueta-feed': {
                 titulo: 'Post Instagram — Jaqueta',
-                descricao: '<p><strong>Ideia:</strong><br>Publicação com a fotografia da jaqueta em destaque, valorizando sua estética vintage. O carrossel apresenta diferentes ângulos e closes nos detalhes da peça, evidenciando seus acabamentos, zíperes e estado de conservação.</p><p><strong>Legenda:</strong><br>Jaqueta de couro legítimo, tamanho M — R$ $$$,$$</p><p>Jaqueta de couro com estética vintage, forro interno e ferragens preservadas. A peça passou por restauração na gola, não apresenta marcas de uso e está em perfeito estado.</p>',
+                descricao: '<p>Post de catálogo para o feed do Acervo Etiqueta. O carrossel apresenta a jaqueta em duas fotografias, permitindo observar a peça por diferentes ângulos.</p>',
                 tipo: 'carrossel'
             },
             'save-date': {
@@ -1105,7 +1107,6 @@
             carrosselJaqueta.hidden = true;
             videoModalConteudo.hidden = true;
             imagemModalStory.hidden = true;
-            imagemModalStory.removeAttribute('src');
             if (item.tipo === 'carrossel') {
                 indiceFotoJaqueta = 0;
                 atualizarFotoJaqueta();
