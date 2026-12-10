@@ -1675,7 +1675,7 @@ body.modal-aberto {
 .dot-art-automacao-03 {
     position:absolute;
     left:84%;
-    top:76%;
+    top:calc(76% - 100px);
     width:9%;
     height:auto;
     transform:translate(-50%,-50%);
