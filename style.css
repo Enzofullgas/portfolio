@@ -866,7 +866,7 @@ img {
     overflow: hidden;
     /* Sobe somente a página 3 para encostar o título no fim visual de Sobre mim.
        As regras e os elementos das páginas 1 e 2 permanecem intactos. */
-    margin-top: -18.5vw;
+    margin-top: -17vw;
 }
 
 /* DOT ART NO CENTRO DA ÓRBITA */
@@ -1269,14 +1269,14 @@ body.modal-aberto {
 /* ==================================== */
 /* PÁGINA 4 - CONTEÚDOS DIGITAIS         */
 /* ==================================== */
-.publicidade { overflow: hidden; }
+.publicidade { overflow: hidden; margin-top: 1.2vw; }
 .titulo-conteudos {
-    position:absolute; left:36.5%; top:11%; width:42%;
+    position:absolute; left:29%; top:11%; width:42%;
     font-family:'Beth Ellen',cursive; font-weight:400; font-size:3.2vw;
     line-height:1.2; text-align:center; z-index:5;
 }
 .subtitulo-conteudos {
-    position:absolute; left:36.5%; top:20%; width:42%;
+    position:absolute; left:29%; top:20%; width:42%;
     font-family:'Manrope',sans-serif; font-size:1.15vw; letter-spacing:.02em;
     text-align:center; z-index:5;
 }
@@ -1286,6 +1286,14 @@ body.modal-aberto {
     filter:drop-shadow(0 .45vw .65vw rgba(40,30,30,.16));
 }
 .item-conteudo img { display:block; width:100%; height:100%; object-fit:contain; }
+.item-conteudo:hover { scale:1.06; filter:drop-shadow(0 .7vw .9vw rgba(40,30,30,.25)); }
+.mini-jaqueta-foto:hover { scale:1.04; }
+.publicidade .decor { pointer-events:auto; cursor:pointer; transition:scale .35s ease,filter .35s ease; }
+.publicidade .decor:hover { scale:1.08; filter:drop-shadow(0 .5vw .7vw rgba(40,30,30,.24)); }
+.mini-colagem-jaqueta { position:relative; display:block; width:100%; height:100%; }
+.mini-jaqueta-foto { position:absolute; width:78% !important; height:84% !important; object-fit:contain; transition:scale .35s ease,filter .35s ease; }
+.mini-jaqueta-foto-1 { left:0; top:0; transform:rotate(-8deg); }
+.mini-jaqueta-foto-2 { right:0; bottom:0; transform:rotate(7deg); }
 .conteudo-jaqueta { left:5.5%; top:31%; width:19%; height:34%; transform:rotate(7deg); }
 .conteudo-save-date { left:35.5%; top:35%; width:17%; height:46%; transform:rotate(-4deg); }
 .conteudo-etiqueta { left:59.5%; top:50%; width:15%; height:34%; transform:rotate(5deg); }
@@ -1295,65 +1303,9 @@ body.modal-aberto {
 .conteudo-story-jaqueta { left:79%; top:23%; width:15%; height:48%; transform:rotate(-4deg); }
 .decor { position:absolute; display:block; object-fit:contain; pointer-events:none; z-index:2; }
 .estrela-couro { left:19%; top:7%; width:10%; }
-.camera-decorativa { left:16%; top:71%; width:14%; transform:rotate(-12deg); }
-.estrela-metal { left:64%; top:34%; width:9%; }
-.texto-clique-posts { position:absolute; right:3%; bottom:15%; font-family:'Baby Doll',cursive; font-size:1.15vw; z-index:5; }
-
-
-/* Conteúdo digital: miniatura do feed da jaqueta em colagem de duas fotos. */
-#publicidade .conteudo-jaqueta .jaqueta-miniatura-foto {
-    position: absolute;
-    width: 76%;
-    height: 88%;
-    object-fit: cover;
-    border: clamp(5px, .55vw, 10px) solid #f7f5f1;
-    background: #f7f5f1;
-    box-shadow: 0 .35vw .65vw rgba(20, 15, 15, .22);
-}
-#publicidade .conteudo-jaqueta .jaqueta-miniatura-foto-1 {
-    left: 3%;
-    top: 3%;
-    transform: rotate(-8deg);
-}
-#publicidade .conteudo-jaqueta .jaqueta-miniatura-foto-2 {
-    right: 2%;
-    bottom: 1%;
-    transform: rotate(7deg);
-}
-#publicidade .conteudo-etiqueta .capa-video-save-date {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: .45vw;
-    background: #222;
-}
-#publicidade .conteudo-etiqueta .icone-play {
-    z-index: 2;
-}
-#publicidade .item-conteudo {
-    transform-origin: center;
-    animation: conteudo-flutua 6.8s ease-in-out infinite;
-    will-change: transform;
-}
-#publicidade .conteudo-jaqueta { animation-delay: -.8s; }
-#publicidade .conteudo-save-date { animation-delay: -2.2s; }
-#publicidade .conteudo-etiqueta { animation-delay: -3.5s; }
-#publicidade .conteudo-story-jaqueta { animation-delay: -4.6s; }
-#publicidade .decor {
-    pointer-events: auto;
-    cursor: default;
-    transition: scale .32s ease, filter .32s ease;
-}
-#publicidade .decor:hover {
-    scale: 1.12;
-    filter: drop-shadow(0 .6vw .8vw rgba(40, 25, 25, .2));
-}
-#publicidade .item-conteudo:hover,
-#publicidade .item-conteudo:focus-visible {
-    scale: 1.08;
-    filter: drop-shadow(0 .8vw 1vw rgba(40, 25, 25, .28));
-}
+.camera-decorativa { left:16%; top:67%; width:14%; transform:rotate(-12deg); }
+.estrela-metal { left:64%; top:23%; width:9%; }
+.texto-clique-posts { position:absolute; right:8%; bottom:17%; font-family:'Baby Doll',cursive; font-size:1.15vw; z-index:5; }
 
 /* MODAL DOS POSTS E STORIES */
 .modal-conteudo { position:fixed; inset:0; z-index:10001; display:flex; align-items:center; justify-content:center; padding:4vw; background:rgba(15,12,14,.78); backdrop-filter:blur(7px); opacity:0; visibility:hidden; transition:opacity .25s ease,visibility .25s ease; }
@@ -1371,22 +1323,54 @@ body.modal-aberto {
 .seta-proxima { right:-1.2vw; }
 .contador-carrossel { position:absolute; bottom:1vw; left:50%; transform:translateX(-50%); padding:.25vw .7vw; border-radius:99px; background:rgba(0,0,0,.6); color:#fff; font-size:.9vw; }
 .imagem-modal-story { width:auto; max-width:100%; max-height:76vh; object-fit:contain; }
-.fechar-modal-conteudo { position:absolute; left:3vw; top:2.5vw; width:3.5vw; height:3.5vw; border:1px solid rgba(255,255,255,.7); border-radius:50%; color:#fff; background:rgba(255,255,255,.12); font-size:2.2vw; cursor:pointer; z-index:5; }
+.painel-modal-conteudo { position:relative; }
+.copy-modal-conteudo h2 { white-space:nowrap; font-size:clamp(18px,2.15vw,34px); }
+.fechar-modal-conteudo { position:absolute; left:2vw; top:1.8vw; width:3.5vw; height:3.5vw; border:1px solid rgba(255,255,255,.7); border-radius:50%; color:#fff; background:rgba(255,255,255,.12); font-size:2.2vw; cursor:pointer; z-index:5; }
 
 /* ==================================== */
 /* PÁGINA 5 - AUTOMAÇÃO                  */
+/* AJUSTE LOCALIZADO - VERSÃO 53         */
 /* ==================================== */
 .automacao { overflow:hidden; }
+
+/* Sobe somente os elementos da página de Automação em 50px. */
+.automacao > .titulo-automacao,
+.automacao > .subtitulo-automacao,
+.automacao > .texto-automacao,
+.automacao > .galeria-planilha {
+    transform: translateY(-50px);
+}
+
 .titulo-automacao { position:absolute; left:5.5%; top:7%; font-family:'Beth Ellen',cursive; font-size:3.2vw; font-weight:400; line-height:1.2; }
 .subtitulo-automacao { position:absolute; left:5.5%; top:17%; font-family:'Manrope',sans-serif; font-size:1.15vw; }
 .texto-automacao { position:absolute; left:5.5%; top:29%; width:43%; text-align:center; }
-.texto-automacao h3 { margin-bottom:1.2vw; color:#c48da0; font-family:Georgia,serif; font-size:2.7vw; }
+.texto-automacao h3 {
+    width:100%;
+    margin:0 0 1.2vw;
+    color:#c48da0;
+    font-family:Georgia,serif;
+    font-size:2.7vw;
+    text-align:center;
+}
 .texto-automacao p { margin:0 0 1.1vw; font-size:1.25vw; line-height:1.5; }
+
+/* Imagens um pouco menores e mais afastadas entre si. */
 .galeria-planilha { position:absolute; left:51%; top:12%; width:45%; height:77%; }
-.galeria-planilha img { position:absolute; display:block; width:48%; height:36%; object-fit:contain; filter:drop-shadow(0 .4vw .5vw rgba(40,30,30,.18)); }
+.galeria-planilha img {
+    position:absolute;
+    display:block;
+    width:45%;
+    height:34%;
+    box-sizing:border-box;
+    padding:2px;
+    border:2px solid #d96b79;
+    background:rgba(255,255,255,.18);
+    object-fit:contain;
+    filter:drop-shadow(0 .4vw .5vw rgba(40,30,30,.18));
+}
 .galeria-planilha img:nth-child(1) { left:0; top:0; }
-.galeria-planilha img:nth-child(2) { left:2%; top:51%; }
-.galeria-planilha img:nth-child(3) { right:0; top:25%; }
+.galeria-planilha img:nth-child(2) { left:0; top:57%; }
+.galeria-planilha img:nth-child(3) { right:0; top:27%; }
 
 /* ==================================== */
 /* PÁGINA 6 - WEBSITE & DESENVOLVIMENTO  */
@@ -1411,8 +1395,8 @@ body.modal-aberto {
 
 /* AJUSTES DE TELA E ACESSIBILIDADE */
 @media (max-width:700px) {
-    .titulo-conteudos { font-size:4vw; top:8%; }
-    .subtitulo-conteudos { font-size:1.5vw; top:18%; }
+    .titulo-conteudos { font-size:4vw; top:8%; left:29%; width:42%; }
+    .subtitulo-conteudos { font-size:1.5vw; top:18%; left:29%; width:42%; }
     .conteudo-jaqueta { left:4%; width:20%; }
     .conteudo-save-date { left:34%; width:18%; }
     .conteudo-etiqueta { left:58%; width:16%; }
@@ -1432,216 +1416,8 @@ body.modal-aberto {
     .copy-modal-conteudo h2 { font-size:3vw; }
     .seta-carrossel { width:4vw; height:4vw; font-size:3vw; }
     .contador-carrossel { font-size:1.3vw; }
-    .fechar-modal-conteudo { width:5vw; height:5vw; font-size:3vw; }
+    .fechar-modal-conteudo { left:2vw; top:2vw; width:5vw; height:5vw; font-size:3vw; }
 }
 @media (prefers-reduced-motion: reduce) {
     .item-conteudo, .modal-conteudo, .fechar-modal-conteudo, .seta-carrossel { transition:none; }
 }
-
-
-/* ==================================== */
-/* REFINEMENTS — PAGE-TO-PAGE POLISH     */
-/* ==================================== */
-
-/* Avoid section transition gaps and keep page composition consistent. */
-.pagina { margin-block: 0; }
-.publicidade, .automacao, .website, .artbook { scroll-margin-top: 0; }
-
-/* Conteúdo digital: garantir que mídia escondida não apareça no modal. */
-#carrosselJaqueta[hidden],
-#videoModalConteudo[hidden],
-#imagemModalStory[hidden] {
-    display: none !important;
-}
-#publicidade .estrela-couro { animation: decor-oscila 7s ease-in-out infinite; transform-origin: center; }
-#publicidade .camera-decorativa { animation: camera-flutua 8s ease-in-out infinite; }
-#publicidade .estrela-metal { animation: estrela-gira 9s ease-in-out infinite; transform-origin: center; }
-
-/* Back arrow: stable round button, no oversized/shifted glyph. */
-.fechar-modal-conteudo {
-    display: grid;
-    place-items: center;
-    width: clamp(42px, 3.5vw, 64px);
-    height: clamp(42px, 3.5vw, 64px);
-    padding: 0;
-    font-family: Arial, sans-serif;
-    font-size: clamp(22px, 1.8vw, 32px);
-    line-height: 1;
-    text-align: center;
-}
-.fechar-modal-conteudo span {
-    display: block;
-    line-height: 1;
-    transform: translateX(-1px);
-}
-
-/* Automation: larger spreadsheet previews and centered project name. */
-.texto-automacao h3 {
-    text-align: center;
-    margin-left: auto;
-    margin-right: auto;
-    line-height: 1.2;
-}
-.galeria-planilha {
-    left: 50%;
-    top: 10%;
-    width: 48%;
-    height: 80%;
-}
-.galeria-planilha img {
-    width: 53%;
-    height: 40%;
-    animation: imagem-flutua 7.2s ease-in-out infinite;
-}
-.galeria-planilha img:nth-child(1) { left: 0; top: 1%; animation-delay: -.7s; }
-.galeria-planilha img:nth-child(2) { left: 1%; top: 53%; animation-delay: -3.1s; }
-.galeria-planilha img:nth-child(3) { right: 0; top: 25%; animation-delay: -4.4s; }
-
-/* Website: dot-art scaled down; desktop/mobile mockups repositioned and animated. */
-.dot-website {
-    left: 1%;
-    top: 8%;
-    width: 25%;
-    height: 75%;
-    opacity: .92;
-    animation: dot-art-respiro 8s ease-in-out infinite;
-}
-.galeria-website {
-    left: 5%;
-    top: 39%;
-    width: 51%;
-    height: 55%;
-}
-.website-desktop {
-    left: 0;
-    bottom: 0;
-    width: 78%;
-    height: 70%;
-    animation: imagem-flutua 7.5s ease-in-out infinite;
-}
-.website-mobile {
-    right: 1%;
-    top: 8%;
-    width: 27%;
-    height: 82%;
-    animation: imagem-flutua 6.5s ease-in-out infinite reverse;
-}
-
-/* Artbook heading/subtitle separation. */
-.titulo-artbook {
-    top: 26%;
-    line-height: 1.25;
-}
-.subtitulo-artbook {
-    top: 41%;
-    padding-inline: 4%;
-    line-height: 1.5;
-}
-
-/* Gentle continuous movement, matching the portfolio's existing floating elements. */
-@keyframes conteudo-flutua {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -10px; }
-}
-@keyframes imagem-flutua {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -12px; }
-}
-@keyframes decor-oscila {
-    0%, 100% { rotate: -2deg; translate: 0 0; }
-    50% { rotate: 3deg; translate: 0 -9px; }
-}
-@keyframes camera-flutua {
-    0%, 100% { translate: 0 0; rotate: -12deg; }
-    50% { translate: 0 -12px; rotate: -8deg; }
-}
-@keyframes estrela-gira {
-    0%, 100% { rotate: 0deg; translate: 0 0; }
-    50% { rotate: 12deg; translate: 0 -8px; }
-}
-@keyframes dot-art-respiro {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 5px -8px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .item-conteudo,
-    .estrela-couro,
-    .camera-decorativa,
-    .estrela-metal,
-    .galeria-planilha img,
-    .dot-website,
-    .website-desktop,
-    .website-mobile {
-        animation: none !important;
-    }
-}
-
-@media (max-width: 700px) {
-    .dot-website { width: 23%; left: 0; top: 10%; height: 70%; }
-    .galeria-website { left: 4%; top: 40%; width: 52%; height: 54%; }
-    .website-desktop { width: 79%; height: 68%; }
-    .website-mobile { width: 27%; height: 80%; top: 10%; }
-    .titulo-artbook { top: 25%; }
-    .subtitulo-artbook { top: 42%; }
-    .fechar-modal-conteudo { width: 44px; height: 44px; font-size: 24px; }
-}
-
-/* Page transition spacing: bring each next-page composition closer to its start. */
-.titulo-conteudos { top: 7%; }
-.subtitulo-conteudos { top: 16%; }
-.conteudo-jaqueta { top: 29%; }
-.conteudo-save-date { top: 32%; }
-.conteudo-etiqueta { top: 47%; }
-.conteudo-story-jaqueta { top: 20%; }
-.titulo-automacao { top: 5%; }
-.subtitulo-automacao { top: 14%; }
-.texto-automacao { top: 26%; }
-.titulo-website { top: 5%; }
-.titulo-artbook { top: 23%; }
-.subtitulo-artbook { top: 39%; }
-
-/* AJUSTE EXCLUSIVO: espaçamento entre DESIGN e CONTEÚDOS */
-/* Não alterar a divisão Sobre mim / Design. */
-.design {
-    margin-top: -18.5vw;
-}
-/* Ajuste exclusivo: subir toda a seção de Conteúdos Digitais em 168px.
-   A divisão Sobre mim / Design permanece exatamente como está. */
-.publicidade {
-    margin-top: -168px;
-}
-
-
-/* Modal: manter títulos em uma linha e posicionar a seta dentro do painel. */
-.copy-modal-conteudo h2 {
-    white-space: nowrap;
-    font-size: clamp(17px, 1.7vw, 30px);
-    line-height: 1.25;
-}
-.fechar-modal-conteudo {
-    left: clamp(64px, 5vw, 100px);
-    top: clamp(42px, 4vw, 80px);
-}
-
-@media (max-width: 700px) {
-    .design { margin-top: -18.5vw; }
-    .publicidade { margin-top: 0; }
-    .copy-modal-conteudo h2 {
-        white-space: normal;
-        font-size: clamp(18px, 5vw, 28px);
-    }
-    .fechar-modal-conteudo {
-        left: max(5vw, 18px);
-        top: max(4vw, 18px);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    #publicidade .item-conteudo,
-    #publicidade .decor {
-        animation: none !important;
-        transition: none !important;
-    }
-}
-
