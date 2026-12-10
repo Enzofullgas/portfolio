@@ -1444,7 +1444,7 @@ body.modal-aberto {
 /* PÁGINA 6 - WEBSITE & DESENVOLVIMENTO  */
 /* ==================================== */
 .website { overflow:hidden; transform:translateY(-150px); }
-.titulo-website { position:absolute; right:5%; top:8%; width:53%; text-align:center; font-family:'Beth Ellen',cursive; font-size:3vw; font-weight:400; line-height:1.25; z-index:5; }
+.titulo-website { position:absolute; right:5%; top:calc(8% - 60px); width:53%; text-align:center; font-family:'Beth Ellen',cursive; font-size:3vw; font-weight:400; line-height:1.25; z-index:5; }
 .texto-automacao .dot-website {
     position:absolute;
     left:-3%;
@@ -1455,10 +1455,24 @@ body.modal-aberto {
     z-index:2;
     pointer-events:none;
 }
-.galeria-website { position:absolute; left:7%; top:43%; width:48%; height:48%; z-index:4; }
-.galeria-website img { position:absolute; display:block; object-fit:contain; filter:drop-shadow(0 .4vw .5vw rgba(40,30,30,.18)); }
-.website-desktop { left:0; bottom:0; width:75%; height:74%; }
-.website-mobile { right:0; top:-40%; width:28%; height:100%; }
+.galeria-website { position:absolute; left:3%; top:43%; width:44%; height:48%; z-index:4; }
+.galeria-website img {
+    position:absolute;
+    display:block;
+    object-fit:contain;
+    filter:drop-shadow(0 .4vw .5vw rgba(40,30,30,.18));
+    animation:flutuar-post 7.2s ease-in-out infinite;
+    transition:scale .35s ease, filter .35s ease;
+}
+.website-desktop { left:0; bottom:0; width:60%; height:74%; z-index:1; }
+.website-mobile { right:0; top:-40%; width:28%; height:100%; z-index:2; animation-delay:-3.6s; }
+@media (hover:hover) and (pointer:fine) {
+    .galeria-website img:hover {
+        scale:1.08;
+        z-index:10;
+        filter:drop-shadow(0 .8vw 1vw rgba(40,30,30,.25));
+    }
+}
 .texto-website { position:absolute; right:5%; top:31%; width:39%; z-index:5; text-align:center; }
 .texto-website h3 { margin-bottom:1vw; color:#c48da0; font-family:Georgia,serif; font-size:2.4vw; }
 .texto-website p { margin:0 0 1vw; font-size:1.15vw; line-height:1.5; }
