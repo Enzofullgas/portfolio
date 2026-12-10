@@ -1546,3 +1546,119 @@ body.modal-aberto {
         animation:none;
     }
 }
+
+
+/* LUPA INTERATIVA — PÁGINA DE AUTOMAÇÃO */
+.lupa-automacao {
+    position:absolute;
+    left:81.5%;
+    top:27%;
+    width:6.2%;
+    padding:0;
+    border:0;
+    background:transparent;
+    cursor:pointer;
+    z-index:8;
+    transition:transform .25s ease, filter .25s ease;
+}
+.lupa-automacao img {
+    display:block;
+    width:100%;
+    height:auto;
+}
+.lupa-automacao:hover {
+    transform:scale(1.08);
+    filter:drop-shadow(0 .35vw .45vw rgba(30,20,20,.22));
+}
+
+/* MODAL COM CARROSSEL DAS IMAGENS DA PLANILHA */
+.modal-planilha {
+    position:fixed;
+    inset:0;
+    z-index:10002;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:4vw;
+    background:rgba(15,12,14,.82);
+    backdrop-filter:blur(8px);
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .25s ease, visibility .25s ease;
+}
+.modal-planilha.aberto {
+    opacity:1;
+    visibility:visible;
+}
+.painel-modal-planilha {
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:min(88vw,1450px);
+    height:min(84vh,850px);
+    padding:3.5vw 5vw;
+    border:1px solid rgba(255,255,255,.16);
+    border-radius:1.2vw;
+    background:rgba(35,31,33,.94);
+    box-shadow:0 1.5vw 4vw rgba(0,0,0,.28);
+}
+.imagem-modal-planilha {
+    display:block;
+    max-width:100%;
+    max-height:100%;
+    width:auto;
+    height:auto;
+    object-fit:contain;
+    border-radius:.35vw;
+    box-shadow:0 .5vw 1.4vw rgba(0,0,0,.22);
+}
+.fechar-modal-planilha {
+    position:absolute;
+    top:1.2vw;
+    right:1.4vw;
+    width:2.8vw;
+    height:2.8vw;
+    border:1px solid rgba(255,255,255,.65);
+    border-radius:50%;
+    color:#fff;
+    background:rgba(255,255,255,.1);
+    font-size:2vw;
+    line-height:1;
+    cursor:pointer;
+    z-index:3;
+}
+.seta-modal-planilha {
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:3.2vw;
+    height:3.2vw;
+    border:1px solid rgba(255,255,255,.7);
+    border-radius:50%;
+    color:#fff;
+    background:rgba(10,10,10,.5);
+    font-size:2.5vw;
+    line-height:1;
+    cursor:pointer;
+    z-index:3;
+    transition:background .2s ease, scale .2s ease;
+}
+.seta-modal-planilha:hover,
+.fechar-modal-planilha:hover {
+    background:rgba(255,255,255,.24);
+}
+.seta-planilha-anterior { left:1.2vw; }
+.seta-planilha-proxima { right:1.2vw; }
+.contador-modal-planilha {
+    position:absolute;
+    bottom:1.1vw;
+    left:50%;
+    transform:translateX(-50%);
+    padding:.3vw .8vw;
+    border-radius:99px;
+    color:#fff;
+    background:rgba(0,0,0,.55);
+    font: .9vw 'Manrope',sans-serif;
+}
+
