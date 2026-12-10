@@ -429,7 +429,7 @@ img {
 }
 
 .menu-linha:nth-child(2) {
-    transform: translateX(5vw);
+    transform: translateX(calc(5vw - 30px));
 }
 
 .menu a {
