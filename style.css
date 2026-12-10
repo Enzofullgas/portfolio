@@ -1497,8 +1497,8 @@ body.modal-aberto {
 .dot-art-website-02 {
     position:absolute;
     left:81%;
-    top:89%;
-    width:16%;
+    top:calc(89% - 100px);
+    width:17.6%;
     height:auto;
     transform:translate(-50%,-50%);
     z-index:3;
