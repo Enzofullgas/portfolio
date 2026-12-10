@@ -1307,6 +1307,62 @@ body.modal-aberto {
 .estrela-metal { left:64%; top:23%; width:9%; }
 .texto-clique-posts { position:absolute; right:8%; bottom:17%; font-family:'Baby Doll',cursive; font-size:1.15vw; z-index:5; }
 
+/* MOVIMENTO SUAVE DOS POSTS E ELEMENTOS DECORATIVOS */
+.conteudo-jaqueta {
+    animation: flutuar-post 7.2s ease-in-out infinite;
+}
+.conteudo-save-date {
+    animation: flutuar-post 8.1s ease-in-out infinite;
+    animation-delay:-2.2s;
+}
+.conteudo-etiqueta {
+    animation: flutuar-post 7.7s ease-in-out infinite;
+    animation-delay:-4.1s;
+}
+.conteudo-story-jaqueta {
+    animation: flutuar-post 8.6s ease-in-out infinite;
+    animation-delay:-1.4s;
+}
+.estrela-couro,
+.estrela-metal,
+.camera-decorativa {
+    animation: flutuar-decor 8.5s ease-in-out infinite;
+}
+.estrela-metal {
+    animation-name: flutuar-e-girar-decor;
+    animation-duration:12s;
+}
+.camera-decorativa {
+    animation-delay:-3s;
+}
+.mini-jaqueta-foto-1 {
+    z-index:2;
+    translate:0 0;
+    animation: flutuar-foto-jaqueta 6.5s ease-in-out infinite;
+}
+.mini-jaqueta-foto-2 {
+    z-index:1;
+    translate:0 0;
+    animation: flutuar-foto-jaqueta 7.4s ease-in-out infinite;
+    animation-delay:-2.6s;
+}
+@keyframes flutuar-post {
+    0%,100% { translate:0 0; }
+    50% { translate:0 -0.8vw; }
+}
+@keyframes flutuar-decor {
+    0%,100% { translate:0 0; }
+    50% { translate:0 -1vw; }
+}
+@keyframes flutuar-e-girar-decor {
+    0%,100% { translate:0 0; rotate:0deg; }
+    50% { translate:0 -1vw; rotate:12deg; }
+}
+@keyframes flutuar-foto-jaqueta {
+    0%,100% { translate:0 0; }
+    50% { translate:0 -0.45vw; }
+}
+
 /* MODAL DOS POSTS E STORIES */
 .modal-conteudo { position:fixed; inset:0; z-index:10001; display:flex; align-items:center; justify-content:center; padding:4vw; background:rgba(15,12,14,.78); backdrop-filter:blur(7px); opacity:0; visibility:hidden; transition:opacity .25s ease,visibility .25s ease; }
 .modal-conteudo.aberto { opacity:1; visibility:visible; }
@@ -1329,7 +1385,7 @@ body.modal-aberto {
 
 /* ==================================== */
 /* PÁGINA 5 - AUTOMAÇÃO                  */
-/* AJUSTE LOCALIZADO - VERSÃO 53         */
+/* AJUSTE LOCALIZADO - VERSÃO 56         */
 /* ==================================== */
 .automacao { overflow:hidden; }
 
@@ -1338,7 +1394,7 @@ body.modal-aberto {
 .automacao > .subtitulo-automacao,
 .automacao > .texto-automacao,
 .automacao > .galeria-planilha {
-    transform: translateY(-50px);
+    transform: translateY(-90px);
 }
 
 .titulo-automacao { position:absolute; left:5.5%; top:7%; font-family:'Beth Ellen',cursive; font-size:3.2vw; font-weight:400; line-height:1.2; }
@@ -1350,6 +1406,7 @@ body.modal-aberto {
     color:#c48da0;
     font-family:Georgia,serif;
     font-size:2.7vw;
+    line-height:1.15;
     text-align:center;
 }
 .texto-automacao p { margin:0 0 1.1vw; font-size:1.25vw; line-height:1.5; }
@@ -1362,9 +1419,9 @@ body.modal-aberto {
     width:45%;
     height:34%;
     box-sizing:border-box;
-    padding:2px;
-    border:2px solid #d96b79;
-    background:rgba(255,255,255,.18);
+    padding:0;
+    border:0;
+    border-radius:.65vw;
     object-fit:contain;
     filter:drop-shadow(0 .4vw .5vw rgba(40,30,30,.18));
 }
@@ -1420,4 +1477,15 @@ body.modal-aberto {
 }
 @media (prefers-reduced-motion: reduce) {
     .item-conteudo, .modal-conteudo, .fechar-modal-conteudo, .seta-carrossel { transition:none; }
+    .conteudo-jaqueta,
+    .conteudo-save-date,
+    .conteudo-etiqueta,
+    .conteudo-story-jaqueta,
+    .estrela-couro,
+    .estrela-metal,
+    .camera-decorativa,
+    .mini-jaqueta-foto-1,
+    .mini-jaqueta-foto-2 {
+        animation:none;
+    }
 }
