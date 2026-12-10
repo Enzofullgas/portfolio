@@ -1552,14 +1552,15 @@ body.modal-aberto {
 .lupa-automacao {
     position:absolute;
     left:81.5%;
-    top:27%;
-    width:6.2%;
+    top:calc(27% - 80px);
+    width:4.96%;
     padding:0;
     border:0;
     background:transparent;
     cursor:pointer;
     z-index:8;
     transition:transform .25s ease, filter .25s ease;
+    animation:flutuar-e-girar-decor 12s ease-in-out infinite;
 }
 .lupa-automacao img {
     display:block;
