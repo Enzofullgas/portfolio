@@ -1035,6 +1035,12 @@ img {
 
 .pasta-posts {
     grid-area: pasta;
+    padding:0;
+    border:0;
+    background:transparent;
+    color:inherit;
+    font:inherit;
+    cursor:pointer;
     position: relative;
     display: block;
     width: 58%;
@@ -1130,6 +1136,7 @@ img {
 }
 
 .logo-acervo:focus-visible,
+.pasta-posts:focus-visible,
 .slide-acervo:focus-visible {
     outline: 2px solid #30272b;
     outline-offset: 5px;
@@ -1551,8 +1558,8 @@ body.modal-aberto {
 /* LUPA INTERATIVA — PÁGINA DE AUTOMAÇÃO */
 .lupa-automacao {
     position:absolute;
-    left:81.5%;
-    top:calc(27% - 80px);
+    left:calc(81.5% - 20px);
+    top:calc(27% - 110px);
     width:4.96%;
     padding:0;
     border:0;
