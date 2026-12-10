@@ -1690,6 +1690,10 @@ body.modal-aberto {
     overflow:visible;
 }
 
+.artbook {
+    margin-top:-150px;
+}
+
 .titulo-artbook {
     position:absolute;
     left:0;
