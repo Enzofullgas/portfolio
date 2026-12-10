@@ -598,6 +598,24 @@ img {
     z-index: 2;
 }
 
+/* DOT ART DECORATIVA 04 */
+
+.dot-art-sobre-04 {
+    position: absolute;
+
+    width: 12%;
+    height: auto;
+
+    left: 45.3%;
+    top: 39.8%;
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+
+    z-index: 2;
+}
+
 /* TEXTO DE APRESENTAÇÃO */
 
 .apresentacao-sobre {
