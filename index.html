@@ -1,1534 +1,1218 @@
 
-/* VERSÃO 52 - PÁGINAS DE CONTEÚDO, AUTOMAÇÃO E WEBSITE */
-
-/* FONTES LOCAIS */
-
-@font-face {
-    font-family: 'Baby Doll';
-    src: url('assets/fonts/Baby%20Doll.ttf') format('truetype');
-    font-weight: 400;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Beth Ellen';
-    src: url('assets/fonts/BethEllen-Regular.ttf') format('truetype');
-    font-weight: 400;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Manrope';
-    src: url('assets/fonts/Manrope-VariableFont_wght.ttf') format('truetype');
-    font-weight: 200 800;
-    font-display: swap;
-}
+<!DOCTYPE html>
+<html lang="pt-BR">
 
-/* CONFIGURAÇÕES GERAIS */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-html {
-    scroll-behavior: smooth;
-}
+    <title>Enzo Borges | Portfólio</title>
 
-body {
-    font-family: 'Manrope', sans-serif;
-    background: #f8f4f0;
-    color: #080808;
-    overflow-x: hidden;
-}
+    <link rel="stylesheet" href="style.css?v=76">
 
-img {
-    user-select: none;
-    -webkit-user-drag: none;
-}
+    <!-- PRÉ-CARREGAMENTO DOS CURSORES -->
 
-/* PORTFÓLIO CONTÍNUO */
+    <link rel="preload" as="image" href="assets/images/cursor.png">
+    <link rel="preload" as="image" href="assets/images/maozinha-cursor.png">
+</head>
 
-.portfolio {
-    position: relative;
-    width: 100%;
-    isolation: isolate;
-    overflow: hidden;
-    container-type: inline-size;
-    background-color: #f8f4f0;
-}
-
-/* FUNDO CONTÍNUO */
-
-.fundo-continuo {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    overflow: hidden;
-}
-
-/* TEXTURA DE PAPEL SEM DEFORMAÇÃO */
-
-.textura-papel {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    pointer-events: none;
-}
-
-/* REPETIÇÃO DA TEXTURA */
-
-.papel {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    flex-shrink: 0;
-
-    background-image: url('assets/images/fundo-base.png');
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
-/* ESPELHAMENTO VERTICAL DO PAPEL */
-
-.papel:nth-child(even) {
-    transform: scaleY(-1);
-}
+<body>
 
-/* BLURS ROSAS PERSONALIZADOS */
+    <main class="portfolio" id="topo">
 
-.blur {
-    position: absolute;
-
-    left: var(--x);
-    top: var(--y);
-
-    width: var(--tamanho);
-
-    aspect-ratio: 1 / 1;
-
-    background-image: url('assets/images/blur-rosa.png');
-
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
+        <!-- FUNDO CONTÍNUO -->
 
-    transform: translate(-50%, -50%);
+        <div class="fundo-continuo" aria-hidden="true">
 
-    opacity: 1;
+            <div class="textura-papel">
+                <div class="papel"></div>
+                <div class="papel"></div>
+                <div class="papel"></div>
+                <div class="papel"></div>
+                <div class="papel"></div>
+                <div class="papel"></div>
+                <div class="papel"></div>
+                <div class="papel"></div>
+            </div>
 
-    pointer-events: none;
-}
+            <!-- 13 BLURS PERSONALIZADOS -->
 
-/* ESTRUTURA DAS OITO PÁGINAS */
+            <div class="blur" style="--x:53%; --y:0%; --tamanho:43%;"></div>
 
-.pagina {
-    position: relative;
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
+            <div class="blur" style="--x:4%; --y:12.5%; --tamanho:64%;"></div>
 
-    margin: 0;
-    padding: 0;
+            <div class="blur" style="--x:83%; --y:9.4%; --tamanho:45%;"></div>
 
-    background: transparent;
-}
+            <div class="blur" style="--x:26%; --y:24.6%; --tamanho:45%;"></div>
 
-/* AJUSTE DO ATALHO SOBRE MIM */
-/* VERSÃO 39 */
+            <div class="blur" style="--x:98%; --y:31%; --tamanho:48%;"></div>
 
-#sobre {
-    scroll-margin-top: 9vw;
-}
+            <div class="blur" style="--x:12.9%; --y:40.4%; --tamanho:48%;"></div>
 
-/* DOT ART ESQUERDA CONTÍNUA */
+            <div class="blur" style="--x:95.2%; --y:46.1%; --tamanho:42%;"></div>
 
-.dot-esquerda {
-    position: absolute;
-    width: 38%;
-    height: auto;
-    left: -5%;
-    top: 3vw;
-    pointer-events: none;
-    z-index: 1;
-}
+            <div class="blur" style="--x:11.7%; --y:53.3%; --tamanho:56%;"></div>
 
-/* DOT ART DIREITA */
+            <div class="blur" style="--x:9.6%; --y:68.5%; --tamanho:42%;"></div>
 
-.dot-direita {
-    position: absolute;
-    width: 27%;
-    height: auto;
-    right: -1%;
-    top: -2%;
-    pointer-events: none;
-    z-index: 1;
-}
+            <div class="blur" style="--x:89.6%; --y:63.7%; --tamanho:60%;"></div>
 
-/* PEQUENA DOT ART CENTRAL */
+            <div class="blur" style="--x:77.4%; --y:76.3%; --tamanho:35%;"></div>
 
-.dot-centro {
-    position: absolute;
-    width: 3.5%;
-    height: auto;
-    top: 9%;
-    left: 45%;
-    pointer-events: none;
-    z-index: 2;
-}
+            <div class="blur" style="--x:12.7%; --y:86.3%; --tamanho:57%;"></div>
 
-/* ESTRELAS METÁLICAS */
+            <div class="blur" style="--x:93.4%; --y:95%; --tamanho:50%;"></div>
 
-.orbita {
-    position: absolute;
-    aspect-ratio: 1 / 1;
-    z-index: 5;
-    pointer-events: none;
-}
+        </div>
 
-.orbita-superior {
-    width: 9%;
-    top: 3%;
-    left: 3%;
-    animation: orbita-suave 9s linear infinite;
-}
+        <!-- DOT ART CONTÍNUA -->
 
-.orbita-inferior {
-    width: 11.5%;
-    top: 48%;
-    right: 6%;
-    animation: orbita-suave 11s linear infinite reverse;
-}
+        <img
+            src="assets/images/dot-art-esquerda-vetorial.svg"
+            class="dot-esquerda"
+            alt=""
+        >
 
-.estrela {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    pointer-events: auto;
+        <!-- PÁGINA 1 - CAPA -->
 
-    scale: 1;
+        <section class="pagina capa" id="inicio">
 
-    transition: scale 0.4s ease;
+            <img
+                src="assets/images/dot-art-direita.png"
+                class="dot-direita"
+                alt=""
+            >
 
-    animation: girar-estrela 15s linear infinite;
-}
+            <img
+                src="assets/images/dot-art-centro.svg"
+                class="dot-centro"
+                alt=""
+            >
 
-.estrela-inferior {
-    animation-direction: reverse;
-}
+            <!-- ESTRELA SUPERIOR -->
 
-/* ÓRBITA DAS ESTRELAS */
+            <div class="orbita orbita-superior">
 
-@keyframes orbita-suave {
+                <img
+                    src="assets/images/estrela.png"
+                    class="estrela estrela-superior"
+                    alt=""
+                >
 
-    0% {
-        transform: translate(0, -0.6vw);
-    }
+            </div>
 
-    25% {
-        transform: translate(0.8vw, 0);
-    }
+            <!-- ESTRELA DIREITA -->
 
-    50% {
-        transform: translate(0, 0.6vw);
-    }
+            <div class="orbita orbita-inferior">
 
-    75% {
-        transform: translate(-0.8vw, 0);
-    }
+                <img
+                    src="assets/images/estrela.png"
+                    class="estrela estrela-inferior"
+                    alt=""
+                >
 
-    100% {
-        transform: translate(0, -0.6vw);
-    }
+            </div>
 
-}
+            <!-- COLAGEM DE FOTOGRAFIAS -->
 
-/* ROTAÇÃO DAS ESTRELAS */
+            <div class="colagem-capa">
 
-@keyframes girar-estrela {
+                <img
+                    src="assets/images/foto-capa-3.png"
+                    class="foto-capa foto-3"
+                    alt="Fotografia pessoal"
+                >
 
-    from {
-        transform: rotate(0deg);
-    }
+                <img
+                    src="assets/images/foto-capa-2.png"
+                    class="foto-capa foto-2"
+                    alt="Retrato pessoal"
+                >
 
-    to {
-        transform: rotate(360deg);
-    }
+                <img
+                    src="assets/images/foto-capa-1.png"
+                    class="foto-capa foto-1"
+                    alt="Fotografia no espelho"
+                >
 
-}
+            </div>
 
-/* COLAGEM DE FOTOGRAFIAS */
+            <!-- NOME -->
 
-.colagem-capa {
-    position: absolute;
-    width: 23%;
-    height: 43%;
-    top: 3%;
-    left: 50.5%;
-    z-index: 3;
-    pointer-events: none;
-}
+            <h1 class="nome">
 
-/* CONFIGURAÇÕES DAS FOTOS */
+                <span class="primeiro-nome">Enzo</span>
 
-.foto-capa {
-    position: absolute;
-    height: auto;
-    object-fit: contain;
-    pointer-events: auto;
+                <span class="sobrenome">Borges</span>
 
-    scale: 1;
+            </h1>
 
-    transition: scale 0.4s ease;
-}
+            <!-- MENU -->
 
-/* FOTO SUPERIOR ESQUERDA */
+            <nav class="menu" aria-label="Navegação principal">
 
-.foto-3 {
-    width: 49%;
-    top: 0;
-    left: 0;
-    z-index: 2;
+                <div class="menu-linha">
 
-    --rotacao: -7deg;
+                    <a href="#sobre">Sobre mim</a>
+                    <a href="#design">Design</a>
+                    <a href="#publicidade">Conteúdos</a>
 
-    animation: flutuar-foto 7s ease-in-out infinite;
-}
+                </div>
 
-/* FOTO OVAL */
+                <div class="menu-linha">
 
-.foto-2 {
-    width: 62%;
-    top: 12%;
-    left: 40%;
-    z-index: 1;
+                    <a href="#automacao">Automação</a>
 
-    --rotacao: 5deg;
+                </div>
 
-    animation: flutuar-foto 8s ease-in-out infinite;
-    animation-delay: -2s;
-}
+            </nav>
 
-/* FOTO DO ESPELHO */
+            <!-- TEXTO DE ROLAGEM -->
 
-.foto-1 {
-    width: 40%;
-    top: 43%;
-    left: 14%;
-    z-index: 3;
+            <p class="texto-rolagem">
+                Role a página e descubra<br>
+                mais dos meus trabalhos
+            </p>
 
-    --rotacao: -2deg;
+        </section>
 
-    animation: flutuar-foto 6s ease-in-out infinite;
-    animation-delay: -3s;
-}
+        <!-- PÁGINA 2 - SOBRE MIM -->
 
-/* MOVIMENTO DAS FOTOGRAFIAS */
+        <section
+            class="pagina sobre"
+            id="sobre"
+            aria-label="Sobre mim"
+        >
 
-@keyframes flutuar-foto {
+            <!-- TÍTULO COM FITA -->
 
-    0%,
-    100% {
-        transform:
-            translate(0, 0)
-            rotate(var(--rotacao));
-    }
+            <h2 class="titulo-sobre">
 
-    25% {
-        transform:
-            translate(0.35vw, -0.4vw)
-            rotate(calc(var(--rotacao) + 2deg));
-    }
+                <img
+                    src="assets/images/titulo-sobre.png"
+                    alt="Sobre mim"
+                >
 
-    50% {
-        transform:
-            translate(0, -0.8vw)
-            rotate(calc(var(--rotacao) + 1deg));
-    }
+            </h2>
 
-    75% {
-        transform:
-            translate(-0.35vw, -0.4vw)
-            rotate(calc(var(--rotacao) - 2deg));
-    }
+            <!-- INFORMAÇÕES DE CONTATO -->
 
-}
+            <div class="contatos-sobre">
 
-/* INTERAÇÃO COM O CURSOR */
+                <!-- LINKEDIN -->
 
-@media (hover: hover) and (pointer: fine) {
+                <a
+                    class="contato-sobre contato-linkedin"
+                    href="https://www.linkedin.com/in/enzo-borges-3511662a7/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Acessar meu LinkedIn"
+                >
 
-    .foto-capa:hover {
-        scale: 1.12;
-        z-index: 10;
-    }
+                    <img
+                        src="assets/images/icone-linkedin.png"
+                        alt=""
+                        class="icone-contato"
+                    >
 
-    .estrela:hover {
-        scale: 1.20;
-    }
+                    <span>Clique aqui</span>
 
-}
+                </a>
 
-/* NOME PRINCIPAL */
+                <!-- E-MAIL -->
 
-.nome {
-    position: absolute;
-    inset: 0;
+                <div class="contato-sobre">
 
-    font-family: 'Beth Ellen', cursive;
-    font-weight: 400;
-    font-size: 8.5vw;
-    line-height: 1;
+                    <img
+                        src="assets/images/icone-email.png"
+                        alt=""
+                        class="icone-contato"
+                    >
 
-    color: #080808;
+                    <span>E-mail</span>
 
-    pointer-events: none;
-    z-index: 4;
-}
+                </div>
 
-.primeiro-nome {
-    position: absolute;
-    top: 15%;
-    left: 25%;
-    transform: rotate(-4deg);
-}
+            </div>
 
-.sobrenome {
-    position: absolute;
-    top: 36%;
-    left: 44%;
-    transform: rotate(-3deg);
-}
+            <!-- DOT ART DECORATIVA -->
 
-/* MENU DE NAVEGAÇÃO */
+            <img
+                src="assets/images/dot-art-centro.svg"
+                class="dot-extra-sobre"
+                alt=""
+            >
 
-.menu {
-    position: absolute;
-    top: 64%;
-    left: 36%;
-    width: 46%;
+            <!-- DOT ART DECORATIVA 04 -->
 
-    display: flex;
-    flex-direction: column;
-    gap: 0.9vw;
+            <img
+                src="assets/images/dot-art-decoracao-04.svg"
+                class="dot-art-sobre-04"
+                alt=""
+            >
 
-    z-index: 6;
-}
+            <!-- TEXTO DE APRESENTAÇÃO -->
 
-.menu-linha {
-    display: flex;
-    justify-content: center;
-    gap: 1.5vw;
-}
+            <div class="apresentacao-sobre">
 
-.menu a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+                <p>
+                    Me chamo Enzo Borges, tenho 20 anos e atualmente estou finalizando o segundo semestre de Publicidade e Propaganda. Sempre tive muito interesse pela área da comunicação, especialmente pela criação de conteúdos, identidades visuais e plataformas digitais. Tenho conhecimentos em Canva, edição de imagens, Excel, automação de processos e desenvolvimento de websites, como este que você está navegando agora. Gosto de explorar diferentes possibilidades criativas, unindo design e tecnologia para transformar ideias em projetos reais.
+                </p>
 
-    width: 13vw;
-    height: 2.4vw;
+            </div>
 
-    padding: 0 0.6vw;
+            <!-- CONJUNTO FLUTUANTE DA FOTOGRAFIA -->
 
-    border: 2px solid rgba(255, 255, 255, 0.75);
-    border-radius: 100px;
+            <div class="conjunto-sobre">
 
-    background: rgba(255, 255, 255, 0.32);
+                <img
+                    src="assets/images/foto-sobre.png"
+                    class="foto-sobre"
+                    alt="Fotografia de Enzo Borges com etiqueta de habilidades"
+                >
 
-    backdrop-filter: blur(5px);
+                <img
+                    src="assets/images/dot-art-sobre.svg"
+                    class="dot-sobre"
+                    alt=""
+                >
 
-    box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.5);
+            </div>
 
-    font-family: 'Manrope', sans-serif;
-    font-size: 0.9vw;
-    font-weight: 500;
+        </section>
 
-    text-decoration: none;
-    color: #383232;
+        <!-- PÁGINA 3 - DESIGN -->
 
-    transition:
-        background 0.25s,
-        box-shadow 0.25s,
-        transform 0.25s;
-}
+        <section
+            class="pagina design"
+            id="design"
+            aria-label="Design e identidade visual"
+        >
 
-.menu a:hover {
-    background: rgba(255, 255, 255, 0.8);
+            <!-- DOT ART DA IDENTIDADE VISUAL -->
 
-    box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+            <img
+                src="assets/images/dot-art-projetos%20%281%29.svg?v=49"
+                class="dot-design"
+                alt=""
+            >
 
-    transform: translateY(-2px);
-}
+            <!-- TÍTULO EM DUAS LINHAS -->
 
-.menu a:focus-visible {
-    outline: 2px solid #333;
-    outline-offset: 4px;
-}
+            <h2 class="titulo-design" aria-label="Design e Identidade Visual">
+                <span class="titulo-design-design">Design</span>
+                <span class="titulo-design-e">&amp;</span>
+                <span class="titulo-design-identidade">Identidade Visual</span>
+            </h2>
 
-/* TEXTO DE ROLAGEM */
+            <!-- IDENTIDADE ACERVO ETIQUETA -->
 
-.texto-rolagem {
-    position: absolute;
-    right: 5%;
-    top: 73%;
+            <div class="identidade-acervo">
 
-    font-family: 'Baby Doll', cursive;
-    font-size: 1.15vw;
-    font-weight: 400;
+                <div class="marca-acervo">
 
-    line-height: 1.5;
-    text-align: center;
+                    <img
+                        src="assets/images/Acervo%20Etiqueta/logo-acervo.png"
+                        class="logo-acervo"
+                        alt="Logo Acervo Etiqueta"
+                    >
 
-    z-index: 5;
-}
+                    <span class="legenda-logo">projeto fictício</span>
 
-/* ==================================== */
-/* PÁGINA 2 - SOBRE MIM                 */
-/* ==================================== */
+                </div>
 
-/* TÍTULO COM FITA */
+                <div
+                    class="pasta-posts"
+                    aria-label="Pasta de conteúdos digitais do Acervo Etiqueta"
+                >
+                    <img
+                        src="assets/images/pasta-posts.png"
+                        alt="Pasta Posts"
+                    >
+                </div>
 
-.titulo-sobre {
-    position: absolute;
+                <p class="texto-acervo">
+                    Foco em direção criativa e edição no Canva, com desenvolvimento de identidades visuais e estratégias de comunicação com o público. Além da criação, desenvolvo aplicações da marca em conteúdos digitais, como posts para feed e stories, garantindo unidade visual e coerência na comunicação.
+                </p>
 
-    width: 26%;
-    left: 27%;
-    top: -14.5%;
+            </div>
 
-    z-index: 3;
-}
+            <!-- SLIDES EM ÓRBITA AO REDOR DA DOT ART -->
 
-.titulo-sobre img {
-    display: block;
+            <div class="colagem-acervo" id="colagemAcervo" aria-label="Slides da apresentação Acervo Etiqueta">
 
-    width: 100%;
-    height: auto;
+                <button
+                    class="slide-acervo slide-acervo-1"
+                    type="button"
+                    data-apresentacao
+                    aria-label="Abrir apresentação completa do Acervo Etiqueta"
+                >
+                    <img
+                        src="assets/images/Acervo%20Etiqueta/slide%20acervo%20etiqueta%201.png"
+                        alt="Slide 1 da apresentação Acervo Etiqueta"
+                    >
+                </button>
 
-    object-fit: contain;
-}
+                <button
+                    class="slide-acervo slide-acervo-2"
+                    type="button"
+                    data-apresentacao
+                    aria-label="Abrir apresentação completa do Acervo Etiqueta"
+                >
+                    <img
+                        src="assets/images/Acervo%20Etiqueta/slide%20acervo%20etiqueta%202.png"
+                        alt="Slide 2 da apresentação Acervo Etiqueta"
+                    >
+                </button>
 
-/* INFORMAÇÕES DE CONTATO */
+                <button
+                    class="slide-acervo slide-acervo-3"
+                    type="button"
+                    data-apresentacao
+                    aria-label="Abrir apresentação completa do Acervo Etiqueta"
+                >
+                    <img
+                        src="assets/images/Acervo%20Etiqueta/slide%20acervo%20etiqueta%203.png"
+                        alt="Slide 3 da apresentação Acervo Etiqueta"
+                    >
+                </button>
+
+                <button
+                    class="slide-acervo slide-acervo-4"
+                    type="button"
+                    data-apresentacao
+                    aria-label="Abrir apresentação completa do Acervo Etiqueta"
+                >
+                    <img
+                        src="assets/images/Acervo%20Etiqueta/slide%20acervo%20etiqueta%204.png"
+                        alt="Slide 4 da apresentação Acervo Etiqueta"
+                    >
+                </button>
+
+                <button
+                    class="slide-acervo slide-acervo-5"
+                    type="button"
+                    data-apresentacao
+                    aria-label="Abrir apresentação completa do Acervo Etiqueta"
+                >
+                    <video
+                        src="assets/images/Acervo%20Etiqueta/slide%20acervo%20etiqueta%205.mp4"
+                        autoplay
+                        muted
+                        loop
+                        playsinline
+                        preload="metadata"
+                        tabindex="-1"
+                        aria-hidden="true"
+                    ></video>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- PÁGINA 4 - CONTEÚDOS DIGITAIS -->
+        <section class="pagina publicidade" id="publicidade" aria-label="Conteúdos digitais">
+            <img src="assets/images/estrela-couro.png" class="decor estrela-couro" alt="" aria-hidden="true">
+            <h2 class="titulo-conteudos">Conteúdo digital</h2>
+            <p class="subtitulo-conteudos">Criação de conteúdo | Copywriter</p>
+
+            <button class="item-conteudo conteudo-jaqueta" type="button" data-conteudo="jaqueta-feed" aria-label="Abrir post da jaqueta com duas fotos">
+                <span class="mini-colagem-jaqueta" aria-hidden="true">
+                    <img class="mini-jaqueta-foto mini-jaqueta-foto-1" src="assets/images/post-conteudo-02.png" alt="">
+                    <img class="mini-jaqueta-foto mini-jaqueta-foto-2" src="assets/images/post-conteudo-03.png" alt="">
+                </span>
+            </button>
+
+            <button class="item-conteudo conteudo-save-date" type="button" data-conteudo="story-save-date" aria-label="Abrir story Save the Date">
+                <img src="assets/images/story-save-date.png" alt="Story Save the Date">
+            </button>
+
+            <button class="item-conteudo conteudo-etiqueta" type="button" data-conteudo="save-date" aria-label="Assistir vídeo Save the Date">
+                <span class="tecido-etiqueta"><img src="assets/images/Acervo%20Etiqueta/logo-acervo.png" alt="Logo Acervo Etiqueta"></span>
+                <span class="icone-play" aria-hidden="true">▶</span>
+            </button>
+
+            <button class="item-conteudo conteudo-story-jaqueta" type="button" data-conteudo="story-jaqueta" aria-label="Abrir story catálogo da jaqueta">
+                <img src="assets/images/story-catalogo-jaqueta.png" alt="Story catálogo da jaqueta">
+            </button>
+
+            <img src="assets/images/camera-decorativa.png" class="decor camera-decorativa" alt="" aria-hidden="true">
+            <img src="assets/images/estrela-metal.png" class="decor estrela-metal" alt="" aria-hidden="true">
+            <p class="texto-clique-posts">Clique para ver mais dos posts</p>
+        </section>
+
+        <!-- PÁGINA 5 - AUTOMAÇÃO -->
+        <section class="pagina automacao" id="automacao" aria-label="Automação">
+            <h2 class="titulo-automacao">Automatização</h2>
+            <p class="subtitulo-automacao">Desenvolvimento de sistema | Google Planilhas</p>
+            <div class="texto-automacao">
+                <h3>Estoque Estela</h3>
+                <p>O projeto foi desenvolvido em três etapas, cada uma voltada a uma necessidade específica da gestão do estoque.</p>
+                <p>A primeira etapa consiste no cadastro e organização dos produtos. Em seguida, desenvolvi um sistema para contabilizar a quantidade de produtos disponíveis por marca, facilitando o acompanhamento e a visualização dos dados. Por fim, implementei a funcionalidade de recebimento e registro de pedidos, tornando o processo mais organizado e eficiente.</p>
+                <p>A partir dessa estrutura, o projeto também ganhou uma interface web, ampliando as possibilidades de acesso e interação com o sistema.</p>
+            <img src="assets/images/dot-art-website-ajustado.svg" class="dot-website" alt="" aria-hidden="true">
+            </div>
+            <div class="galeria-planilha" aria-label="Etapas do sistema de estoque">
+                <img src="assets/images/estoque-estela-planilha-01.png" alt="Primeira etapa do sistema Estoque Estela no Google Planilhas">
+                <img src="assets/images/estoque-estela-planilha-02.png" alt="Segunda etapa do sistema Estoque Estela no Google Planilhas">
+                <img src="assets/images/estoque-estela-planilha-03.png" alt="Terceira etapa do sistema Estoque Estela no Google Planilhas">
+            </div>
+        </section>
+
+        <!-- PÁGINA 6 - WEBSITE & DESENVOLVIMENTO -->
+        <section class="pagina website" id="website" aria-label="Website e desenvolvimento">
+            <h2 class="titulo-website">Website &amp; Desenvolvimento</h2>
+            <div class="galeria-website" aria-label="Versões do website Estoque Estela">
+                <img class="website-desktop" src="assets/images/estoque-estela-web-desktop.png" alt="Versão desktop do website Estoque Estela">
+                <img class="website-mobile" src="assets/images/estoque-estela-web-mobile.jpeg" alt="Versão mobile do website Estoque Estela">
+            </div>
+            <div class="texto-website">
+                <p>Dando continuidade ao projeto desenvolvido no Google Planilhas, a próxima etapa foi a criação de uma interface web para o Estoque Estela, integrando o controle de produtos e a automatização dos processos em uma plataforma digital.</p>
+                <p>O sistema permite que, ao realizar um pedido pelo website, a quantidade do produto seja automaticamente descontada do estoque. Além disso, o pedido é registrado em uma aba específica da planilha, contendo o nome da cliente e as informações da compra, facilitando o acompanhamento e a organização dos pedidos.</p>
+                <p>Essa integração conecta o website à estrutura de controle desenvolvida anteriormente, tornando o gerenciamento do estoque mais prático e eficiente.</p>
+            </div>
+        </section>
+
+
+    </main>
+
+
+    <!-- MODAL DOS CONTEÚDOS DIGITAIS -->
+    <div class="modal-conteudo" id="modalConteudo" aria-hidden="true">
+        <div class="painel-modal-conteudo" role="dialog" aria-modal="true" aria-labelledby="tituloModalConteudo">
+            <button class="fechar-modal-conteudo" id="fecharModalConteudo" type="button" aria-label="Voltar para conteúdos"><span aria-hidden="true">←</span></button>
+            <div class="copy-modal-conteudo">
+                <h2 id="tituloModalConteudo">Conteúdo digital</h2>
+                <div id="descricaoModalConteudo"></div>
+            </div>
+            <div class="visual-modal-conteudo">
+                <video id="videoModalConteudo" controls playsinline preload="none"></video>
+                <div class="carrossel-jaqueta" id="carrosselJaqueta" aria-label="Carrossel de fotos da jaqueta">
+                    <button type="button" class="seta-carrossel seta-anterior" id="fotoAnterior" aria-label="Foto anterior">‹</button>
+                    <img id="fotoCarrosselJaqueta" src="assets/images/post-conteudo-02.png" alt="Foto da jaqueta do Acervo Etiqueta">
+                    <button type="button" class="seta-carrossel seta-proxima" id="fotoProxima" aria-label="Próxima foto">›</button>
+                    <span class="contador-carrossel" id="contadorCarrossel">1 / 2</span>
+                </div>
+                <img class="imagem-modal-story" id="imagemModalStory" src="" alt="Prévia do story">
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DA APRESENTAÇÃO COMPLETA ACERVO ETIQUETA -->
+
+    <div
+        class="modal-apresentacao"
+        id="modalApresentacao"
+        aria-hidden="true"
+    >
+
+        <button
+            class="fechar-modal-apresentacao"
+            id="fecharModalApresentacao"
+            type="button"
+            aria-label="Fechar apresentação"
+        >
+            <span aria-hidden="true">×</span>
+        </button>
+
+        <div
+            class="conteudo-modal-apresentacao"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Apresentação completa Acervo Etiqueta"
+        >
+            <video
+                id="videoApresentacaoCompleta"
+                src="assets/images/Acervo%20Etiqueta/Video%20identidade%20acervo%20etiqueta.mp4"
+                controls
+                playsinline
+                preload="none"
+            ></video>
+        </div>
+
+    </div>
+
+    <!-- BOTÃO VOLTAR AO TOPO -->
+
+    <button
+        class="voltar-topo"
+        id="voltarTopo"
+        aria-label="Voltar ao topo"
+        title="Voltar ao topo"
+    >
+
+        <svg
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+        >
+
+            <path d="M12 20V4"></path>
+            <path d="M5 11L12 4L19 11"></path>
+
+        </svg>
+
+    </button>
+
+    <!-- CURSOR PERSONALIZADO COM DOIS ESTADOS -->
+
+    <div
+        class="cursor-metalico"
+        id="cursorMetalico"
+        aria-hidden="true"
+    >
 
-.contatos-sobre {
-    position: absolute;
+        <img
+            src="assets/images/cursor.png"
+            class="cursor-normal"
+            id="cursorNormal"
+            alt=""
+        >
 
-    left: 29%;
-    top: 8.5%;
-    width: 28%;
+        <img
+            src="assets/images/maozinha-cursor.png"
+            class="cursor-maozinha"
+            id="cursorMaozinha"
+            alt=""
+        >
 
-    display: flex;
-    flex-direction: column;
+    </div>
 
-    gap: 0.55vw;
+    <script>
 
-    z-index: 4;
-}
+        /* BOTÃO VOLTAR AO TOPO */
 
-.contato-sobre {
-    display: flex;
-    align-items: center;
+        const voltarTopo = document.getElementById('voltarTopo');
 
-    gap: 1.15vw;
+        function atualizarBotaoTopo() {
 
-    font-family: 'Baby Doll', cursive;
-    font-size: 1.05vw;
-    font-weight: 400;
-    line-height: 1.4;
+            voltarTopo.classList.toggle(
+                'visivel',
+                window.scrollY > window.innerHeight * 0.65
+            );
 
-    color: #080808;
-    text-decoration: none;
-}
+        }
 
-/* ÍCONES DE CONTATO */
+        window.addEventListener(
+            'scroll',
+            atualizarBotaoTopo,
+            { passive: true }
+        );
 
-.icone-contato {
-    width: 1.85vw;
-    height: 1.85vw;
+        atualizarBotaoTopo();
 
-    flex-shrink: 0;
+        voltarTopo.addEventListener('click', () => {
 
-    object-fit: contain;
-}
+            window.scrollTo({
+                top: 0,
+                behavior: window.matchMedia(
+                    '(prefers-reduced-motion: reduce)'
+                ).matches ? 'auto' : 'smooth'
+            });
 
-/* LINK DO LINKEDIN */
+        });
 
-.contato-linkedin {
-    align-self: flex-start;
+        /* CURSOR PERSONALIZADO */
 
-    transition: color 0.25s ease;
-}
+        const cursor = document.getElementById('cursorMetalico');
 
-.contato-linkedin span {
-    text-decoration: underline;
-    text-underline-offset: 0.15vw;
-}
+        const cursorNormal = document.getElementById('cursorNormal');
 
-.contato-linkedin:hover {
-    color: #a43d59;
-}
+        const cursorMaozinha = document.getElementById('cursorMaozinha');
 
-.contato-linkedin:focus-visible {
-    outline: 2px solid #333;
-    outline-offset: 4px;
-}
+        const dispositivoMouse = window.matchMedia(
+            '(hover: hover) and (pointer: fine)'
+        );
 
-/* DOT ART DECORATIVA */
+        let mouseX = 0;
+        let mouseY = 0;
+        let mouseVisivel = false;
 
-.dot-extra-sobre {
-    position: absolute;
+        /* IDENTIFICAR ELEMENTOS CLICÁVEIS */
 
-    width: 3.5%;
-    height: auto;
+        function elementoClicavel(elemento) {
 
-    left: 24%;
-    top: 21.5%;
+            if (!(elemento instanceof Element)) return false;
 
-    transform: translate(-50%, -50%);
+            const clicavel = elemento.closest(
+                'a[href], button, [role="button"], [role="link"], summary, label[for], input[type="button"], input[type="submit"], input[type="checkbox"], input[type="radio"], [data-clicavel="true"]'
+            );
 
-    pointer-events: none;
+            if (!clicavel) return false;
 
-    z-index: 2;
-}
+            if (
+                clicavel.matches(':disabled') ||
+                clicavel.getAttribute('aria-disabled') === 'true'
+            ) {
+                return false;
+            }
 
-/* DOT ART DECORATIVA 04 */
+            return true;
 
-.dot-art-sobre-04 {
-    position: absolute;
+        }
 
-    width: 12%;
-    height: auto;
+        /* ESCONDER CURSOR */
 
-    left: 45.3%;
-    top: 39.8%;
+        function esconderCursor() {
 
-    transform: translate(-50%, calc(-50% - 50px));
+            mouseVisivel = false;
 
-    pointer-events: none;
+            cursor.style.opacity = '0';
 
-    z-index: 2;
-}
+            cursor.classList.remove('interativo');
 
-/* TEXTO DE APRESENTAÇÃO */
+            document.documentElement.classList.remove(
+                'cursor-ativo'
+            );
 
-.apresentacao-sobre {
-    position: absolute;
+        }
 
-    left: 3%;
-    top: 30%;
-    width: 56%;
+        /* ALTERNAR ENTRE SETA E MÃOZINHA */
 
-    font-family: 'Manrope', sans-serif;
-    font-size: 1.55vw;
-    font-weight: 400;
+        function atualizarEstadoCursor() {
 
-    line-height: 1.45;
-    text-align: center;
+            if (!dispositivoMouse.matches || !mouseVisivel) return;
 
-    color: #080808;
+            if (!cursorNormal.complete || !cursorNormal.naturalWidth) return;
 
-    z-index: 3;
-}
+            const elemento = document.elementFromPoint(
+                mouseX,
+                mouseY
+            );
 
-/* CONJUNTO FLUTUANTE DA FOTOGRAFIA */
+            const clicavel = elementoClicavel(elemento);
 
-.conjunto-sobre {
-    position: absolute;
+            const maozinhaCarregada =
+                cursorMaozinha.complete &&
+                cursorMaozinha.naturalWidth > 0;
 
-    inset: 0;
+            cursor.classList.toggle(
+                'interativo',
+                clicavel && maozinhaCarregada
+            );
 
-    width: 100%;
-    height: 100%;
+            cursor.style.transform =
+                `translate3d(${mouseX}px, ${mouseY}px, 0)`;
 
-    pointer-events: none;
+            cursor.style.opacity = '1';
 
-    z-index: 3;
+            document.documentElement.classList.add(
+                'cursor-ativo'
+            );
 
-    animation: flutuar-conjunto-sobre 8s ease-in-out infinite;
+        }
 
-    will-change: transform;
-}
+        /* ACOMPANHAR O MOVIMENTO DO MOUSE */
 
-/* FOTOGRAFIA COM PAPEL E CLIPE */
+        window.addEventListener('mousemove', (event) => {
 
-.foto-sobre {
-    position: absolute;
+            if (!dispositivoMouse.matches) return;
 
-    width: 33.5%;
-    height: auto;
+            mouseX = event.clientX;
+            mouseY = event.clientY;
 
-    max-height: 80%;
+            mouseVisivel = true;
 
-    top: -8.5%;
-    left: 61%;
+            atualizarEstadoCursor();
 
-    object-fit: contain;
+        });
 
-    z-index: 3;
-}
+        /* ATUALIZAR CURSOR DURANTE A ROLAGEM */
 
-/* DOT ART ACIMA DA FOTOGRAFIA */
+        window.addEventListener(
+            'scroll',
+            atualizarEstadoCursor,
+            { passive: true }
+        );
 
-.dot-sobre {
-    position: absolute;
+        /* ATUALIZAR APÓS CARREGAMENTO DAS IMAGENS */
 
-    width: 39.5%;
-    height: auto;
+        cursorNormal.addEventListener(
+            'load',
+            atualizarEstadoCursor
+        );
 
-    top: -15.5%;
-    left: 56.5%;
+        cursorMaozinha.addEventListener(
+            'load',
+            atualizarEstadoCursor
+        );
 
-    pointer-events: none;
+        /* ESCONDER AO SAIR DA PÁGINA */
 
-    z-index: 4;
-}
+        document.documentElement.addEventListener(
+            'mouseleave',
+            esconderCursor
+        );
 
-/* FLUTUAÇÃO SUAVE DO CONJUNTO */
+        window.addEventListener('blur', esconderCursor);
 
-@keyframes flutuar-conjunto-sobre {
+        dispositivoMouse.addEventListener(
+            'change',
+            esconderCursor
+        );
 
-    0%,
-    100% {
-        transform: translate3d(0, 0, 0);
-    }
 
-    50% {
-        transform: translate3d(0, -8px, 0);
-    }
+        /* CARROSSEL IRREGULAR DOS SLIDES DO ACERVO ETIQUETA */
 
-}
+        const areaCarrossel = document.getElementById('colagemAcervo');
+        const slidesCarrossel = Array.from(
+            document.querySelectorAll('.slide-acervo')
+        );
 
-/* ==================================== */
-/* BOTÃO VOLTAR AO TOPO                 */
-/* ==================================== */
+        const movimentoReduzido = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches;
 
-.voltar-topo {
-    position: fixed;
+        /*
+           Caminho fechado inspirado no traçado desenhado pelo Enzo:
+           começa no alto à direita, percorre a parte superior,
+           faz uma curva mais aberta à esquerda, desce pela base
+           e retorna pelo lado direito. Não é uma elipse perfeita.
+        */
 
-    right: 28px;
-    bottom: 28px;
+        const pontosCaminhoAcervo = [
+            [0.79, 0.08],
+            [0.64, 0.09],
+            [0.47, 0.12],
+            [0.31, 0.18],
+            [0.20, 0.27],
+            [0.15, 0.39],
+            [0.17, 0.51],
+            [0.24, 0.60],
+            [0.29, 0.72],
+            [0.39, 0.84],
+            [0.55, 0.90],
+            [0.70, 0.89],
+            [0.83, 0.83],
+            [0.86, 0.73],
+            [0.86, 0.61],
+            [0.84, 0.49],
+            [0.83, 0.35],
+            [0.84, 0.20]
+        ];
 
-    width: 62px;
-    height: 62px;
+        /*
+           Mantém o mesmo desenho irregular, mas concentra a trilha
+           em 82% do espaço anterior, ao redor do centro da dot art.
+           Isso deixa uma margem para as miniaturas não ultrapassarem
+           os limites da página durante a volta.
+        */
+        const ESCALA_CAMINHO_CARROSSEL = 0.68;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+        const rotacoesBaseSlides = [-4, 3, -2, 4, -3];
+        const DURACAO_VOLTA_CARROSSEL = 108000;
+        const AMOSTRAS_POR_SEGMENTO = 36;
 
-    border: 2px solid rgba(255, 255, 255, 0.85);
-    border-radius: 50%;
+        let tabelaCaminhoAcervo = [];
+        let comprimentoCaminhoAcervo = 0;
+        let larguraCaminhoAcervo = 0;
+        let alturaCaminhoAcervo = 0;
+        let tempoDecorridoCarrossel = 0;
+        let ultimoFrameCarrossel = null;
 
-    background: rgba(255, 255, 255, 0.42);
+        function pontoCatmullRom(p0, p1, p2, p3, t) {
 
-    backdrop-filter: blur(8px);
+            const t2 = t * t;
+            const t3 = t2 * t;
 
-    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.5);
+            return {
+                x: 0.5 * (
+                    (2 * p1.x) +
+                    (-p0.x + p2.x) * t +
+                    (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2 +
+                    (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * t3
+                ),
+                y: 0.5 * (
+                    (2 * p1.y) +
+                    (-p0.y + p2.y) * t +
+                    (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * t2 +
+                    (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * t3
+                )
+            };
 
-    color: #080808;
+        }
 
-    z-index: 1000;
+        function reconstruirCaminhoAcervo() {
 
-    cursor: pointer;
+            if (!areaCarrossel) return;
 
-    opacity: 0;
-    visibility: hidden;
+            larguraCaminhoAcervo = areaCarrossel.clientWidth;
+            alturaCaminhoAcervo = areaCarrossel.clientHeight;
 
-    transform: translateY(12px);
+            if (!larguraCaminhoAcervo || !alturaCaminhoAcervo) return;
 
-    transition:
-        opacity 0.3s ease,
-        visibility 0.3s ease,
-        transform 0.3s ease,
-        background 0.3s ease;
-}
+            const pontos = pontosCaminhoAcervo.map(([x, y]) => ({
+                x: (0.5 + (x - 0.5) * ESCALA_CAMINHO_CARROSSEL) * larguraCaminhoAcervo,
+                y: (0.5 + (y - 0.5) * ESCALA_CAMINHO_CARROSSEL) * alturaCaminhoAcervo
+            }));
 
-.voltar-topo.visivel {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
+            const tabela = [];
+            let distanciaAcumulada = 0;
+            let pontoAnterior = null;
 
-.voltar-topo:hover {
-    background: rgba(255, 255, 255, 0.85);
-    transform: translateY(-4px);
-}
+            for (let i = 0; i < pontos.length; i++) {
 
-.voltar-topo:focus-visible {
-    outline: 2px solid #333;
-    outline-offset: 4px;
-}
+                const p0 = pontos[(i - 1 + pontos.length) % pontos.length];
+                const p1 = pontos[i];
+                const p2 = pontos[(i + 1) % pontos.length];
+                const p3 = pontos[(i + 2) % pontos.length];
 
-/* ==================================== */
-/* CURSOR METÁLICO COM DOIS ESTADOS      */
-/* ==================================== */
+                for (let amostra = 0; amostra < AMOSTRAS_POR_SEGMENTO; amostra++) {
 
-.cursor-metalico {
-    position: fixed;
+                    const t = amostra / AMOSTRAS_POR_SEGMENTO;
+                    const ponto = pontoCatmullRom(p0, p1, p2, p3, t);
 
-    top: 0;
-    left: 0;
+                    if (pontoAnterior) {
+                        distanciaAcumulada += Math.hypot(
+                            ponto.x - pontoAnterior.x,
+                            ponto.y - pontoAnterior.y
+                        );
+                    }
 
-    width: 32px;
-    height: 32px;
+                    tabela.push({
+                        x: ponto.x,
+                        y: ponto.y,
+                        distancia: distanciaAcumulada
+                    });
 
-    pointer-events: none;
+                    pontoAnterior = ponto;
 
-    z-index: 99999;
+                }
 
-    opacity: 0;
+            }
 
-    will-change: transform;
-}
+            const primeiroPonto = tabela[0];
+            const ultimoPonto = tabela[tabela.length - 1];
 
-/* CONFIGURAÇÃO DAS DUAS IMAGENS */
+            distanciaAcumulada += Math.hypot(
+                primeiroPonto.x - ultimoPonto.x,
+                primeiroPonto.y - ultimoPonto.y
+            );
 
-.cursor-metalico img {
-    position: absolute;
+            tabela.push({
+                x: primeiroPonto.x,
+                y: primeiroPonto.y,
+                distancia: distanciaAcumulada
+            });
 
-    top: 0;
-    left: 0;
+            tabelaCaminhoAcervo = tabela;
+            comprimentoCaminhoAcervo = distanciaAcumulada;
 
-    width: 100%;
-    height: 100%;
+        }
 
-    object-fit: contain;
+        function pontoPorDistanciaAcervo(distancia) {
 
-    pointer-events: none;
-}
+            if (!tabelaCaminhoAcervo.length || !comprimentoCaminhoAcervo) {
+                return { x: 0, y: 0, angulo: 0 };
+            }
 
-/* CURSOR PADRÃO */
+            const distanciaNormalizada = (
+                (distancia % comprimentoCaminhoAcervo) +
+                comprimentoCaminhoAcervo
+            ) % comprimentoCaminhoAcervo;
 
-.cursor-normal {
-    opacity: 1;
-}
+            let inicio = 0;
+            let fim = tabelaCaminhoAcervo.length - 1;
 
-/* CURSOR DE MÃOZINHA */
+            while (inicio < fim) {
 
-.cursor-maozinha {
-    opacity: 0;
+                const meio = Math.floor((inicio + fim) / 2);
 
-    transform: translate(-8px, -2px);
-}
+                if (tabelaCaminhoAcervo[meio].distancia < distanciaNormalizada) {
+                    inicio = meio + 1;
+                } else {
+                    fim = meio;
+                }
 
-/* ESTADO INTERATIVO */
+            }
 
-.cursor-metalico.interativo .cursor-normal {
-    opacity: 0;
-}
+            const pontoB = tabelaCaminhoAcervo[inicio];
+            const pontoA = tabelaCaminhoAcervo[Math.max(0, inicio - 1)];
 
-.cursor-metalico.interativo .cursor-maozinha {
-    opacity: 1;
-}
+            const intervalo = pontoB.distancia - pontoA.distancia;
+            const proporcao = intervalo > 0
+                ? (distanciaNormalizada - pontoA.distancia) / intervalo
+                : 0;
 
-/* ESCONDER O CURSOR ORIGINAL */
+            const x = pontoA.x + (pontoB.x - pontoA.x) * proporcao;
+            const y = pontoA.y + (pontoB.y - pontoA.y) * proporcao;
 
-@media (hover: hover) and (pointer: fine) {
+            const proximoIndice = Math.min(
+                tabelaCaminhoAcervo.length - 1,
+                inicio + 2
+            );
 
-    html.cursor-ativo,
-    html.cursor-ativo * {
-        cursor: none !important;
-    }
+            const pontoProximo = tabelaCaminhoAcervo[proximoIndice];
+            const angulo = Math.atan2(
+                pontoProximo.y - pontoA.y,
+                pontoProximo.x - pontoA.x
+            ) * 180 / Math.PI;
 
-}
+            return { x, y, angulo };
 
-/* DESATIVAR CURSOR PERSONALIZADO NO CELULAR */
+        }
 
-@media (hover: none), (pointer: coarse) {
+        function posicionarSlidesCarrossel() {
 
-    .cursor-metalico {
-        display: none;
-    }
+            if (
+                !areaCarrossel ||
+                !slidesCarrossel.length ||
+                !comprimentoCaminhoAcervo
+            ) return;
 
-}
+            const deslocamentoAtual =
+                (tempoDecorridoCarrossel / DURACAO_VOLTA_CARROSSEL) *
+                comprimentoCaminhoAcervo;
 
-/* ACESSIBILIDADE */
+            slidesCarrossel.forEach((slide, indice) => {
 
-@media (prefers-reduced-motion: reduce) {
+                /*
+                   Todos percorrem exatamente o mesmo caminho,
+                   com espaçamento fixo de 1/5 da volta entre eles.
+                   Assim, não ultrapassam uns aos outros nem se agrupam.
+                */
 
-    html {
-        scroll-behavior: auto;
-    }
+                const distanciaDoSlide =
+                    deslocamentoAtual +
+                    (comprimentoCaminhoAcervo * indice / slidesCarrossel.length);
 
-    .foto-capa,
-    .estrela,
-    .orbita,
-    .conjunto-sobre {
-        animation: none;
-        transition: none;
-    }
+                const ponto = pontoPorDistanciaAcervo(distanciaDoSlide);
 
-    .foto-capa {
-        transform: rotate(var(--rotacao));
-    }
+                const deslocamentoX = ponto.x - larguraCaminhoAcervo / 2;
+                const deslocamentoY = ponto.y - alturaCaminhoAcervo / 2;
 
-    .voltar-topo,
-    .menu a,
-    .contato-linkedin {
-        transition: none;
-    }
+                /* Rotação discreta e independente para manter o aspecto de colagem. */
 
-}
+                const rotacao =
+                    rotacoesBaseSlides[indice] +
+                    Math.sin((tempoDecorridoCarrossel / 1000) * 0.11 + indice * 1.7) * 1.2 +
+                    Math.sin(ponto.angulo * Math.PI / 180) * 1.1;
 
-/* ==================================== */
-/* PÁGINA 3 - DESIGN E IDENTIDADE VISUAL */
-/* ==================================== */
+                slide.style.transform =
+                    `translate(-50%, -50%) translate3d(${deslocamentoX}px, ${deslocamentoY}px, 0) rotate(${rotacao}deg)`;
 
-.design {
-    overflow: hidden;
-    /* Sobe somente a página 3 para encostar o título no fim visual de Sobre mim.
-       As regras e os elementos das páginas 1 e 2 permanecem intactos. */
-    margin-top: -17vw;
-}
+                /* As imagens que passam mais abaixo ficam visualmente à frente. */
 
-/* DOT ART NO CENTRO DA ÓRBITA */
+                slide.style.zIndex = String(
+                    4 + Math.round((ponto.y / alturaCaminhoAcervo) * 5)
+                );
 
-.dot-design {
-    position: absolute;
-    display: block;
-    height: 82%;
-    width: auto;
-    left: 58%;
-    top: 4%;
-    z-index: 1;
-    opacity: 0.9;
-    pointer-events: none;
-    object-fit: contain;
-    transform: scaleX(1.18);
-    transform-origin: center;
-}
+            });
 
-/* TÍTULO EM DUAS LINHAS */
+        }
 
-.titulo-design {
-    position: absolute;
-    left: 7.8%;
-    top: 0%;
-    width: 49%;
-    height: 23%;
-    z-index: 5;
-    font-family: 'Beth Ellen', cursive;
-    font-weight: 400;
-    color: #080808;
-}
+        function animarCarrosselSlides(timestamp) {
 
-.titulo-design-design {
-    position: absolute;
-    left: 0;
-    top: 0;
-    font-size: 2.7vw;
-    line-height: 1.15;
-    white-space: nowrap;
-}
+            if (ultimoFrameCarrossel !== null) {
 
-.titulo-design-e {
-    position: absolute;
-    left: 20%;
-    top: 18%;
-    font-size: 5.4vw;
-    line-height: 0.9;
-    white-space: nowrap;
-}
-
-.titulo-design-identidade {
-    position: absolute;
-    left: 29%;
-    top: 48%;
-    font-size: 2.65vw;
-    line-height: 1.15;
-    white-space: nowrap;
-}
-
-/* COMPOSIÇÃO ESQUERDA - ELEMENTOS MAIS PRÓXIMOS */
-
-.identidade-acervo {
-    position: absolute;
-    left: 5.5%;
-    top: 22%;
-    width: 46%;
-    height: 70%;
-    z-index: 5;
-    display: grid;
-    grid-template-columns: 0.82fr 1.7fr;
-    grid-template-rows: 39% 61%;
-    grid-template-areas:
-        "pasta logo"
-        "texto texto";
-    align-items: center;
-    justify-items: center;
-    column-gap: 1.1vw;
-    row-gap: 0;
-}
-
-.marca-acervo {
-    grid-area: logo;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-/* LOGO 35% MAIOR QUE A PASTA */
-
-.logo-acervo {
-    display: block;
-    width: 38%;
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-    transform-origin: center;
-    animation: flutuar-logo-acervo 7.5s ease-in-out infinite;
-    transition: scale 0.35s ease;
-}
-
-.legenda-logo {
-    width: 38%;
-    margin-top: -0.1vw;
-    padding-right: 1%;
-    text-align: right;
-    font-family: 'Manrope', sans-serif;
-    font-size: 0.72vw;
-    line-height: 1.2;
-    color: #171515;
-}
-
-.texto-acervo {
-    grid-area: texto;
-    align-self: start;
-    width: 100%;
-    padding-top: 0.65vw;
-    font-family: 'Manrope', sans-serif;
-    font-size: 1.55vw;
-    line-height: 1.45;
-    font-weight: 400;
-    color: #171515;
-    text-align: center;
-}
-
-@keyframes flutuar-logo-acervo {
-    0%, 100% {
-        transform: translate(0, 0) rotate(-1deg);
-    }
-    25% {
-        transform: translate(0.38vw, -0.28vw) rotate(1deg);
-    }
-    50% {
-        transform: translate(0, -0.62vw) rotate(-0.5deg);
-    }
-    75% {
-        transform: translate(-0.38vw, -0.25vw) rotate(1deg);
-    }
-}
-
-/* PASTA POSTS */
-
-.pasta-posts {
-    grid-area: pasta;
-    position: relative;
-    display: block;
-    width: 58%;
-    max-width: 100%;
-    height: auto;
-    z-index: 6;
-    transform-origin: center;
-    animation: orbita-pasta-posts 8.5s ease-in-out infinite;
-    transition: scale 0.35s ease;
-}
-
-.pasta-posts img {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-}
-
-@keyframes orbita-pasta-posts {
-    0%, 100% {
-        translate: 0 0;
-        rotate: -7deg;
-    }
-    25% {
-        translate: 0.65vw -0.45vw;
-        rotate: -3deg;
-    }
-    50% {
-        translate: 0 0.5vw;
-        rotate: -7deg;
-    }
-    75% {
-        translate: -0.65vw -0.35vw;
-        rotate: -11deg;
-    }
-}
-
-/* ÁREA DO CARROSSEL À DIREITA, POR CIMA DA DOT ART */
-
-.colagem-acervo {
-    position: absolute;
-    left: 55%;
-    top: 1%;
-    width: 42%;
-    height: 88%;
-    z-index: 3;
-    pointer-events: none;
-    overflow: visible;
-}
-
-.slide-acervo {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    display: block;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    width: 31%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    overflow: visible;
-    cursor: pointer;
-    pointer-events: auto;
-    filter: drop-shadow(0 0.42vw 0.58vw rgba(50, 34, 34, 0.16));
-    transform-origin: center;
-    will-change: transform;
-    transition: scale 0.35s ease, filter 0.35s ease;
-}
-
-.slide-acervo img,
-.slide-acervo video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    pointer-events: none;
-}
-
-/* O JAVASCRIPT DISTRIBUI AS CINCO IMAGENS EM ÓRBITA */
-
-@media (hover: hover) and (pointer: fine) {
-    .logo-acervo:hover,
-    .pasta-posts:hover {
-        scale: 1.10;
-    }
-
-    .slide-acervo:hover {
-        scale: 1.07;
-        z-index: 10;
-        filter: drop-shadow(0 0.7vw 0.85vw rgba(50, 34, 34, 0.24));
-    }
-}
-
-.logo-acervo:focus-visible,
-.slide-acervo:focus-visible {
-    outline: 2px solid #30272b;
-    outline-offset: 5px;
-}
-
-/* MODAL DA APRESENTAÇÃO COMPLETA */
-
-body.modal-aberto {
-    overflow: hidden;
-}
-
-.modal-apresentacao {
-    position: fixed;
-    inset: 0;
-    z-index: 10000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 5vw;
-    background: rgba(13, 10, 12, 0.88);
-    backdrop-filter: blur(10px);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-}
-
-.modal-apresentacao.aberto {
-    opacity: 1;
-    visibility: visible;
-}
-
-.conteudo-modal-apresentacao {
-    width: min(86vw, 1500px);
-    max-height: 86vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.conteudo-modal-apresentacao video {
-    display: block;
-    width: 100%;
-    max-height: 86vh;
-    object-fit: contain;
-    background: #080808;
-    border-radius: 3px;
-    box-shadow: 0 1vw 4vw rgba(0, 0, 0, 0.35);
-}
-
-.fechar-modal-apresentacao {
-    position: absolute;
-    top: 2.2vw;
-    right: 3vw;
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(255, 255, 255, 0.65);
-    border-radius: 50%;
-    color: #fff;
-    background: rgba(255, 255, 255, 0.12);
-    font-family: 'Manrope', sans-serif;
-    font-size: 34px;
-    line-height: 1;
-    cursor: pointer;
-    transition: background 0.25s ease, scale 0.25s ease;
-}
-
-.fechar-modal-apresentacao:hover {
-    background: rgba(255, 255, 255, 0.28);
-    scale: 1.08;
-}
-
-.fechar-modal-apresentacao:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 4px;
-}
-
-/* RESPONSIVIDADE DA PÁGINA 3 */
-
-@media (max-width: 700px) {
-    .titulo-design {
-        left: 5%;
-        top: 0;
-        width: 55%;
-        height: 22%;
-    }
-
-    .titulo-design-design {
-        font-size: 3.5vw;
-    }
-
-    .titulo-design-e {
-        font-size: 6.2vw;
-    }
-
-    .titulo-design-identidade {
-        font-size: 3.3vw;
-    }
-
-    .identidade-acervo {
-        left: 5%;
-        top: 22%;
-        width: 47%;
-        height: 70%;
-    }
-
-    .texto-acervo {
-        font-size: 1.45vw;
-    }
-
-    .legenda-logo {
-        font-size: 0.85vw;
-    }
-
-    .dot-design {
-        height: 78%;
-        left: 58%;
-        top: 4%;
-    }
-
-    .colagem-acervo {
-        left: 53%;
-        width: 44%;
-        top: -1%;
-        height: 88%;
-    }
-
-    .fechar-modal-apresentacao {
-        top: 12px;
-        right: 12px;
-        width: 42px;
-        height: 42px;
-    }
-
-    .conteudo-modal-apresentacao,
-    .conteudo-modal-apresentacao video {
-        width: 94vw;
-        max-height: 75vh;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .logo-acervo,
-    .pasta-posts {
-        animation: none;
-    }
-
-    .logo-acervo,
-    .pasta-posts,
-    .slide-acervo,
-    .fechar-modal-apresentacao {
-        transition: none;
-    }
-}
-
-
-/* ==================================== */
-/* PÁGINA 4 - CONTEÚDOS DIGITAIS         */
-/* ==================================== */
-.publicidade { overflow: hidden; margin-top: calc(1.2vw - 200px); }
-.titulo-conteudos {
-    position:absolute; left:29%; top:11%; width:42%;
-    font-family:'Beth Ellen',cursive; font-weight:400; font-size:3.2vw;
-    line-height:1.2; text-align:center; z-index:5;
-}
-.subtitulo-conteudos {
-    position:absolute; left:29%; top:20%; width:42%;
-    font-family:'Manrope',sans-serif; font-size:1.15vw; letter-spacing:.02em;
-    text-align:center; z-index:5;
-}
-.item-conteudo {
-    position:absolute; display:block; padding:0; border:0; background:transparent;
-    cursor:pointer; z-index:4; transition:scale .35s ease,filter .35s ease;
-    filter:drop-shadow(0 .45vw .65vw rgba(40,30,30,.16));
-}
-.item-conteudo img { display:block; width:100%; height:100%; object-fit:contain; }
-.item-conteudo:hover { scale:1.06; filter:drop-shadow(0 .7vw .9vw rgba(40,30,30,.25)); }
-.mini-jaqueta-foto:hover { scale:1.04; }
-.publicidade .decor { pointer-events:auto; cursor:pointer; transition:scale .35s ease,filter .35s ease; }
-.publicidade .decor:hover { scale:1.08; filter:drop-shadow(0 .5vw .7vw rgba(40,30,30,.24)); }
-.mini-colagem-jaqueta { position:relative; display:block; width:100%; height:100%; }
-.mini-jaqueta-foto { position:absolute; width:78% !important; height:84% !important; object-fit:contain; transition:scale .35s ease,filter .35s ease; }
-.mini-jaqueta-foto-1 { left:0; top:0; transform:rotate(-8deg); }
-.mini-jaqueta-foto-2 { right:0; bottom:0; transform:rotate(7deg); }
-.conteudo-jaqueta { left:5.5%; top:31%; width:19%; height:34%; transform:rotate(7deg); }
-.conteudo-save-date { left:35.5%; top:35%; width:17%; height:46%; transform:rotate(-4deg); }
-.conteudo-etiqueta { left:59.5%; top:50%; width:15%; height:34%; transform:rotate(5deg); }
-.tecido-etiqueta { display:grid; place-items:center; width:100%; height:100%; overflow:hidden; border-radius:.5vw; background:linear-gradient(135deg,#302b2b,#77706d 48%,#242121); }
-.tecido-etiqueta img { width:72%; height:38%; padding:.45vw; object-fit:contain; background:#e8e1d7; transform:rotate(-3deg); }
-.icone-play { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:3.4vw; height:3.4vw; display:grid; place-items:center; padding-left:.2vw; border-radius:50%; background:rgba(20,20,20,.55); color:#fff; font-size:1.15vw; }
-.conteudo-story-jaqueta { left:79%; top:23%; width:15%; height:48%; transform:rotate(-4deg); }
-.decor { position:absolute; display:block; object-fit:contain; pointer-events:none; z-index:2; }
-.estrela-couro { left:19%; top:7%; width:10%; }
-.camera-decorativa { left:16%; top:67%; width:14%; transform:rotate(-12deg); }
-.estrela-metal { left:64%; top:23%; width:9%; }
-.texto-clique-posts { position:absolute; right:8%; bottom:17%; font-family:'Baby Doll',cursive; font-size:1.15vw; z-index:5; }
-
-/* MOVIMENTO SUAVE DOS POSTS E ELEMENTOS DECORATIVOS */
-.conteudo-jaqueta {
-    animation: flutuar-post 7.2s ease-in-out infinite;
-}
-.conteudo-save-date {
-    animation: flutuar-post 8.1s ease-in-out infinite;
-    animation-delay:-2.2s;
-}
-.conteudo-etiqueta {
-    animation: flutuar-post 7.7s ease-in-out infinite;
-    animation-delay:-4.1s;
-}
-.conteudo-story-jaqueta {
-    animation: flutuar-post 8.6s ease-in-out infinite;
-    animation-delay:-1.4s;
-}
-.estrela-couro,
-.estrela-metal,
-.camera-decorativa {
-    animation: flutuar-decor 8.5s ease-in-out infinite;
-}
-.estrela-metal {
-    animation-name: flutuar-e-girar-decor;
-    animation-duration:12s;
-}
-.camera-decorativa {
-    animation-delay:-3s;
-}
-.mini-jaqueta-foto-1 {
-    z-index:2;
-    translate:0 0;
-    animation: flutuar-foto-jaqueta 6.5s ease-in-out infinite;
-}
-.mini-jaqueta-foto-2 {
-    z-index:1;
-    translate:0 0;
-    animation: flutuar-foto-jaqueta 7.4s ease-in-out infinite;
-    animation-delay:-2.6s;
-}
-@keyframes flutuar-post {
-    0%,100% { translate:0 0; }
-    50% { translate:0 -0.8vw; }
-}
-@keyframes flutuar-decor {
-    0%,100% { translate:0 0; }
-    50% { translate:0 -1vw; }
-}
-@keyframes flutuar-e-girar-decor {
-    0%,100% { translate:0 0; rotate:0deg; }
-    50% { translate:0 -1vw; rotate:12deg; }
-}
-@keyframes flutuar-foto-jaqueta {
-    0%,100% { translate:0 0; }
-    50% { translate:0 -0.45vw; }
-}
-
-/* MODAL DOS POSTS E STORIES */
-.modal-conteudo { position:fixed; inset:0; z-index:10001; display:flex; align-items:center; justify-content:center; padding:4vw; background:rgba(15,12,14,.78); backdrop-filter:blur(7px); opacity:0; visibility:hidden; transition:opacity .25s ease,visibility .25s ease; }
-.modal-conteudo.aberto { opacity:1; visibility:visible; }
-.painel-modal-conteudo { width:min(92vw,1400px); min-height:65vh; max-height:90vh; display:grid; grid-template-columns:1fr 1fr; gap:2.5vw; align-items:center; padding:2.2vw; border-radius:1.4vw; background:rgba(45,40,40,.86); color:#fff; }
-.copy-modal-conteudo { text-align:center; font-family:'Manrope',sans-serif; font-size:1.2vw; line-height:1.5; }
-.copy-modal-conteudo h2 { margin-bottom:1.2vw; font-family:'Beth Ellen',cursive; font-size:2.5vw; font-weight:400; }
-.copy-modal-conteudo p { margin:.9vw 0; }
-.visual-modal-conteudo { position:relative; display:flex; align-items:center; justify-content:center; min-width:0; max-height:78vh; }
-.visual-modal-conteudo video { width:100%; max-height:78vh; object-fit:contain; background:#111; }
-.carrossel-jaqueta { position:relative; width:100%; display:flex; align-items:center; justify-content:center; }
-/* Respeita o atributo hidden aplicado pelo JavaScript nos outros posts. */
-.visual-modal-conteudo [hidden] { display:none !important; }
-.carrossel-jaqueta img { display:block; width:100%; max-height:76vh; object-fit:contain; }
-.seta-carrossel { position:absolute; top:50%; transform:translateY(-50%); width:2.8vw; height:2.8vw; border:1px solid rgba(255,255,255,.7); border-radius:50%; background:rgba(20,20,20,.55); color:#fff; font-size:2.2vw; line-height:1; cursor:pointer; z-index:3; }
-.seta-anterior { left:-1.2vw; }
-.seta-proxima { right:-1.2vw; }
-.contador-carrossel { position:absolute; bottom:1vw; left:50%; transform:translateX(-50%); padding:.25vw .7vw; border-radius:99px; background:rgba(0,0,0,.6); color:#fff; font-size:.9vw; }
-.imagem-modal-story { width:auto; max-width:100%; max-height:76vh; object-fit:contain; }
-.painel-modal-conteudo { position:relative; }
-.copy-modal-conteudo h2 { white-space:nowrap; font-size:clamp(18px,2.15vw,34px); }
-.fechar-modal-conteudo { position:absolute; left:2vw; top:1.8vw; width:3.5vw; height:3.5vw; border:1px solid rgba(255,255,255,.7); border-radius:50%; color:#fff; background:rgba(255,255,255,.12); font-size:2.2vw; cursor:pointer; z-index:5; }
-
-/* ==================================== */
-/* PÁGINA 5 - AUTOMAÇÃO                  */
-/* AJUSTES CORRETIVOS - VERSÃO 57       */
-/* ==================================== */
-.automacao { overflow:visible; }
-
-/* Sobe somente os elementos da página de Automação em 50px. */
-.automacao > .titulo-automacao,
-.automacao > .subtitulo-automacao,
-.automacao > .texto-automacao,
-.automacao > .galeria-planilha {
-    transform: translateY(-90px);
-}
-
-.titulo-automacao { position:absolute; left:5.5%; top:7%; font-family:'Beth Ellen',cursive; font-size:3.2vw; font-weight:400; line-height:1.2; }
-.subtitulo-automacao { position:absolute; left:5.5%; top:17%; font-family:'Manrope',sans-serif; font-size:1.15vw; }
-.texto-automacao { position:absolute; left:5.5%; top:29%; width:43%; text-align:center; }
-.texto-automacao h3 {
-    position:relative;
-    top:calc(-3.5vw + 15px);
-    width:100%;
-    margin:0 0 1.2vw;
-    color:#c48da0;
-    font-family:Georgia,serif;
-    font-size:2.7vw;
-    line-height:1.15;
-    text-align:center;
-}
-.texto-automacao p { margin:0 0 1.1vw; font-size:1.25vw; line-height:1.5; }
-
-/* Imagens um pouco menores e mais afastadas entre si. */
-.galeria-planilha { position:absolute; left:51%; top:12%; width:45%; height:77%; }
-.galeria-planilha img {
-    position:absolute;
-    display:block;
-    width:54%;
-    height:40%;
-    box-sizing:border-box;
-    padding:0;
-    border:0;
-    border-radius:.65vw;
-    object-fit:contain;
-    filter:drop-shadow(0 .4vw .5vw rgba(40,30,30,.18));
-    animation: flutuar-post 7.2s ease-in-out infinite;
-    transition:scale .3s ease, filter .3s ease;
-}
-.galeria-planilha img:hover {
-    scale:1.06;
-    z-index:5;
-    filter:drop-shadow(0 .7vw .8vw rgba(40,30,30,.25));
-}
-.galeria-planilha img:nth-child(1) { left:0; top:-2%; z-index:4; }
-.galeria-planilha img:nth-child(2) { left:0; top:57%; z-index:1; animation-delay:-2.2s; }
-.galeria-planilha img:nth-child(3) { right:0; top:27%; z-index:2; animation-delay:-4.1s; }
-
-/* ==================================== */
-/* PÁGINA 6 - WEBSITE & DESENVOLVIMENTO  */
-/* ==================================== */
-.website { overflow:hidden; transform:translateY(-150px); }
-.titulo-website { position:absolute; right:5%; top:calc(8% - 60px); width:53%; text-align:center; font-family:'Beth Ellen',cursive; font-size:3vw; font-weight:400; line-height:1.25; z-index:5; }
-.texto-automacao .dot-website {
-    position:absolute;
-    left:-3%;
-    top:calc(100% - 99px);
-    width:59.07%;
-    height:35.948vw;
-    object-fit:contain;
-    z-index:2;
-    pointer-events:none;
-}
-.galeria-website { position:absolute; left:3%; top:calc(39% - 100px); width:44%; height:48%; z-index:4; }
-.galeria-website img {
-    position:absolute;
-    display:block;
-    object-fit:contain;
-    filter:drop-shadow(0 .4vw .5vw rgba(40,30,30,.18));
-    animation:flutuar-post 7.2s ease-in-out infinite;
-    transition:scale .35s ease, filter .35s ease;
-}
-.website-desktop { left:0; bottom:20px; width:60%; height:74%; z-index:1; }
-.website-mobile { right:0; top:-40%; width:33.6%; height:100%; z-index:2; animation-delay:-3.6s; }
-@media (hover:hover) and (pointer:fine) {
-    .galeria-website img:hover {
-        scale:1.08;
-        z-index:10;
-        filter:drop-shadow(0 .8vw 1vw rgba(40,30,30,.25));
-    }
-}
-.texto-website { position:absolute; right:12%; top:calc(25% - 55px); width:39%; z-index:5; text-align:center; }
-.texto-website h3 { margin-bottom:1vw; color:#c48da0; font-family:Georgia,serif; font-size:2.4vw; }
-.texto-website p { margin:0 0 1vw; font-size:1.15vw; line-height:1.5; }
-
-/* AJUSTES DE TELA E ACESSIBILIDADE */
-@media (max-width:700px) {
-    .titulo-conteudos { font-size:4vw; top:8%; left:29%; width:42%; }
-    .subtitulo-conteudos { font-size:1.5vw; top:18%; left:29%; width:42%; }
-    .conteudo-jaqueta { left:4%; width:20%; }
-    .conteudo-save-date { left:34%; width:18%; }
-    .conteudo-etiqueta { left:58%; width:16%; }
-    .conteudo-story-jaqueta { left:79%; width:16%; }
-    .texto-clique-posts { font-size:1.4vw; }
-    .titulo-automacao { font-size:3.8vw; }
-    .subtitulo-automacao { font-size:1.4vw; }
-    .texto-automacao h3 { font-size:3vw; }
-    .texto-automacao p { font-size:1.4vw; }
-    .titulo-website { font-size:3.4vw; }
-    .texto-website h3 { font-size:2.8vw; }
-    .texto-website p { font-size:1.35vw; }
-    .painel-modal-conteudo { gap:3vw; padding:3vw; }
-    .copy-modal-conteudo { font-size:1.5vw; }
-    .copy-modal-conteudo h2 { font-size:3vw; }
-    .seta-carrossel { width:4vw; height:4vw; font-size:3vw; }
-    .contador-carrossel { font-size:1.3vw; }
-    .fechar-modal-conteudo { left:2vw; top:2vw; width:5vw; height:5vw; font-size:3vw; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .item-conteudo, .modal-conteudo, .fechar-modal-conteudo, .seta-carrossel { transition:none; }
-    .conteudo-jaqueta,
-    .conteudo-save-date,
-    .conteudo-etiqueta,
-    .conteudo-story-jaqueta,
-    .estrela-couro,
-    .estrela-metal,
-    .camera-decorativa,
-    .mini-jaqueta-foto-1,
-    .mini-jaqueta-foto-2 {
-        animation:none;
-    }
-}
+                const intervalo = Math.min(
+                    timestamp - ultimoFrameCarrossel,
+                    50
+                );
+
+                /* Pausa ao passar o mouse pela área, facilitando o clique nos slides. */
+
+                if (!areaCarrossel.matches(':hover')) {
+                    tempoDecorridoCarrossel += intervalo;
+                }
+
+            }
+
+            ultimoFrameCarrossel = timestamp;
+
+            posicionarSlidesCarrossel();
+
+            window.requestAnimationFrame(animarCarrosselSlides);
+
+        }
+
+        if (areaCarrossel && slidesCarrossel.length) {
+
+            reconstruirCaminhoAcervo();
+            posicionarSlidesCarrossel();
+
+            if (!movimentoReduzido) {
+                window.requestAnimationFrame(animarCarrosselSlides);
+            }
+
+            window.addEventListener('resize', () => {
+                reconstruirCaminhoAcervo();
+                posicionarSlidesCarrossel();
+            });
+
+        }
+
+
+        /* MODAL E INTERAÇÕES DOS CONTEÚDOS DIGITAIS */
+        const modalConteudo = document.getElementById('modalConteudo');
+        const fecharModalConteudo = document.getElementById('fecharModalConteudo');
+        const tituloModalConteudo = document.getElementById('tituloModalConteudo');
+        const descricaoModalConteudo = document.getElementById('descricaoModalConteudo');
+        const videoModalConteudo = document.getElementById('videoModalConteudo');
+        const carrosselJaqueta = document.getElementById('carrosselJaqueta');
+        const fotoCarrosselJaqueta = document.getElementById('fotoCarrosselJaqueta');
+        const contadorCarrossel = document.getElementById('contadorCarrossel');
+        const imagemModalStory = document.getElementById('imagemModalStory');
+        const fotosJaqueta = ['assets/images/post-conteudo-02.png','assets/images/post-conteudo-03.png'];
+        let indiceFotoJaqueta = 0;
+        let modalAnterior = null;
+
+        const conteudosDigitais = {
+            'jaqueta-feed': {
+                titulo: 'Post Instagram — Jaqueta',
+                descricao: '<p>Post de catálogo para o feed do Acervo Etiqueta. O carrossel apresenta a jaqueta em duas fotografias, permitindo observar a peça por diferentes ângulos.</p>',
+                tipo: 'carrossel'
+            },
+            'save-date': {
+                titulo: 'Post Instagram — Save the Date',
+                descricao: '<p><strong>Ideia:</strong><br>Vídeo curto de lançamento que apresenta a identidade visual do Acervo Etiqueta em uma sequência de diferentes fundos de tecido. A logo percorre as texturas até chegar ao fundo cinza, onde desaparece gradualmente, dando lugar às informações de lançamento: Drop #001 e 07/12.</p><p><strong>Legenda:</strong><br>O Acervo Etiqueta está chegando para complementar seus looks de fim de ano. Salve a data: 07/12!</p>',
+                tipo: 'video'
+            },
+            'story-save-date': {
+                titulo: 'Story Instagram — Save the Date',
+                descricao: '<p>Story de divulgação do lançamento do Acervo Etiqueta, apresentando a data do Drop #001 de forma simples e objetiva, reforçando a identidade visual da marca.</p>',
+                tipo: 'story',
+                imagem: 'assets/images/story-save-date.png'
+            },
+            'story-jaqueta': {
+                titulo: 'Story Instagram — Catálogo da jaqueta',
+                descricao: '<p>Adaptação do post da jaqueta para o formato de stories, funcionando como um segundo modelo de catálogo para outra mídia. A composição destaca a peça e suas características em uma apresentação vertical, mantendo a identidade visual do Acervo Etiqueta.</p>',
+                tipo: 'story',
+                imagem: 'assets/images/story-catalogo-jaqueta.png'
+            }
+        };
+
+        function atualizarFotoJaqueta() {
+            fotoCarrosselJaqueta.src = fotosJaqueta[indiceFotoJaqueta];
+            contadorCarrossel.textContent = `${indiceFotoJaqueta + 1} / ${fotosJaqueta.length}`;
+        }
+        function abrirConteudoDigital(chave, botao) {
+            const item = conteudosDigitais[chave];
+            if (!item) return;
+            modalAnterior = botao || document.activeElement;
+            tituloModalConteudo.textContent = item.titulo;
+            descricaoModalConteudo.innerHTML = item.descricao;
+            videoModalConteudo.pause();
+            videoModalConteudo.removeAttribute('src');
+            videoModalConteudo.load();
+            carrosselJaqueta.hidden = true;
+            videoModalConteudo.hidden = true;
+            imagemModalStory.hidden = true;
+            if (item.tipo === 'carrossel') {
+                indiceFotoJaqueta = 0;
+                atualizarFotoJaqueta();
+                carrosselJaqueta.hidden = false;
+            } else if (item.tipo === 'video') {
+                videoModalConteudo.src = 'assets/images/post-conteudo-01.mp4';
+                videoModalConteudo.hidden = false;
+                videoModalConteudo.load();
+            } else if (item.tipo === 'story') {
+                imagemModalStory.src = item.imagem;
+                imagemModalStory.hidden = false;
+            }
+            modalConteudo.classList.add('aberto');
+            modalConteudo.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('modal-aberto');
+            fecharModalConteudo.focus();
+        }
+        function fecharConteudoDigital() {
+            modalConteudo.classList.remove('aberto');
+            modalConteudo.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('modal-aberto');
+            videoModalConteudo.pause();
+            videoModalConteudo.removeAttribute('src');
+            videoModalConteudo.load();
+            if (modalAnterior && typeof modalAnterior.focus === 'function') modalAnterior.focus();
+        }
+        document.querySelectorAll('[data-conteudo]').forEach((botao) => {
+            botao.addEventListener('click', () => abrirConteudoDigital(botao.dataset.conteudo, botao));
+        });
+        fecharModalConteudo.addEventListener('click', fecharConteudoDigital);
+        modalConteudo.addEventListener('click', (event) => {
+            if (event.target === modalConteudo) fecharConteudoDigital();
+        });
+        document.getElementById('fotoAnterior').addEventListener('click', () => {
+            indiceFotoJaqueta = (indiceFotoJaqueta - 1 + fotosJaqueta.length) % fotosJaqueta.length;
+            atualizarFotoJaqueta();
+        });
+        document.getElementById('fotoProxima').addEventListener('click', () => {
+            indiceFotoJaqueta = (indiceFotoJaqueta + 1) % fotosJaqueta.length;
+            atualizarFotoJaqueta();
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && modalConteudo.classList.contains('aberto')) fecharConteudoDigital();
+        });
+
+        /* MODAL DA APRESENTAÇÃO COMPLETA ACERVO ETIQUETA */
+
+        const modalApresentacao = document.getElementById('modalApresentacao');
+        const videoApresentacaoCompleta = document.getElementById('videoApresentacaoCompleta');
+        const fecharModalApresentacao = document.getElementById('fecharModalApresentacao');
+        const botoesApresentacao = document.querySelectorAll('[data-apresentacao]');
+
+        function abrirModalApresentacao() {
+
+            modalApresentacao.classList.add('aberto');
+            modalApresentacao.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('modal-aberto');
+
+            const tentativaPlay = videoApresentacaoCompleta.play();
+
+            if (
+                tentativaPlay &&
+                typeof tentativaPlay.catch === 'function'
+            ) {
+                tentativaPlay.catch(() => {});
+            }
+
+            fecharModalApresentacao.focus();
+
+        }
+
+        function fecharApresentacao() {
+
+            modalApresentacao.classList.remove('aberto');
+            modalApresentacao.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('modal-aberto');
+
+            videoApresentacaoCompleta.pause();
+            videoApresentacaoCompleta.currentTime = 0;
+
+        }
+
+        botoesApresentacao.forEach((botao) => {
+            botao.addEventListener('click', abrirModalApresentacao);
+        });
+
+        fecharModalApresentacao.addEventListener(
+            'click',
+            fecharApresentacao
+        );
+
+        modalApresentacao.addEventListener('click', (event) => {
+            if (event.target === modalApresentacao) {
+                fecharApresentacao();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (
+                event.key === 'Escape' &&
+                modalApresentacao.classList.contains('aberto')
+            ) {
+                fecharApresentacao();
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>
