@@ -1443,9 +1443,9 @@ body.modal-aberto {
 /* ==================================== */
 /* PÁGINA 6 - WEBSITE & DESENVOLVIMENTO  */
 /* ==================================== */
-.website { overflow:hidden; }
+.website { overflow:hidden; transform:translateY(-150px); }
 .titulo-website { position:absolute; right:5%; top:8%; width:53%; text-align:center; font-family:'Beth Ellen',cursive; font-size:3vw; font-weight:400; line-height:1.25; z-index:5; }
-.dot-website { position:absolute; left:2%; top:2%; width:33%; height:83%; object-fit:contain; z-index:1; pointer-events:none; }
+.dot-website { position:absolute; left:2%; top:calc(2% - 20vw); width:23.1%; height:58.1%; object-fit:contain; z-index:1; pointer-events:none; }
 .galeria-website { position:absolute; left:7%; top:43%; width:48%; height:48%; z-index:4; }
 .galeria-website img { position:absolute; display:block; object-fit:contain; filter:drop-shadow(0 .4vw .5vw rgba(40,30,30,.18)); }
 .website-desktop { left:0; bottom:0; width:75%; height:74%; }
