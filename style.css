@@ -1455,7 +1455,7 @@ body.modal-aberto {
     z-index:2;
     pointer-events:none;
 }
-.galeria-website { position:absolute; left:3%; top:calc(39% - 20px); width:44%; height:48%; z-index:4; }
+.galeria-website { position:absolute; left:3%; top:calc(39% - 50px); width:44%; height:48%; z-index:4; }
 .galeria-website img {
     position:absolute;
     display:block;
@@ -1473,7 +1473,7 @@ body.modal-aberto {
         filter:drop-shadow(0 .8vw 1vw rgba(40,30,30,.25));
     }
 }
-.texto-website { position:absolute; right:12%; top:calc(25% - 10px); width:39%; z-index:5; text-align:center; }
+.texto-website { position:absolute; right:12%; top:calc(25% - 25px); width:39%; z-index:5; text-align:center; }
 .texto-website h3 { margin-bottom:1vw; color:#c48da0; font-family:Georgia,serif; font-size:2.4vw; }
 .texto-website p { margin:0 0 1vw; font-size:1.15vw; line-height:1.5; }
 
