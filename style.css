@@ -1404,7 +1404,7 @@ body.modal-aberto {
 .texto-automacao { position:absolute; left:5.5%; top:29%; width:43%; text-align:center; }
 .texto-automacao h3 {
     position:relative;
-    top:calc(-3.5vw - 10px);
+    top:-3.5vw;
     width:100%;
     margin:0 0 1.2vw;
     color:#c48da0;
