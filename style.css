@@ -428,6 +428,10 @@ img {
     gap: 1.5vw;
 }
 
+.menu-linha:nth-child(2) {
+    transform: translateX(5vw);
+}
+
 .menu a {
     display: flex;
     align-items: center;
