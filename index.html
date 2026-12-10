@@ -8,7 +8,7 @@
 
     <title>Enzo Borges | Portfólio</title>
 
-    <link rel="stylesheet" href="style.css?v=85">
+    <link rel="stylesheet" href="style.css?v=86">
 
     <!-- PRÉ-CARREGAMENTO DOS CURSORES -->
 
@@ -321,15 +321,17 @@
 
                 </div>
 
-                <div
+                <button
                     class="pasta-posts"
-                    aria-label="Pasta de conteúdos digitais do Acervo Etiqueta"
+                    id="irParaConteudos"
+                    type="button"
+                    aria-label="Ir para a seção de conteúdos digitais"
                 >
                     <img
                         src="assets/images/pasta-posts.png"
                         alt="Pasta Posts"
                     >
-                </div>
+                </button>
 
                 <p class="texto-acervo">
                     Foco em direção criativa e edição no Canva, com desenvolvimento de identidades visuais e estratégias de comunicação com o público. Além da criação, desenvolvo aplicações da marca em conteúdos digitais, como posts para feed e stories, garantindo unidade visual e coerência na comunicação.
@@ -1314,7 +1316,19 @@
             }
         });
 
-    </script>
+    
+        /* NAVEGAÇÃO DA PASTA POSTS PARA CONTEÚDOS DIGITAIS */
+        const pastaPosts = document.getElementById('irParaConteudos');
+        const secaoConteudosDigitais = document.getElementById('publicidade');
+
+        pastaPosts.addEventListener('click', () => {
+            secaoConteudosDigitais.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        });
+
+</script>
 
 </body>
 
