@@ -1670,3 +1670,16 @@ body.modal-aberto {
     font: .9vw 'Manrope',sans-serif;
 }
 
+
+/* DOT ART 03 — CANTO INFERIOR DIREITO DA AUTOMAÇÃO */
+.dot-art-automacao-03 {
+    position:absolute;
+    left:84%;
+    top:76%;
+    width:9%;
+    height:auto;
+    transform:translate(-50%,-50%);
+    z-index:3;
+    pointer-events:none;
+}
+
