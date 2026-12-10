@@ -609,7 +609,7 @@ img {
     left: 45.3%;
     top: 39.8%;
 
-    transform: translate(-50%, calc(-50% - 50px));
+    transform: translate(-50%, calc(-50% - 80px));
 
     pointer-events: none;
 
