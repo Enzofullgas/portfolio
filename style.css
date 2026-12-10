@@ -1448,9 +1448,9 @@ body.modal-aberto {
 .texto-automacao .dot-website {
     position:absolute;
     left:-3%;
-    top:calc(100% + 11px);
-    width:53.7%;
-    height:32.68vw;
+    top:calc(100% - 19px);
+    width:59.07%;
+    height:35.948vw;
     object-fit:contain;
     z-index:2;
     pointer-events:none;
