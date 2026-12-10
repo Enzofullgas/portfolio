@@ -8,7 +8,7 @@
 
     <title>Enzo Borges | Portfólio</title>
 
-    <link rel="stylesheet" href="style.css?v=83">
+    <link rel="stylesheet" href="style.css?v=84">
 
     <!-- PRÉ-CARREGAMENTO DOS CURSORES -->
 
@@ -458,6 +458,16 @@
                 <img src="assets/images/estoque-estela-planilha-02.png" alt="Segunda etapa do sistema Estoque Estela no Google Planilhas">
                 <img src="assets/images/estoque-estela-planilha-03.png" alt="Terceira etapa do sistema Estoque Estela no Google Planilhas">
             </div>
+
+            <button
+                class="lupa-automacao"
+                id="abrirGaleriaPlanilha"
+                type="button"
+                aria-label="Ampliar imagens da planilha"
+                title="Ver imagens da planilha"
+            >
+                <img src="assets/images/lupa%20metal.png" alt="">
+            </button>
         </section>
 
         <!-- PÁGINA 6 - WEBSITE & DESENVOLVIMENTO -->
@@ -485,6 +495,22 @@
 
     </main>
 
+
+    <!-- MODAL DA GALERIA DE AUTOMAÇÃO -->
+    <div class="modal-planilha" id="modalPlanilha" aria-hidden="true">
+        <div class="painel-modal-planilha" role="dialog" aria-modal="true" aria-label="Imagens do sistema Estoque Estela">
+            <button class="fechar-modal-planilha" id="fecharModalPlanilha" type="button" aria-label="Fechar galeria">×</button>
+            <button class="seta-modal-planilha seta-planilha-anterior" id="planilhaAnterior" type="button" aria-label="Imagem anterior">‹</button>
+            <img
+                class="imagem-modal-planilha"
+                id="imagemModalPlanilha"
+                src="assets/images/estoque-estela-planilha-01.png"
+                alt="Primeira etapa do sistema Estoque Estela no Google Planilhas"
+            >
+            <button class="seta-modal-planilha seta-planilha-proxima" id="planilhaProxima" type="button" aria-label="Próxima imagem">›</button>
+            <span class="contador-modal-planilha" id="contadorModalPlanilha">1 / 3</span>
+        </div>
+    </div>
 
     <!-- MODAL DOS CONTEÚDOS DIGITAIS -->
     <div class="modal-conteudo" id="modalConteudo" aria-hidden="true">
@@ -1156,6 +1182,75 @@
         });
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape' && modalConteudo.classList.contains('aberto')) fecharConteudoDigital();
+        });
+
+        /* GALERIA INTERATIVA DA PLANILHA — AUTOMAÇÃO */
+
+        const modalPlanilha = document.getElementById('modalPlanilha');
+        const abrirGaleriaPlanilha = document.getElementById('abrirGaleriaPlanilha');
+        const fecharModalPlanilha = document.getElementById('fecharModalPlanilha');
+        const imagemModalPlanilha = document.getElementById('imagemModalPlanilha');
+        const contadorModalPlanilha = document.getElementById('contadorModalPlanilha');
+        const imagensPlanilha = [
+            {
+                src: 'assets/images/estoque-estela-planilha-01.png',
+                alt: 'Primeira etapa do sistema Estoque Estela no Google Planilhas'
+            },
+            {
+                src: 'assets/images/estoque-estela-planilha-02.png',
+                alt: 'Segunda etapa do sistema Estoque Estela no Google Planilhas'
+            },
+            {
+                src: 'assets/images/estoque-estela-planilha-03.png',
+                alt: 'Terceira etapa do sistema Estoque Estela no Google Planilhas'
+            }
+        ];
+        let indiceImagemPlanilha = 0;
+
+        function atualizarImagemPlanilha() {
+            const imagem = imagensPlanilha[indiceImagemPlanilha];
+            imagemModalPlanilha.src = imagem.src;
+            imagemModalPlanilha.alt = imagem.alt;
+            contadorModalPlanilha.textContent = `${indiceImagemPlanilha + 1} / ${imagensPlanilha.length}`;
+        }
+
+        function abrirModalPlanilha() {
+            indiceImagemPlanilha = 0;
+            atualizarImagemPlanilha();
+            modalPlanilha.classList.add('aberto');
+            modalPlanilha.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('modal-aberto');
+            fecharModalPlanilha.focus();
+        }
+
+        function fecharGaleriaPlanilha() {
+            modalPlanilha.classList.remove('aberto');
+            modalPlanilha.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('modal-aberto');
+            abrirGaleriaPlanilha.focus();
+        }
+
+        function navegarPlanilha(direcao) {
+            indiceImagemPlanilha = (
+                indiceImagemPlanilha + direcao + imagensPlanilha.length
+            ) % imagensPlanilha.length;
+            atualizarImagemPlanilha();
+        }
+
+        abrirGaleriaPlanilha.addEventListener('click', abrirModalPlanilha);
+        fecharModalPlanilha.addEventListener('click', fecharGaleriaPlanilha);
+        document.getElementById('planilhaAnterior').addEventListener('click', () => navegarPlanilha(-1));
+        document.getElementById('planilhaProxima').addEventListener('click', () => navegarPlanilha(1));
+
+        modalPlanilha.addEventListener('click', (event) => {
+            if (event.target === modalPlanilha) fecharGaleriaPlanilha();
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (!modalPlanilha.classList.contains('aberto')) return;
+            if (event.key === 'Escape') fecharGaleriaPlanilha();
+            if (event.key === 'ArrowLeft') navegarPlanilha(-1);
+            if (event.key === 'ArrowRight') navegarPlanilha(1);
         });
 
         /* MODAL DA APRESENTAÇÃO COMPLETA ACERVO ETIQUETA */
