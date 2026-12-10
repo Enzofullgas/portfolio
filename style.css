@@ -1269,7 +1269,7 @@ body.modal-aberto {
 /* ==================================== */
 /* PÁGINA 4 - CONTEÚDOS DIGITAIS         */
 /* ==================================== */
-.publicidade { overflow: hidden; margin-top: 1.2vw; }
+.publicidade { overflow: hidden; margin-top: calc(1.2vw - 100px); }
 .titulo-conteudos {
     position:absolute; left:29%; top:11%; width:42%;
     font-family:'Beth Ellen',cursive; font-weight:400; font-size:3.2vw;
@@ -1373,6 +1373,8 @@ body.modal-aberto {
 .visual-modal-conteudo { position:relative; display:flex; align-items:center; justify-content:center; min-width:0; max-height:78vh; }
 .visual-modal-conteudo video { width:100%; max-height:78vh; object-fit:contain; background:#111; }
 .carrossel-jaqueta { position:relative; width:100%; display:flex; align-items:center; justify-content:center; }
+/* Respeita o atributo hidden aplicado pelo JavaScript nos outros posts. */
+.visual-modal-conteudo [hidden] { display:none !important; }
 .carrossel-jaqueta img { display:block; width:100%; max-height:76vh; object-fit:contain; }
 .seta-carrossel { position:absolute; top:50%; transform:translateY(-50%); width:2.8vw; height:2.8vw; border:1px solid rgba(255,255,255,.7); border-radius:50%; background:rgba(20,20,20,.55); color:#fff; font-size:2.2vw; line-height:1; cursor:pointer; z-index:3; }
 .seta-anterior { left:-1.2vw; }
@@ -1385,9 +1387,9 @@ body.modal-aberto {
 
 /* ==================================== */
 /* PÁGINA 5 - AUTOMAÇÃO                  */
-/* AJUSTE LOCALIZADO - VERSÃO 56         */
+/* AJUSTES CORRETIVOS - VERSÃO 57       */
 /* ==================================== */
-.automacao { overflow:hidden; }
+.automacao { overflow:visible; }
 
 /* Sobe somente os elementos da página de Automação em 50px. */
 .automacao > .titulo-automacao,
@@ -1401,6 +1403,8 @@ body.modal-aberto {
 .subtitulo-automacao { position:absolute; left:5.5%; top:17%; font-family:'Manrope',sans-serif; font-size:1.15vw; }
 .texto-automacao { position:absolute; left:5.5%; top:29%; width:43%; text-align:center; }
 .texto-automacao h3 {
+    position:relative;
+    top:-3.5vw;
     width:100%;
     margin:0 0 1.2vw;
     color:#c48da0;
@@ -1416,8 +1420,8 @@ body.modal-aberto {
 .galeria-planilha img {
     position:absolute;
     display:block;
-    width:45%;
-    height:34%;
+    width:54%;
+    height:40%;
     box-sizing:border-box;
     padding:0;
     border:0;
