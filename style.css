@@ -2059,3 +2059,812 @@ body.modal-aberto {
     .seta-pagina-artbook.anterior { left:6px; }
     .seta-pagina-artbook.proxima { right:6px; }
 }
+
+/* ===================================================== */
+/* VERSÃO MOBILE — COMPOSIÇÃO BASEADA NOS 8 MOCKUPS      */
+/* Somente telas estreitas; o layout desktop é preservado. */
+/* ===================================================== */
+@media (max-width: 700px) {
+    html, body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .portfolio {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .pagina {
+        width: 100%;
+        height: auto;
+        min-height: 177.78vw;
+        aspect-ratio: 9 / 16;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .papel {
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        background-size: cover;
+    }
+
+    .blur {
+        width: 68%;
+        opacity: .95;
+    }
+
+    /* CAPA */
+    .capa {
+        min-height: 177.78vw;
+    }
+
+    .dot-esquerda {
+        width: 48%;
+        left: -9%;
+        top: 0;
+        height: 100%;
+        object-fit: contain;
+        object-position: left center;
+    }
+
+    .dot-direita {
+        width: 25%;
+        right: -3%;
+        top: 5%;
+    }
+
+    .dot-centro {
+        width: 5%;
+        left: 65%;
+        top: 84%;
+    }
+
+    .orbita-superior {
+        width: 8%;
+        top: 4%;
+        left: 5%;
+    }
+
+    .orbita-inferior {
+        width: 9%;
+        top: 52%;
+        right: 5%;
+    }
+
+    .colagem-capa {
+        width: 48%;
+        height: 31%;
+        top: 8%;
+        left: 48%;
+    }
+
+    .nome {
+        font-size: 13.5vw;
+        line-height: 1;
+    }
+
+    .primeiro-nome {
+        top: 28%;
+        left: 10%;
+        transform: rotate(-4deg);
+    }
+
+    .sobrenome {
+        top: 40%;
+        left: 34%;
+        transform: rotate(-3deg);
+    }
+
+    .menu {
+        top: 56%;
+        left: 43%;
+        width: 53%;
+        display: flex;
+        flex-direction: column;
+        gap: 2.2vw;
+    }
+
+    .menu-linha {
+        display: contents;
+    }
+
+    .menu a {
+        width: 64%;
+        height: 7.1vw;
+        min-height: 27px;
+        padding: 0 2vw;
+        border-width: 1px;
+        font-size: 2.65vw;
+        white-space: nowrap;
+        backdrop-filter: blur(4px);
+    }
+
+    .menu a:nth-child(1) { margin-left: 0; }
+    .menu a:nth-child(2) { margin-left: 18%; }
+    .menu a:nth-child(3) { margin-left: 0; }
+    .menu a:nth-child(4) { margin-left: 18%; }
+    .menu a:nth-child(5) { margin-left: 4%; }
+
+    .texto-rolagem {
+        right: 7%;
+        top: 86%;
+        width: 48%;
+        font-size: 2.55vw;
+        line-height: 1.45;
+    }
+
+    /* SOBRE MIM */
+    #sobre {
+        scroll-margin-top: 0;
+    }
+
+    .titulo-sobre {
+        left: 18%;
+        top: 5%;
+        width: 64%;
+    }
+
+    .contatos-sobre {
+        left: 18%;
+        top: 17%;
+        width: 68%;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 4vw;
+    }
+
+    .contato-sobre {
+        gap: 1.5vw;
+        font-size: 2.25vw;
+        white-space: nowrap;
+    }
+
+    .icone-contato {
+        width: 4vw;
+        height: 4vw;
+    }
+
+    .contato-linkedin span {
+        text-underline-offset: .35vw;
+    }
+
+    .dot-extra-sobre {
+        width: 7%;
+        left: 14%;
+        top: 29%;
+    }
+
+    .dot-art-sobre-04 {
+        width: 30%;
+        left: 78%;
+        top: 34%;
+        transform: translate(-50%, -50%);
+    }
+
+    .conjunto-sobre {
+        top: 23%;
+        left: 0;
+        width: 100%;
+        height: 42%;
+        animation-duration: 9s;
+    }
+
+    .foto-sobre {
+        width: 68%;
+        max-height: none;
+        top: 0;
+        left: 16%;
+    }
+
+    .dot-sobre {
+        width: 78%;
+        top: -5%;
+        left: 10%;
+    }
+
+    .apresentacao-sobre {
+        left: 10%;
+        top: 68%;
+        width: 80%;
+        font-size: 2.45vw;
+        line-height: 1.48;
+        text-align: center;
+    }
+
+    /* DESIGN & IDENTIDADE VISUAL */
+    .design {
+        margin-top: 0 !important;
+        min-height: 177.78vw;
+        overflow: hidden;
+    }
+
+    .titulo-design {
+        left: 8%;
+        top: 5%;
+        width: 84%;
+        height: 17%;
+        text-align: center;
+    }
+
+    .titulo-design-design {
+        left: 0;
+        top: 0;
+        width: 100%;
+        font-size: 6.4vw;
+        text-align: center;
+    }
+
+    .titulo-design-e {
+        left: 46%;
+        top: 27%;
+        font-size: 7vw;
+    }
+
+    .titulo-design-identidade {
+        left: 0;
+        top: 49%;
+        width: 100%;
+        font-size: 6vw;
+        text-align: center;
+    }
+
+    .dot-design {
+        height: 49%;
+        width: auto;
+        max-width: 88%;
+        left: 8%;
+        top: 45%;
+        transform: scaleX(1.05);
+        opacity: .85;
+    }
+
+    .identidade-acervo {
+        left: 10%;
+        top: 23%;
+        width: 80%;
+        height: 34%;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 48% 52%;
+        grid-template-areas: "pasta logo" "texto texto";
+        column-gap: 3vw;
+        align-items: center;
+    }
+
+    .pasta-posts {
+        width: 72%;
+    }
+
+    .logo-acervo {
+        width: 78%;
+    }
+
+    .legenda-logo {
+        width: 78%;
+        margin-top: .3vw;
+        font-size: 1.65vw;
+    }
+
+    .texto-acervo {
+        align-self: start;
+        padding-top: 1.4vw;
+        font-size: 2.35vw;
+        line-height: 1.42;
+    }
+
+    .colagem-acervo {
+        left: 5%;
+        top: 58%;
+        width: 90%;
+        height: 38%;
+        overflow: visible;
+    }
+
+    .slide-acervo {
+        width: 42%;
+        aspect-ratio: 16 / 9;
+    }
+
+    /* CONTEÚDOS DIGITAIS */
+    .publicidade {
+        margin-top: 0 !important;
+        min-height: 177.78vw;
+        overflow: hidden;
+    }
+
+    .titulo-conteudos {
+        left: 12%;
+        top: 5%;
+        width: 76%;
+        font-size: 7vw;
+        line-height: 1.2;
+    }
+
+    .subtitulo-conteudos {
+        left: 12%;
+        top: 15%;
+        width: 76%;
+        font-size: 2.2vw;
+    }
+
+    .item-conteudo {
+        filter: drop-shadow(0 1vw 1.2vw rgba(40,30,30,.16));
+    }
+
+    .conteudo-jaqueta {
+        left: 13%;
+        top: 23%;
+        width: 32%;
+        height: 27%;
+        transform: rotate(5deg);
+    }
+
+    .conteudo-save-date {
+        left: 57%;
+        top: 23%;
+        width: 28%;
+        height: 35%;
+        transform: rotate(-4deg);
+    }
+
+    .conteudo-etiqueta {
+        left: 12%;
+        top: 57%;
+        width: 30%;
+        height: 28%;
+        transform: rotate(-4deg);
+    }
+
+    .conteudo-story-jaqueta {
+        left: 57%;
+        top: 59%;
+        width: 30%;
+        height: 30%;
+        transform: rotate(5deg);
+    }
+
+    .tecido-etiqueta {
+        border-radius: 1.5vw;
+    }
+
+    .tecido-etiqueta img {
+        padding: 1vw;
+    }
+
+    .icone-play {
+        width: 9vw;
+        height: 9vw;
+        font-size: 3vw;
+        padding-left: .5vw;
+    }
+
+    .estrela-couro {
+        left: 6%;
+        top: 17%;
+        width: 16%;
+    }
+
+    .estrela-metal {
+        left: 76%;
+        top: 49%;
+        width: 15%;
+    }
+
+    .camera-decorativa {
+        left: 42%;
+        top: 72%;
+        width: 17%;
+    }
+
+    .texto-clique-posts {
+        right: auto;
+        left: 8%;
+        bottom: 4%;
+        width: 42%;
+        font-size: 2.65vw;
+        text-align: center;
+    }
+
+    /* MODAL DE DESCRIÇÃO DOS POSTS — PÁGINA 5 DO MOCKUP */
+    .modal-conteudo {
+        padding: 5vw;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .painel-modal-conteudo {
+        width: 88vw;
+        min-height: 0;
+        max-height: 91vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 3vw;
+        padding: 5vw 4vw;
+        border-radius: 4vw;
+        background: rgba(45,40,40,.86);
+    }
+
+    .visual-modal-conteudo {
+        order: 1;
+        width: 100%;
+        max-height: 42vh;
+        min-height: 34vh;
+    }
+
+    .visual-modal-conteudo video,
+    .carrossel-jaqueta img {
+        max-height: 40vh;
+        width: auto;
+        max-width: 100%;
+        object-fit: contain;
+    }
+
+    .carrossel-jaqueta {
+        height: 40vh;
+    }
+
+    .copy-modal-conteudo {
+        order: 2;
+        width: 100%;
+        font-size: 2.55vw;
+        line-height: 1.4;
+    }
+
+    .copy-modal-conteudo h2 {
+        margin-bottom: 2vw;
+        font-size: 5.3vw;
+        white-space: normal;
+    }
+
+    .copy-modal-conteudo p {
+        margin: 1.5vw 0;
+    }
+
+    .seta-carrossel {
+        width: 8vw;
+        height: 8vw;
+        font-size: 6vw;
+    }
+
+    .seta-anterior { left: -2vw; }
+    .seta-proxima { right: -2vw; }
+
+    .contador-carrossel {
+        bottom: 1vw;
+        font-size: 2.2vw;
+        padding: 1vw 2vw;
+    }
+
+    .imagem-modal-story {
+        max-height: 40vh;
+    }
+
+    .fechar-modal-conteudo {
+        left: auto;
+        right: 3vw;
+        top: 3vw;
+        width: 8vw;
+        height: 8vw;
+        font-size: 5vw;
+    }
+
+    /* AUTOMAÇÃO */
+    .automacao {
+        min-height: 177.78vw;
+        overflow: hidden;
+        margin-top: 0 !important;
+    }
+
+    .automacao > .titulo-automacao,
+    .automacao > .subtitulo-automacao,
+    .automacao > .texto-automacao,
+    .automacao > .galeria-planilha {
+        transform: none;
+    }
+
+    .titulo-automacao {
+        left: 8%;
+        top: 5%;
+        width: 84%;
+        font-size: 7.2vw;
+        text-align: center;
+    }
+
+    .subtitulo-automacao {
+        left: 8%;
+        top: 14%;
+        width: 84%;
+        font-size: 2.25vw;
+        text-align: center;
+    }
+
+    .texto-automacao {
+        left: 9%;
+        top: 21%;
+        width: 82%;
+        text-align: center;
+    }
+
+    .texto-automacao h3 {
+        top: 0;
+        margin: 0 0 2vw;
+        font-size: 5.4vw;
+    }
+
+    .texto-automacao p {
+        margin: 0 0 2.2vw;
+        font-size: 2.35vw;
+        line-height: 1.4;
+    }
+
+    .galeria-planilha {
+        left: 8%;
+        top: 58%;
+        width: 84%;
+        height: 37%;
+    }
+
+    .galeria-planilha img {
+        width: 57%;
+        height: 42%;
+        border-radius: 1vw;
+    }
+
+    .galeria-planilha img:nth-child(1) { left: 0; top: 0; }
+    .galeria-planilha img:nth-child(2) { left: 37%; top: 31%; }
+    .galeria-planilha img:nth-child(3) { left: 0; top: 63%; }
+
+    .dot-art-automacao-03 {
+        left: 82%;
+        top: 88%;
+        width: 13%;
+    }
+
+    .lupa-automacao {
+        left: 82%;
+        top: 49%;
+        width: 8%;
+    }
+
+    /* WEBSITE & DESENVOLVIMENTO */
+    .website {
+        min-height: 177.78vw;
+        margin-top: 0 !important;
+        transform: none;
+        overflow: hidden;
+    }
+
+    .titulo-website {
+        left: 8%;
+        right: auto;
+        top: 5%;
+        width: 84%;
+        font-size: 6.7vw;
+        line-height: 1.2;
+    }
+
+    .galeria-website {
+        left: 17%;
+        top: 20%;
+        width: 66%;
+        height: 23%;
+    }
+
+    .website-desktop {
+        left: 7%;
+        bottom: 0;
+        width: 86%;
+        height: 75%;
+    }
+
+    .website-mobile {
+        right: 0;
+        top: 6%;
+        width: 35%;
+        height: 100%;
+    }
+
+    .texto-website {
+        left: 9%;
+        right: auto;
+        top: 46%;
+        width: 82%;
+        text-align: center;
+    }
+
+    .texto-website h3 {
+        margin-bottom: 2vw;
+        font-size: 5vw;
+    }
+
+    .texto-website p {
+        margin: 0 0 2.4vw;
+        font-size: 2.35vw;
+        line-height: 1.42;
+    }
+
+    .dot-art-website-02 {
+        left: 28%;
+        top: 85%;
+        width: 42%;
+        transform: translate(-50%, -50%);
+    }
+
+    /* ARTBOOK: NO CELULAR, AS DUAS METADES DO DESKTOP FORMAM UMA ÚNICA PÁGINA */
+    .artbook {
+        min-height: 177.78vw;
+        margin-top: 0 !important;
+        overflow: visible;
+    }
+
+    .titulo-artbook {
+        top: 5%;
+        font-size: 7.2vw;
+    }
+
+    .subtitulo-artbook {
+        top: 14%;
+        font-size: 2.15vw;
+    }
+
+    .artbook-item {
+        gap: 1vw;
+    }
+
+    .artbook-item figcaption {
+        font-size: 1.65vw;
+        white-space: normal;
+    }
+
+    .artbook-la-yagular {
+        left: 8%;
+        top: 23%;
+        width: 38%;
+    }
+
+    .artbook-linkedin-projeto {
+        left: 58%;
+        top: 22%;
+        width: 31%;
+    }
+
+    .artbook-coracao {
+        left: 47%;
+        top: 49%;
+        width: 9%;
+    }
+
+    .artbook-dot-art {
+        left: 7%;
+        top: 53%;
+        width: 42%;
+    }
+
+    /* Continuação é puxada para dentro da mesma página no mobile. */
+    .artbook-continuacao {
+        height: 0 !important;
+        min-height: 0 !important;
+        aspect-ratio: auto;
+        margin: 0 !important;
+        overflow: visible;
+        transform: none !important;
+    }
+
+    .artbook-continuacao .artbook-sao-paulo {
+        left: 56%;
+        top: -80vw;
+        width: 38%;
+    }
+
+    .artbook-continuacao .artbook-waka-waka {
+        left: 48%;
+        top: -45vw;
+        width: 42%;
+    }
+
+    .artbook-continuacao .artbook-my-best {
+        left: 37%;
+        top: -75vw;
+        width: 16%;
+    }
+
+    .artbook-continuacao .artbook-linkedin-estart {
+        left: 9%;
+        top: -50vw;
+        width: 32%;
+    }
+
+    /* MODAIS DE APRESENTAÇÃO E GALERIAS */
+    .modal-apresentacao,
+    .modal-planilha,
+    .modal-pdf-artbook {
+        padding: 3vw;
+    }
+
+    .conteudo-modal-apresentacao,
+    .conteudo-modal-apresentacao video {
+        width: 94vw;
+        max-height: 82vh;
+    }
+
+    .fechar-modal-apresentacao {
+        top: 3vw;
+        right: 3vw;
+        width: 10vw;
+        height: 10vw;
+        font-size: 7vw;
+    }
+
+    .painel-modal-planilha {
+        width: 94vw;
+        height: 82vh;
+        padding: 12vw 8vw;
+        border-radius: 3vw;
+    }
+
+    .fechar-modal-planilha {
+        top: 2vw;
+        right: 2vw;
+        width: 9vw;
+        height: 9vw;
+        font-size: 6vw;
+    }
+
+    .seta-modal-planilha {
+        width: 9vw;
+        height: 9vw;
+        font-size: 6vw;
+    }
+
+    .seta-planilha-anterior { left: 1vw; }
+    .seta-planilha-proxima { right: 1vw; }
+
+    .contador-modal-planilha {
+        bottom: 2vw;
+        font-size: 2.4vw;
+        padding: 1vw 2vw;
+    }
+
+    .painel-pdf-artbook {
+        width: 96vw;
+        height: 88vh;
+        border-radius: 2vw;
+    }
+
+    .fechar-pdf-artbook {
+        top: 2vw;
+        right: 2vw;
+        width: 10vw;
+        height: 10vw;
+        font-size: 7vw;
+    }
+
+    .galeria-paginas-artbook {
+        padding: 14vw 12vw 16vw;
+    }
+
+    .seta-pagina-artbook {
+        width: 9vw;
+        height: 12vw;
+        font-size: 8vw;
+    }
+
+    .seta-pagina-artbook.anterior { left: 1vw; }
+    .seta-pagina-artbook.proxima { right: 1vw; }
+
+    .contador-pagina-artbook {
+        bottom: 2vw;
+        font-size: 2.8vw;
+    }
+
+    .voltar-topo {
+        right: 4vw;
+        bottom: 4vw;
+        width: 12vw;
+        height: 12vw;
+    }
+}
