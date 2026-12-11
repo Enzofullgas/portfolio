@@ -1967,3 +1967,86 @@ body.modal-aberto {
     }
 }
 
+
+
+/* GALERIA NUMERADA DA APRESENTAÇÃO WAKA WAKA */
+.galeria-paginas-artbook {
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:64px 76px 58px;
+    background:#171517;
+}
+
+.galeria-paginas-artbook[hidden],
+.painel-pdf-artbook iframe[hidden] {
+    display:none;
+}
+
+.galeria-paginas-artbook img {
+    display:block;
+    max-width:100%;
+    max-height:100%;
+    width:auto;
+    height:auto;
+    object-fit:contain;
+    box-shadow:0 8px 35px rgba(0,0,0,.28);
+}
+
+.seta-pagina-artbook {
+    position:absolute;
+    top:50%;
+    z-index:3;
+    width:48px;
+    height:58px;
+    border:1px solid rgba(255,255,255,.65);
+    border-radius:30px;
+    color:#fff;
+    background:rgba(20,18,20,.68);
+    font-size:42px;
+    line-height:1;
+    cursor:pointer;
+    transform:translateY(-50%);
+    transition:background .2s ease, opacity .2s ease, transform .2s ease;
+}
+
+.seta-pagina-artbook.anterior { left:16px; }
+.seta-pagina-artbook.proxima { right:16px; }
+
+.seta-pagina-artbook:hover:not(:disabled) {
+    background:rgba(20,18,20,.95);
+    transform:translateY(-50%) scale(1.06);
+}
+
+.seta-pagina-artbook:disabled {
+    opacity:.25;
+    cursor:default;
+}
+
+.contador-pagina-artbook {
+    position:absolute;
+    bottom:15px;
+    left:50%;
+    transform:translateX(-50%);
+    color:#fff;
+    font:14px Manrope, sans-serif;
+    letter-spacing:.04em;
+    background:rgba(20,18,20,.65);
+    border-radius:20px;
+    padding:7px 13px;
+}
+
+@media (max-width:700px) {
+    .galeria-paginas-artbook {
+        padding:64px 48px 58px;
+    }
+    .seta-pagina-artbook {
+        width:38px;
+        height:48px;
+        font-size:34px;
+    }
+    .seta-pagina-artbook.anterior { left:6px; }
+    .seta-pagina-artbook.proxima { right:6px; }
+}
