@@ -8,7 +8,7 @@
 
     <title>Enzo Borges | Portfólio</title>
 
-    <link rel="stylesheet" href="style.css?v=100">
+    <link rel="stylesheet" href="style.css?v=101">
 
     <!-- PRÉ-CARREGAMENTO DOS CURSORES -->
 
@@ -535,7 +535,7 @@
             </figure>
 
             <figure class="artbook-item artbook-waka-waka">
-                <button class="artbook-pdf-trigger" type="button" data-artbook-pdf="assets/Artbook/Apresenta%C3%A7%C3%A3o%20waka%20waka%20compl.pdf" aria-label="Abrir apresentação completa Waka Waka em PDF">
+                <button class="artbook-pdf-trigger" type="button" data-artbook-gallery="waka" aria-label="Abrir apresentação completa Waka Waka">
                     <img src="assets/Artbook/Waka%20waka%20colagem.png" alt="Colagem do desafio Waka Waka">
                 </button>
                 <figcaption>Desafio Waka Waka</figcaption>
@@ -626,11 +626,17 @@
 
     </div>
 
-    <!-- MODAL DAS APRESENTAÇÕES EM PDF DO ARTBOOK -->
+    <!-- MODAL DAS APRESENTAÇÕES DO ARTBOOK -->
     <div class="modal-pdf-artbook" id="modalPdfArtbook" aria-hidden="true">
         <div class="painel-pdf-artbook" role="dialog" aria-modal="true" aria-label="Apresentação do Artbook">
             <button class="fechar-pdf-artbook" id="fecharPdfArtbook" type="button" aria-label="Fechar apresentação">×</button>
             <iframe id="visualizadorPdfArtbook" title="Apresentação completa do projeto" src="about:blank"></iframe>
+            <div class="galeria-paginas-artbook" id="galeriaPaginasArtbook" aria-label="Páginas da apresentação Waka Waka" hidden>
+                <button class="seta-pagina-artbook anterior" id="paginaAnteriorArtbook" type="button" aria-label="Página anterior">‹</button>
+                <img id="imagemPaginaArtbook" src="" alt="Página da apresentação Waka Waka">
+                <button class="seta-pagina-artbook proxima" id="proximaPaginaArtbook" type="button" aria-label="Próxima página">›</button>
+                <span class="contador-pagina-artbook" id="contadorPaginaArtbook">1 / 19</span>
+            </div>
         </div>
     </div>
 
@@ -1382,18 +1388,57 @@
         });
 
     
-        /* VISUALIZAÇÃO DOS PDFs DO ARTBOOK */
+        /* VISUALIZAÇÃO DAS APRESENTAÇÕES DO ARTBOOK */
         const modalPdfArtbook = document.getElementById('modalPdfArtbook');
         const visualizadorPdfArtbook = document.getElementById('visualizadorPdfArtbook');
+        const galeriaPaginasArtbook = document.getElementById('galeriaPaginasArtbook');
+        const imagemPaginaArtbook = document.getElementById('imagemPaginaArtbook');
+        const contadorPaginaArtbook = document.getElementById('contadorPaginaArtbook');
+        const paginaAnteriorArtbook = document.getElementById('paginaAnteriorArtbook');
+        const proximaPaginaArtbook = document.getElementById('proximaPaginaArtbook');
         const fecharPdfArtbook = document.getElementById('fecharPdfArtbook');
         const botoesPdfArtbook = document.querySelectorAll('[data-artbook-pdf]');
+        const botoesGaleriaArtbook = document.querySelectorAll('[data-artbook-gallery]');
         let ultimoItemArtbook = null;
+        let paginaAtualArtbook = 0;
+
+        /* A apresentação Waka Waka está em PNGs numerados dentro de assets/Artbook.
+           A página 18 não existe, por isso a sequência pula diretamente da 17 para a 19. */
+        const paginasWakaWaka = [
+            1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+            11, 12, 13, 14, 15, 16, 17, 19, 20
+        ];
+
+        function atualizarPaginaWakaWaka() {
+            const numeroPagina = paginasWakaWaka[paginaAtualArtbook];
+            imagemPaginaArtbook.src = `assets/Artbook/${numeroPagina}.png`;
+            imagemPaginaArtbook.alt = `Página ${numeroPagina} da apresentação Waka Waka`;
+            contadorPaginaArtbook.textContent = `${paginaAtualArtbook + 1} / ${paginasWakaWaka.length}`;
+            paginaAnteriorArtbook.disabled = paginaAtualArtbook === 0;
+            proximaPaginaArtbook.disabled = paginaAtualArtbook === paginasWakaWaka.length - 1;
+        }
 
         function abrirPdfArtbook(botao) {
             const caminhoPdf = botao.getAttribute('data-artbook-pdf');
             if (!caminhoPdf) return;
             ultimoItemArtbook = botao;
+            galeriaPaginasArtbook.hidden = true;
+            visualizadorPdfArtbook.hidden = false;
             visualizadorPdfArtbook.src = caminhoPdf + '#toolbar=1&navpanes=0&view=FitH';
+            modalPdfArtbook.classList.add('aberto');
+            modalPdfArtbook.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('modal-aberto');
+            fecharPdfArtbook.focus();
+        }
+
+        function abrirGaleriaArtbook(botao) {
+            if (botao.getAttribute('data-artbook-gallery') !== 'waka') return;
+            ultimoItemArtbook = botao;
+            paginaAtualArtbook = 0;
+            visualizadorPdfArtbook.src = 'about:blank';
+            visualizadorPdfArtbook.hidden = true;
+            galeriaPaginasArtbook.hidden = false;
+            atualizarPaginaWakaWaka();
             modalPdfArtbook.classList.add('aberto');
             modalPdfArtbook.setAttribute('aria-hidden', 'false');
             document.body.classList.add('modal-aberto');
@@ -1405,19 +1450,44 @@
             modalPdfArtbook.setAttribute('aria-hidden', 'true');
             document.body.classList.remove('modal-aberto');
             visualizadorPdfArtbook.src = 'about:blank';
+            imagemPaginaArtbook.src = '';
+            galeriaPaginasArtbook.hidden = true;
+            visualizadorPdfArtbook.hidden = false;
             if (ultimoItemArtbook) ultimoItemArtbook.focus();
         }
 
         botoesPdfArtbook.forEach((botao) => {
             botao.addEventListener('click', () => abrirPdfArtbook(botao));
         });
+        botoesGaleriaArtbook.forEach((botao) => {
+            botao.addEventListener('click', () => abrirGaleriaArtbook(botao));
+        });
+        paginaAnteriorArtbook.addEventListener('click', () => {
+            if (paginaAtualArtbook > 0) {
+                paginaAtualArtbook -= 1;
+                atualizarPaginaWakaWaka();
+            }
+        });
+        proximaPaginaArtbook.addEventListener('click', () => {
+            if (paginaAtualArtbook < paginasWakaWaka.length - 1) {
+                paginaAtualArtbook += 1;
+                atualizarPaginaWakaWaka();
+            }
+        });
         fecharPdfArtbook.addEventListener('click', fecharPdfArtbookModal);
         modalPdfArtbook.addEventListener('click', (event) => {
             if (event.target === modalPdfArtbook) fecharPdfArtbookModal();
         });
         document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && modalPdfArtbook.classList.contains('aberto')) {
-                fecharPdfArtbookModal();
+            if (!modalPdfArtbook.classList.contains('aberto')) return;
+            if (event.key === 'Escape') fecharPdfArtbookModal();
+            if (!galeriaPaginasArtbook.hidden && event.key === 'ArrowLeft' && paginaAtualArtbook > 0) {
+                paginaAtualArtbook -= 1;
+                atualizarPaginaWakaWaka();
+            }
+            if (!galeriaPaginasArtbook.hidden && event.key === 'ArrowRight' && paginaAtualArtbook < paginasWakaWaka.length - 1) {
+                paginaAtualArtbook += 1;
+                atualizarPaginaWakaWaka();
             }
         });
 
