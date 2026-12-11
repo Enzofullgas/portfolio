@@ -1691,7 +1691,7 @@ body.modal-aberto {
 }
 
 .artbook {
-    margin-top:-400px;
+    margin-top:-420px;
 }
 
 .titulo-artbook {
@@ -1812,16 +1812,12 @@ body.modal-aberto {
 }
 
 /* INTERAÇÃO E MOVIMENTO DOS ELEMENTOS DO ARTBOOK */
-.artbook .titulo-artbook,
-.artbook .subtitulo-artbook,
 .artbook .artbook-coracao,
 .artbook .artbook-item,
 .artbook-continuacao .artbook-item {
     animation: artbook-flutuar 7s ease-in-out infinite;
 }
 
-.artbook .titulo-artbook { animation-delay: -.8s; }
-.artbook .subtitulo-artbook { animation-delay: -2.2s; }
 .artbook .artbook-coracao { animation-delay: -3.6s; }
 .artbook .artbook-item:nth-of-type(1) { animation-delay: -1.4s; }
 .artbook .artbook-item:nth-of-type(2) { animation-delay: -3.1s; }
