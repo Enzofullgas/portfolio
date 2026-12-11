@@ -2102,19 +2102,19 @@ body.modal-aberto {
     }
 
     .dot-esquerda {
-        width: 72%;
-        left: -9%;
+        width: 108%;
+        left: calc(-9% - 100px);
         top: 10px;
-        height: 266.67vw;
+        height: 400vw;
         object-fit: contain;
         object-position: left center;
     }
 
     .dot-direita {
-        width: 48.75%;
-        left: calc(5% + 20px);
+        width: 63.375%;
+        left: calc(5% + 60px);
         right: auto;
-        top: 4%;
+        top: calc(4% - 40px);
     }
 
     .dot-centro {
@@ -2174,6 +2174,8 @@ body.modal-aberto {
         font-size: 2.65vw;
         white-space: nowrap;
         backdrop-filter: blur(4px);
+        transform: scale(.7);
+        transform-origin: left center;
     }
 
     /* Zigue-zague igual ao mockup mobile: esquerda, direita, esquerda, direita, esquerda. */
