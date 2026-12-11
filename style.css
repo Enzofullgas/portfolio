@@ -1751,14 +1751,14 @@ body.modal-aberto {
 
 .artbook-la-yagular {
     left:10%;
-    top:42%;
+    top:calc(42% - 20px);
     width:21%;
 }
 
 .artbook-sao-paulo {
     left:58%;
     top:5%;
-    width:18%;
+    width:19.8%;
 }
 
 .artbook-coracao {
@@ -1784,7 +1784,7 @@ body.modal-aberto {
 .artbook-linkedin-projeto {
     left:63%;
     top:47%;
-    width:14.4%;
+    width:17.28%;
 }
 
 .artbook-waka-waka {
@@ -1801,7 +1801,7 @@ body.modal-aberto {
 
 .artbook-linkedin-estart {
     left:70%;
-    top:53%;
+    top:calc(53% - 30px);
     width:20%;
 }
 
