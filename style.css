@@ -2102,17 +2102,17 @@ body.modal-aberto {
     }
 
     .dot-esquerda {
-        width: 48%;
+        width: 72%;
         left: -9%;
-        top: 0;
-        height: 177.78vw;
+        top: 10px;
+        height: 266.67vw;
         object-fit: contain;
         object-position: left center;
     }
 
     .dot-direita {
-        width: 37.5%;
-        left: 5%;
+        width: 48.75%;
+        left: calc(5% + 20px);
         right: auto;
         top: 4%;
     }
@@ -2154,8 +2154,8 @@ body.modal-aberto {
 
     .menu {
         top: calc(56% + 20px);
-        left: 43%;
-        width: 53%;
+        left: 13%;
+        width: 80%;
         display: flex;
         flex-direction: column;
         gap: calc(2.2vw + 5px);
@@ -2176,15 +2176,16 @@ body.modal-aberto {
         backdrop-filter: blur(4px);
     }
 
-    .menu a:nth-child(1) { margin-left: 0; }
-    .menu a:nth-child(2) { margin-left: 18%; }
-    .menu a:nth-child(3) { margin-left: 0; }
-    .menu a:nth-child(4) { margin-left: 18%; }
-    .menu a:nth-child(5) { margin-left: 0; }
+    /* Zigue-zague igual ao mockup mobile: esquerda, direita, esquerda, direita, esquerda. */
+    .menu-linha:first-child a:nth-child(1) { margin-left: 0; }
+    .menu-linha:first-child a:nth-child(2) { margin-left: 34%; }
+    .menu-linha:first-child a:nth-child(3) { margin-left: 0; }
+    .menu-linha:nth-child(2) a:nth-child(1) { margin-left: 34%; }
+    .menu-linha:nth-child(2) a:nth-child(2) { margin-left: 0; }
 
     .texto-rolagem {
         right: 7%;
-        top: 86%;
+        top: calc(86% + 30px);
         width: 48%;
         font-size: 2.55vw;
         line-height: 1.45;
