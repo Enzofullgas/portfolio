@@ -8,7 +8,7 @@
 
     <title>Enzo Borges | Portfólio</title>
 
-    <link rel="stylesheet" href="style.css?v=98">
+    <link rel="stylesheet" href="style.css?v=99">
 
     <!-- PRÉ-CARREGAMENTO DOS CURSORES -->
 
@@ -509,7 +509,9 @@
             <p class="subtitulo-artbook">Posts do LinkedIn | Trabalhos da faculdade | Fotos</p>
 
             <figure class="artbook-item artbook-la-yagular">
-                <img src="assets/Artbook/La%20yogular%20colagem.png" alt="Colagem do trabalho La Yagular">
+                <button class="artbook-pdf-trigger" type="button" data-artbook-pdf="assets/Artbook/Apresenta%C3%A7%C3%A3o%20la%20yugular%20compl.pdf" aria-label="Abrir apresentação completa La Yogular em PDF">
+                    <img src="assets/Artbook/La%20yogular%20colagem.png" alt="Colagem do trabalho La Yogular">
+                </button>
                 <figcaption>La Yogular - intersemiótica</figcaption>
             </figure>
 
@@ -517,7 +519,7 @@
 
             <figure class="artbook-item artbook-linkedin-projeto">
                 <img src="assets/Artbook/Porque%20voce%20escolheu%20a%20comunicao_.png" alt="Post de LinkedIn sobre a escolha pela comunicação">
-                <figcaption>Post linkedin</figcaption>
+                <figcaption><a class="artbook-linkedin-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7477752831073120256/" target="_blank" rel="noopener noreferrer">Post linkedin</a></figcaption>
             </figure>
 
             <img class="artbook-dot-art" src="assets/Artbook/dot-art-decoracao-05.svg" alt="" aria-hidden="true">
@@ -526,23 +528,26 @@
         <!-- PÁGINA 8 - CONTINUAÇÃO DO ARTBOOK -->
         <section class="pagina artbook-continuacao" id="artbook-continuacao" aria-label="Continuação do Artbook">
             <figure class="artbook-item artbook-sao-paulo">
-                <img src="assets/Artbook/S%C3%A3o%20s%C3%A3o%20paulo%20colagem.png" alt="Colagem do trabalho São São Paulo">
+                <button class="artbook-pdf-trigger" type="button" data-artbook-pdf="assets/Artbook/Apresenta%C3%A7%C3%A3o%20sao%20sao%20paulo%20compl.pdf" aria-label="Abrir apresentação completa São São Paulo em PDF">
+                    <img src="assets/Artbook/S%C3%A3o%20s%C3%A3o%20paulo%20colagem.png" alt="Colagem do trabalho São São Paulo">
+                </button>
                 <figcaption>São são paulo - intersemiotica</figcaption>
             </figure>
 
             <figure class="artbook-item artbook-waka-waka">
-                <img src="assets/Artbook/Waka%20waka%20colagem.png" alt="Colagem do desafio Waka Waka">
+                <button class="artbook-pdf-trigger" type="button" data-artbook-pdf="assets/Artbook/Apresenta%C3%A7%C3%A3o%20waka%20waka%20compl.pdf" aria-label="Abrir apresentação completa Waka Waka em PDF">
+                    <img src="assets/Artbook/Waka%20waka%20colagem.png" alt="Colagem do desafio Waka Waka">
+                </button>
                 <figcaption>Desafio Waka Waka</figcaption>
             </figure>
 
             <figure class="artbook-item artbook-my-best">
-                <img src="assets/Artbook/my%20best.png" alt="Arte My Best">
-                <figcaption>My Best</figcaption>
+                <img src="assets/Artbook/my%20best.png" alt="Elemento gráfico My Best">
             </figure>
 
             <figure class="artbook-item artbook-linkedin-estart">
                 <img src="assets/Artbook/Projeto%20estar%2020.07.png" alt="Post de LinkedIn sobre o projeto Estar">
-                <figcaption>Post linkedin</figcaption>
+                <figcaption><a class="artbook-linkedin-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7486072709970472960/" target="_blank" rel="noopener noreferrer">Post linkedin</a></figcaption>
             </figure>
         </section>
 
@@ -619,6 +624,14 @@
             ></video>
         </div>
 
+    </div>
+
+    <!-- MODAL DAS APRESENTAÇÕES EM PDF DO ARTBOOK -->
+    <div class="modal-pdf-artbook" id="modalPdfArtbook" aria-hidden="true">
+        <div class="painel-pdf-artbook" role="dialog" aria-modal="true" aria-label="Apresentação do Artbook">
+            <button class="fechar-pdf-artbook" id="fecharPdfArtbook" type="button" aria-label="Fechar apresentação">×</button>
+            <iframe id="visualizadorPdfArtbook" title="Apresentação completa do projeto" src="about:blank"></iframe>
+        </div>
     </div>
 
     <!-- BOTÃO VOLTAR AO TOPO -->
@@ -1369,6 +1382,45 @@
         });
 
     
+        /* VISUALIZAÇÃO DOS PDFs DO ARTBOOK */
+        const modalPdfArtbook = document.getElementById('modalPdfArtbook');
+        const visualizadorPdfArtbook = document.getElementById('visualizadorPdfArtbook');
+        const fecharPdfArtbook = document.getElementById('fecharPdfArtbook');
+        const botoesPdfArtbook = document.querySelectorAll('[data-artbook-pdf]');
+        let ultimoItemArtbook = null;
+
+        function abrirPdfArtbook(botao) {
+            const caminhoPdf = botao.getAttribute('data-artbook-pdf');
+            if (!caminhoPdf) return;
+            ultimoItemArtbook = botao;
+            visualizadorPdfArtbook.src = caminhoPdf + '#toolbar=1&navpanes=0&view=FitH';
+            modalPdfArtbook.classList.add('aberto');
+            modalPdfArtbook.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('modal-aberto');
+            fecharPdfArtbook.focus();
+        }
+
+        function fecharPdfArtbookModal() {
+            modalPdfArtbook.classList.remove('aberto');
+            modalPdfArtbook.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('modal-aberto');
+            visualizadorPdfArtbook.src = 'about:blank';
+            if (ultimoItemArtbook) ultimoItemArtbook.focus();
+        }
+
+        botoesPdfArtbook.forEach((botao) => {
+            botao.addEventListener('click', () => abrirPdfArtbook(botao));
+        });
+        fecharPdfArtbook.addEventListener('click', fecharPdfArtbookModal);
+        modalPdfArtbook.addEventListener('click', (event) => {
+            if (event.target === modalPdfArtbook) fecharPdfArtbookModal();
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && modalPdfArtbook.classList.contains('aberto')) {
+                fecharPdfArtbookModal();
+            }
+        });
+
         /* NAVEGAÇÃO DA PASTA POSTS PARA CONTEÚDOS DIGITAIS */
         const pastaPosts = document.getElementById('irParaConteudos');
         const secaoConteudosDigitais = document.getElementById('publicidade');
