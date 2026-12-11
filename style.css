@@ -2868,3 +2868,13 @@ body.modal-aberto {
         height: 12vw;
     }
 }
+
+/* AJUSTE MOBILE v112: desloca apenas Sobre mim, Conteúdos e Artbook. */
+@media (max-width: 700px) {
+    .menu-linha:first-child a:nth-child(1),
+    .menu-linha:first-child a:nth-child(3),
+    .menu-linha:nth-child(2) a:nth-child(2) {
+        position: relative;
+        left: 30px;
+    }
+}
